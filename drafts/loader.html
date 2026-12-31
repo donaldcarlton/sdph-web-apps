@@ -1,0 +1,25 @@
+<!--
+  SDPH draft loader. Paste this into the page-body code block of an UNLINKED draft page only.
+  It fetches the draft page block from GitHub Pages and inserts it in place, so revisions
+  appear on refresh without re-pasting. Production pages get the full block pasted inline.
+  Change data-src to the draft you want to load.
+-->
+<div class="sdph-draft-loader" data-src="https://donaldcarlton.github.io/sdph-web-apps/drafts/event-headshots/page.txt" style="min-height:60vh"></div>
+<script>
+(function () {
+  var slot = document.currentScript.previousElementSibling;
+  if (!slot || !slot.getAttribute('data-src')) return;
+  var url = slot.getAttribute('data-src') + '?t=' + Date.now();
+  fetch(url, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (html) {
+      var frag = document.createRange().createContextualFragment(html);
+      slot.replaceWith(frag);
+      document.documentElement.setAttribute('data-sdph-draft', 'loaded');
+    })
+    .catch(function (e) {
+      slot.style.cssText = 'padding:40px;font:16px/1.5 sans-serif;color:#b00020;background:#fff';
+      slot.textContent = 'Draft could not be loaded from GitHub (' + e.message + '). Refresh to try again.';
+    });
+})();
+</script>

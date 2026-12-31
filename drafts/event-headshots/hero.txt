@@ -1,0 +1,96 @@
+<!-- ============================================================
+     SDPH Event Headshot Booths (v2) : HERO
+     Where: Squarespace Code Block inside the header section whose
+            background is the event booth video.
+     Notes: - This block holds the page H1. Remove the old heading,
+              text, button, and review badge blocks from the section.
+            - Stretch the code block across the full width of the grid.
+            - Buttons jump to #ev-pricing and #ev-quote, which live in
+              the page-body code block in the section below.
+     ============================================================ -->
+<style>
+/* ---- Section treatment (targets only the section holding this block) ---- */
+/* Show the video at full strength instead of Squarespace's dimming */
+.page-section:has(.sdph-evh) .sqs-video-background-native { filter: none !important; }
+/* Dark on the left for the text, clear on the right for the video, shaded at the top for the nav */
+.page-section:has(.sdph-evh) .section-background::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10,10,12,.72) 0%, rgba(10,10,12,0) 28%),
+    linear-gradient(90deg, rgba(10,10,12,.95) 0%, rgba(10,10,12,.86) 32%, rgba(10,10,12,.38) 62%, rgba(10,10,12,.10) 100%);
+}
+.page-section:has(.sdph-evh) { min-height: clamp(560px, 82vh, 880px) !important; }
+
+/* ---- Hero content ---- */
+.sdph-evh {
+  --evh-blue: #1e73d2; --evh-blue-bright: #3d8cf7; --evh-star: #f5b301;
+  max-width: 660px; padding: 24px 0; text-align: left; color: #fff;
+  font-family: var(--sdph-font-body, 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+.sdph-evh * { box-sizing: border-box; }
+/* Keep Squarespace's scroll animations from hiding this text */
+.sdph-evh .preFade, .sdph-evh .preScale, .sdph-evh .preSlide, .sdph-evh .preClip, .sdph-evh .preFlex {
+  opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important;
+}
+.sdph-evh .sdph-evh-eyebrow {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 20px;
+  font-family: Oswald, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.3;
+  letter-spacing: .16em; text-transform: uppercase; color: #d3d8e0 !important;
+}
+.sdph-evh .sdph-evh-eyebrow::before { content: ""; width: 36px; height: 3px; background: var(--evh-blue-bright); flex-shrink: 0; }
+.sdph-evh .sdph-evh-h1 {
+  margin: 0 0 22px; text-align: left; color: #fff !important;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; text-transform: uppercase;
+  font-size: clamp(46px, 5.2vw, 92px); line-height: .97; letter-spacing: .005em;
+}
+.sdph-evh .sdph-evh-h1 span { color: var(--evh-blue-bright); white-space: nowrap; }
+.sdph-evh .sdph-evh-lead {
+  margin: 0 0 30px; max-width: 580px; text-align: left; color: #e3e6ea !important;
+  font-size: clamp(17px, 1.15vw, 21px); line-height: 1.6;
+}
+.sdph-evh .sdph-evh-cta { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 16px; }
+.sdph-evh .sdph-evh-btn {
+  display: inline-block; padding: 17px 32px; border: 1px solid var(--evh-blue);
+  background: var(--evh-blue); color: #fff !important; text-decoration: none !important;
+  font-family: Oswald, sans-serif; font-weight: 500; font-size: 16px; line-height: 1.2;
+  letter-spacing: .08em; text-transform: uppercase; border-radius: 0;
+}
+.sdph-evh .sdph-evh-btn:hover { filter: brightness(1.12); }
+.sdph-evh .sdph-evh-btn-ghost { background: rgba(10,10,12,.35); border-color: rgba(255,255,255,.65); }
+.sdph-evh .sdph-evh-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.sdph-evh .sdph-evh-micro { margin: 0 0 26px; font-size: 14px; line-height: 1.5; color: #c3c8d0 !important; text-align: left; }
+.sdph-evh .sdph-evh-trust {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; color: #e3e6ea;
+}
+.sdph-evh .sdph-evh-trust li { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sdph-evh .sdph-evh-trust li::before { content: none; }
+.sdph-evh .sdph-evh-trust strong { color: #fff; font-weight: 700; }
+.sdph-evh .sdph-evh-trust svg { fill: var(--evh-star); flex-shrink: 0; }
+
+/* ---- Phones: text spans the screen, so darken the whole video evenly ---- */
+@media (max-width: 767px) {
+  .page-section:has(.sdph-evh) .section-background::after { background: rgba(10,10,12,.74); }
+  .page-section:has(.sdph-evh) { min-height: 0 !important; }
+  .sdph-evh { padding: 8px 0 16px; }
+  .sdph-evh .sdph-evh-btn { flex: 1 1 auto; text-align: center; padding: 16px 20px; }
+}
+</style>
+
+<div class="sdph-evh">
+  <p class="sdph-evh-eyebrow">Conferences · Trade Shows · Corporate Events</p>
+  <h1 class="sdph-evh-h1">Event Headshot Booths in <span>San Diego</span></h1>
+  <p class="sdph-evh-lead">A professional headshot studio, set up at your event. Attendees get photos they'll use for years, delivered to their inbox within minutes. You get a branded activation and a list of everyone who took part.</p>
+  <div class="sdph-evh-cta">
+    <a class="sdph-evh-btn" href="#ev-quote">Get a Quote</a>
+    <a class="sdph-evh-btn sdph-evh-btn-ghost" href="#ev-pricing">See Pricing</a>
+  </div>
+  <p class="sdph-evh-micro">Quotes within 24 hours. Half days from $2,999.</p>
+  <ul class="sdph-evh-trust">
+    <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><strong>5.0</strong> on Google</li>
+    <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><strong>5.0</strong> on Yelp</li>
+    <li>BBB Accredited</li>
+    <li>PPA Member</li>
+    <li>Since 2010</li>
+  </ul>
+</div>
