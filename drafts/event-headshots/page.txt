@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-31 13:07 PST -->
+<!-- draft build: 2026-12-31 13:51 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -1012,15 +1012,14 @@
       });
       var start = form.elements.event_date, end = form.elements.end_date;
       if (start && end) end.min = start.value || today;
-      /* Put the real date on each day's picker when the number of days matches the date range. */
-      var n = parseInt(live('days'), 10), a = day(live('event_date')), b = day(live('end_date'));
-      var span = a && b ? Math.round((b - a) / 864e5) + 1 : 0;
+      /* Put a date on each day's picker whenever the first day is known, counting forward from it. */
+      var a = day(live('event_date'));
       for (var i = 1; i <= 9; i++) {
         var pick = form.elements['day_' + i];
         if (!pick) break;
         var text = pick.parentNode.querySelector('span');
         if (!text.getAttribute('data-qf-base')) text.setAttribute('data-qf-base', text.textContent);
-        var when = n && span === n ? ' (' + nice(iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + i - 1)), true) + ')' : '';
+        var when = a ? ' (' + nice(iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + i - 1)), true) + ')' : '';
         text.textContent = text.getAttribute('data-qf-base') + when;
       }
     }
