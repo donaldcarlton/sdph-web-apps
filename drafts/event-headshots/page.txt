@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-31 13:01 PST -->
+<!-- draft build: 2026-12-31 13:05 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -935,7 +935,18 @@
     if (!d) return v || '';
     return d.toLocaleDateString('en-US', short ? { weekday: 'short', month: 'short', day: 'numeric' } : { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
   }
-  function track(data) { try { (window.dataLayer = window.dataLayer || []).push(data); } catch (x) {} }
+  var GA4 = 'G-SL7J54Q94Z';
+  /* Each event goes to the data layer twice: once as a plain object (for Tag Manager triggers)
+     and once as a Google tag command, which is what records it in Google Analytics. */
+  function track(data) {
+    try {
+      var dl = (window.dataLayer = window.dataLayer || []);
+      dl.push(data);
+      var p = { send_to: GA4 }, k;
+      for (k in data) if (k !== 'event') p[k] = data[k];
+      (function () { dl.push(arguments); })('event', data.event, p);
+    } catch (x) {}
+  }
 
   each(document.querySelectorAll('form.sdph-qf'), function (form) {
     if (form.getAttribute('data-qf-ready')) return;
