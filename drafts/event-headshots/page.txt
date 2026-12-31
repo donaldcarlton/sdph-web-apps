@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-30 19:41 PST -->
+<!-- draft build: 2026-12-30 19:48 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -894,7 +894,7 @@
 <script>
 /* SDPH quote form: conditional fields, validation, and delivery to the lead webhook. */
 (function () {
-  var HOOK = '';
+  var HOOK = 'https://hooks.zapier.com/hooks/catch/26507972/4isv9ot/';
   var EVENTS = { event: 'quote_requested_events', team: 'quote_requested_teams' };
   function each(list, fn) { [].forEach.call(list, fn); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
