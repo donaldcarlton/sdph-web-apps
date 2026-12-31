@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-31 13:51 PST -->
+<!-- draft build: 2026-12-31 14:04 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -358,6 +358,7 @@
 .sdph-qf .sdph-qf-f { display: flex; flex-direction: column; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .sdph-qf .sdph-qf-f[hidden], .sdph-qf [hidden], .sdph-qf-done[hidden] { display: none !important; }
 .sdph-qf .sdph-qf-wide { grid-column: 1 / -1; }
+.sdph-qf .sdph-qf-row { grid-column-start: 1; }
 .sdph-qf .sdph-qf-f > span, .sdph-qf .sdph-qf-in > span, .sdph-qf legend { padding: 0; font: 600 15px/1.3 'Open Sans', sans-serif; color: var(--qf-text); }
 .sdph-qf .sdph-qf-f i { font-style: normal; color: var(--qf-blue); }
 .sdph-qf .sdph-qf-f em { margin-left: 6px; font-style: normal; font-weight: 400; font-size: 13px; color: var(--qf-muted); }
@@ -720,13 +721,16 @@
 <div class="sdph-qf-top sdph-qf-wide"><h3 class="sdph-qf-h">Your event</h3><span class="sdph-qf-key"><i aria-hidden="true">*</i> Required</span></div>
 <div class="sdph-qf-f" data-qf-group="Event"><label class="sdph-qf-in"><span><span data-qf-alt="coverage=Multiple days" data-qf-alt-text="First day of the event">Event date</span> <i aria-hidden="true">*</i></span><input name="event_date" type="date" data-qf-as="date" data-qf-msg="Choose a date, or tick Date not set yet." required></label><label class="sdph-qf-tick"><input type="checkbox" name="date_tbd" value="Date not set yet" data-qf-as="date" data-qf-off="event_date">Date not set yet</label></div>
 <label class="sdph-qf-f"><span>Coverage needed <i aria-hidden="true">*</i></span><select name="coverage" data-qf-msg="Choose the coverage you need, or pick Not sure yet." required><option value="">Choose one</option><option>Half day (up to 4 hours)</option><option>Full day (up to 8 hours)</option><option>Multiple days</option><option>Not sure yet</option></select></label>
-<label class="sdph-qf-f" data-qf-show="coverage=Multiple days" hidden><span>Last day of the event</span><input name="end_date" type="date"></label>
-<label class="sdph-qf-f" data-qf-show="coverage=Multiple days" hidden><span>Days of headshot coverage</span><select name="days"><option value="">Choose one</option><option>2 days</option><option>3 days</option><option>4 days</option><option>5 or more days</option><option>Not sure yet</option></select></label>
-<label class="sdph-qf-f" data-qf-show="days=2 days|3 days|4 days" hidden><span>Day 1 coverage</span><select name="day_1"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
-<label class="sdph-qf-f" data-qf-show="days=2 days|3 days|4 days" hidden><span>Day 2 coverage</span><select name="day_2"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
-<label class="sdph-qf-f" data-qf-show="days=3 days|4 days" hidden><span>Day 3 coverage</span><select name="day_3"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
-<label class="sdph-qf-f" data-qf-show="days=4 days" hidden><span>Day 4 coverage</span><select name="day_4"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
-<p class="sdph-qf-note sdph-qf-wide" data-qf-show="days=5 or more days" hidden>For five or more days, tell us the hours for each day in the notes below.</p>
+<label class="sdph-qf-f" data-qf-plan="end" hidden><span>Last day of the event <i aria-hidden="true">*</i></span><input name="end_date" type="date" data-qf-msg="Choose the last day of the event." required></label>
+<label class="sdph-qf-f" data-qf-plan="count" hidden><span>Days of headshot coverage</span><select name="days"><option value="">Choose one</option><option>2 days</option><option>3 days</option><option>4 days</option><option>5 or more days</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f sdph-qf-row" data-qf-plan="day" hidden><span>Day 1 coverage</span><select name="day_1"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 2 coverage</span><select name="day_2"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 3 coverage</span><select name="day_3"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 4 coverage</span><select name="day_4"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 5 coverage</span><select name="day_5"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 6 coverage</span><select name="day_6"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 7 coverage</span><select name="day_7"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<p class="sdph-qf-note sdph-qf-wide" data-qf-plan="note" hidden>For five or more days, tell us the hours for each day in the notes below.</p>
 <label class="sdph-qf-f sdph-qf-wide"><span>Venue or city <i aria-hidden="true">*</i></span><input name="venue" type="text" data-qf-as="location" data-qf-msg="Enter the venue, or the city if the venue is not set." placeholder="Hotel, convention center, or city" required></label>
 <label class="sdph-qf-f"><span>Expected attendees</span><input name="attendees" type="text" data-qf-as="headcount" placeholder="A number, a range, or not sure"></label>
 <label class="sdph-qf-f" data-qf-show="attendees&gt;=250" hidden><span>Number of booths</span><select name="booths"><option>Recommend what we need</option><option>1 booth</option><option>2 booths</option><option>3 or more booths</option></select></label>
@@ -1010,17 +1014,47 @@
         if (!el.getAttribute('data-qf-base')) el.setAttribute('data-qf-base', el.textContent);
         el.textContent = matches(el.getAttribute('data-qf-alt')) ? el.getAttribute('data-qf-alt-text') : el.getAttribute('data-qf-base');
       });
+      plan();
+    }
+    /* Multi-day events. Once the first and last day are known, there is one coverage picker per date
+       (two to seven days), each able to say "No coverage this day". Without dates (date not set yet,
+       or a longer event) the visitor picks a number of days instead and the pickers carry no dates. */
+    var MAXDAYS = 7, SKIP = 'No coverage this day', dated = false, spanDays = 0;
+    function show(box, on) {
+      if (!box) return;
+      box.hidden = !on;
+      each(box.querySelectorAll('input, select, textarea'), function (c) { c.disabled = !on; });
+    }
+    function plan() {
+      var part = function (n) { return form.querySelector('[data-qf-plan="' + n + '"]'); };
       var start = form.elements.event_date, end = form.elements.end_date;
-      if (start && end) end.min = start.value || today;
-      /* Put a date on each day's picker whenever the first day is known, counting forward from it. */
-      var a = day(live('event_date'));
-      for (var i = 1; i <= 9; i++) {
+      if (!part('end') || !start || !end) return;
+      var multi = matches('coverage=Multiple days');
+      show(part('end'), multi && !start.disabled);
+      var a = day(live('event_date')), b = day(live('end_date'));
+      end.min = a ? iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1)) : today;
+      spanDays = multi && a && b ? Math.round((b - a) / 864e5) + 1 : 0;
+      dated = spanDays >= 2 && spanDays <= MAXDAYS;
+      show(part('count'), multi && !dated && (start.disabled || spanDays > MAXDAYS));
+      var n = dated ? spanDays : (parseInt(live('days'), 10) || 0);
+      if (!dated && n > 4) n = 0;
+      show(part('note'), !dated && live('days') === '5 or more days');
+      for (var i = 1; ; i++) {
         var pick = form.elements['day_' + i];
         if (!pick) break;
+        show(pick.parentNode, i <= n);
         var text = pick.parentNode.querySelector('span');
         if (!text.getAttribute('data-qf-base')) text.setAttribute('data-qf-base', text.textContent);
-        var when = a ? ' (' + nice(iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + i - 1)), true) + ')' : '';
+        var when = dated ? ' (' + nice(iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + i - 1)), true) + ')' : '';
         text.textContent = text.getAttribute('data-qf-base') + when;
+        var opt = pick.querySelector('option[data-qf-skip]');
+        if (dated && !opt) {
+          opt = document.createElement('option');
+          opt.textContent = SKIP;
+          opt.setAttribute('data-qf-skip', '');
+          pick.insertBefore(opt, pick.options[pick.options.length - 1]);
+        }
+        if (!dated && opt && i <= n) { if (pick.value === SKIP) pick.value = ''; pick.removeChild(opt); }
       }
     }
     function clear(el) {
@@ -1045,7 +1079,7 @@
         if (el.required && !v) bad = el.getAttribute('data-qf-msg') || 'Please fill this in.';
         else if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) bad = 'That email address looks incomplete. Please check it.';
         else if (el.type === 'date' && v && v < today) bad = 'Choose a date that has not passed.';
-        else if (el.name === 'end_date' && v && value('event_date') && v < value('event_date')) bad = 'The last day should be on or after the first day.';
+        else if (el.name === 'end_date' && v && value('event_date') && v <= value('event_date')) bad = 'Choose a day after the first day. For a single day, pick Half day or Full day above.';
         if (bad) { flag(el, bad); names.push(el.name); if (!first) first = el; }
       });
       if (first) track({ event: 'quote_form_error', quote_form: kind, quote_form_fields: names.join(',') });
@@ -1111,6 +1145,13 @@
         data.append(el.name, v);
         if (as && v && !seen[as]) { seen[as] = 1; data.append(as, shown); }
         rows.push({ label: label(el), text: shown, section: section, kind: el.type });
+        /* With a picker per date, the number of coverage days is counted from the pickers. */
+        if (el.name === 'end_date' && dated) {
+          var covered = 0;
+          for (var d = 1; d <= spanDays; d++) if (form.elements['day_' + d] && form.elements['day_' + d].value !== SKIP) covered++;
+          data.append('days', covered + (covered === 1 ? ' day' : ' days'));
+          rows.push({ label: 'Days of headshot coverage', text: covered + ' of ' + spanDays + ' event days', section: section, kind: 'text' });
+        }
       });
       /* The lead email leads with the contact details, whatever order the form asks in. */
       rows = rows.filter(function (r) { return r.section === 'Contact'; }).concat(rows.filter(function (r) { return r.section !== 'Contact'; }));
