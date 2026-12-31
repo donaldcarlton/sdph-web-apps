@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-30 19:48 PST -->
+<!-- draft build: 2026-12-30 20:16 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -697,18 +697,18 @@
 <ol class="sdph-ev-g3 sdph-ev-next"><li><span class="sdph-ev-num">1</span><p>You send the details. It takes about a minute.</p></li><li><span class="sdph-ev-num">2</span><p>We reply with a quote and answer any venue questions.</p></li><li><span class="sdph-ev-num">3</span><p>A signed agreement and $500 retainer reserve your date.</p></li></ol>
 <div class="sdph-ev-form sdph-ev-rv"><form class="sdph-qf" data-qf="event" data-qf-title="Event booth quote request" action="#" method="post" novalidate aria-label="Event headshot booth quote request">
 <div class="sdph-qf-grid">
-<label class="sdph-qf-f"><span>Full name <i aria-hidden="true">*</i></span><input name="name" type="text" autocomplete="name" required></label>
+<label class="sdph-qf-f" data-qf-group="Contact"><span>Full name <i aria-hidden="true">*</i></span><input name="name" type="text" autocomplete="name" required></label>
 <label class="sdph-qf-f"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
 <label class="sdph-qf-f"><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
 <label class="sdph-qf-f"><span>Company or organization</span><input name="company" type="text" autocomplete="organization"></label>
-<label class="sdph-qf-f"><span>Event date <i aria-hidden="true">*</i></span><input name="event_date" type="date" data-qf-as="date" required></label>
+<label class="sdph-qf-f" data-qf-group="Event"><span>Event date <i aria-hidden="true">*</i></span><input name="event_date" type="date" data-qf-as="date" required></label>
 <label class="sdph-qf-f"><span>Coverage needed <i aria-hidden="true">*</i></span><select name="coverage" required><option value="">Choose one</option><option>Half day (up to 4 hours)</option><option>Full day (up to 8 hours)</option><option>Multiple days</option><option>Not sure yet</option></select></label>
 <label class="sdph-qf-f" data-qf-show="coverage=Multiple days" hidden><span>Last day of the event</span><input name="end_date" type="date"></label>
 <label class="sdph-qf-f" data-qf-show="coverage=Multiple days" hidden><span>Days of headshot coverage</span><select name="days"><option value="">Choose one</option><option>2 days</option><option>3 days</option><option>4 days</option><option>5 or more days</option><option>Not sure yet</option></select></label>
 <label class="sdph-qf-f sdph-qf-wide"><span>Venue or city <i aria-hidden="true">*</i></span><input name="venue" type="text" data-qf-as="location" placeholder="Hotel, convention center, or city" required></label>
 <label class="sdph-qf-f"><span>Expected attendees</span><select name="attendees" data-qf-as="headcount"><option value="">Choose one</option><option>Under 100</option><option>100 to 250</option><option>250 to 500</option><option>500 to 1,000</option><option>More than 1,000</option><option>Not sure yet</option></select></label>
 <label class="sdph-qf-f" data-qf-show="attendees=250 to 500|500 to 1,000|More than 1,000" hidden><span>Number of booths</span><select name="booths"><option>Recommend what we need</option><option>1 booth</option><option>2 booths</option><option>3 or more booths</option></select></label>
-<fieldset class="sdph-qf-f sdph-qf-wide"><legend>Add-ons you are interested in <em>optional</em></legend><div class="sdph-qf-checks">
+<fieldset class="sdph-qf-f sdph-qf-wide" data-qf-group="Add-ons and notes"><legend>Add-ons you are interested in <em>optional</em></legend><div class="sdph-qf-checks">
 <label class="sdph-qf-check"><input type="checkbox" name="addons" value="Retouching for every attendee">Retouching for every attendee</label>
 <label class="sdph-qf-check"><input type="checkbox" name="addons" value="Hair and makeup artist">Hair and makeup artist</label>
 <label class="sdph-qf-check"><input type="checkbox" name="addons" value="Custom backdrop or signage">Custom backdrop or signage</label>
@@ -897,6 +897,7 @@
   var HOOK = 'https://hooks.zapier.com/hooks/catch/26507972/4isv9ot/';
   var EVENTS = { event: 'quote_requested_events', team: 'quote_requested_teams' };
   function each(list, fn) { [].forEach.call(list, fn); }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function nice(v) {
@@ -1004,12 +1005,14 @@
       if (!/^https:\/\//.test(HOOK)) { fail(); return; }
       /* Every form type sends the same core keys (name, email, date, location, headcount, summary, subject),
          so one webhook and one lead log serve the event, team and general quote forms alike. */
-      var data = new URLSearchParams(), groups = {}, lines = [], seen = {};
+      var data = new URLSearchParams(), groups = {}, rows = [], seen = {}, section = '';
       each(form.querySelectorAll('input, select, textarea'), function (el) {
         if (el.disabled || !el.name || el.name === 'website') return;
+        var box = el.closest ? el.closest('.sdph-qf-f') : null;
+        if (box && box.getAttribute('data-qf-group')) section = box.getAttribute('data-qf-group');
         var v = String(el.value || '').trim();
         if (el.type === 'checkbox' || el.type === 'radio') {
-          if (!groups[el.name]) groups[el.name] = { label: label(el), picks: [] };
+          if (!groups[el.name]) { groups[el.name] = { label: label(el), picks: [], section: section, kind: 'list' }; rows.push(groups[el.name]); }
           if (el.checked) groups[el.name].picks.push(v);
           return;
         }
@@ -1017,24 +1020,46 @@
         data.append(el.name, v);
         var as = el.getAttribute('data-qf-as');
         if (as && !seen[as]) { seen[as] = 1; data.append(as, shown); }
-        if (v) lines.push(label(el) + ': ' + shown);
+        rows.push({ label: label(el), text: shown, section: section, kind: el.type });
       });
-      Object.keys(groups).forEach(function (k) {
-        var picks = groups[k].picks.join(', ');
-        data.append(k, picks);
-        if (picks) lines.push(groups[k].label + ': ' + picks);
+      var lines = [], html = [], last = null;
+      var who = value('company') || name;
+      var title = form.getAttribute('data-qf-title') || 'Quote request';
+      var stamp = new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', dateStyle: 'medium', timeStyle: 'short' });
+      rows.forEach(function (r) {
+        if (r.picks) { data.append(Object.keys(groups).filter(function (k) { return groups[k] === r; })[0], r.picks.join(', ')); r.text = r.picks.join(', '); }
+        if (!r.text) return;
+        lines.push(r.label + ': ' + r.text);
+        if (r.section && r.section !== last) {
+          last = r.section;
+          html.push('<p style="margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid #9aa1ab;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase">' + esc(r.section) + '</p>');
+        }
+        var val = esc(r.text).replace(/\n/g, '<br>');
+        if (r.kind === 'email') val = '<a href="mailto:' + esc(r.text) + '">' + val + '</a>';
+        if (r.kind === 'tel') val = '<a href="tel:' + esc(r.text.replace(/[^0-9+]/g, '')) + '">' + val + '</a>';
+        if (r.picks) val = r.picks.map(esc).join('<br>');
+        html.push('<p style="margin:0 0 14px"><b>' + esc(r.label.replace(/\?$/, '')) + '</b><br>' + val + '</p>');
       });
       ['date', 'location', 'headcount'].forEach(function (k) { if (!seen[k]) data.append(k, ''); });
       ['phone', 'company', 'heard'].forEach(function (k) { if (!data.has(k)) data.append(k, ''); });
-      var who = value('company') || name;
-      var what = (form.getAttribute('data-qf-title') || 'Quote request') + ': ' + who;
+      var what = title + ': ' + who;
       if (seen.date && data.get('date')) what += ', ' + data.get('date');
+      var facts = [data.get('date'), data.get('location'), data.get('headcount')].filter(Boolean).map(esc).join(' &nbsp;|&nbsp; ');
       data.append('subject', what);
       data.append('summary', lines.join('\n'));
+      /* The same details laid out for the lead email: a headline, the key facts on one line, then labelled sections. */
+      data.append('summary_html',
+        '<div style="font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;max-width:640px">' +
+        '<p style="margin:0 0 4px;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#3d8cf7">New ' + esc(title.toLowerCase()) + '</p>' +
+        '<p style="margin:0 0 6px;font-size:24px;line-height:1.25;font-weight:bold">' + esc(who) + '</p>' +
+        (facts ? '<p style="margin:0;font-size:15px">' + facts + '</p>' : '') +
+        html.join('') +
+        '<p style="margin:28px 0 0;padding-top:12px;border-top:1px solid #9aa1ab;font-size:13px">Received ' + esc(stamp) + ' from ' + esc(location.hostname.replace(/^www\./, '') + location.pathname) + '<br>Hit reply to answer ' + esc(name.split(/\s+/)[0]) + ' directly.</p>' +
+        '</div>');
       data.append('first_name', name.split(/\s+/)[0]);
       data.append('form', kind);
       data.append('page', location.pathname);
-      data.append('submitted', new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', dateStyle: 'medium', timeStyle: 'short' }));
+      data.append('submitted', stamp);
       btn.disabled = true;
       btn.textContent = 'Sending...';
       fetch(HOOK, { method: 'POST', mode: 'no-cors', body: data })
