@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-30 19:38 PST -->
+<!-- draft build: 2026-12-30 19:41 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -923,13 +923,26 @@
       return text ? text.textContent.replace(/\s+/g, ' ').trim() : el.name;
     }
     function value(name) { var el = form.elements[name]; return el && el.value ? String(el.value).trim() : ''; }
+    /* A rule reads "field=Value|Other value". A field that is itself hidden counts as empty,
+       so follow-up questions can be nested (session type, then coverage, then end date). */
+    function live(name) {
+      var el = form.elements[name];
+      if (!el) return '';
+      var one = el.length && !el.tagName ? el[0] : el;
+      return one.disabled ? '' : String(el.value || '').trim();
+    }
     function sync() {
-      each(form.querySelectorAll('[data-qf-show]'), function (box) {
-        var rule = box.getAttribute('data-qf-show').split('=');
-        var show = rule[1].split('|').indexOf(value(rule[0])) > -1;
-        box.hidden = !show;
-        each(box.querySelectorAll('input, select, textarea'), function (c) { c.disabled = !show; });
-      });
+      for (var pass = 0; pass < 4; pass++) {
+        var changed = false;
+        each(form.querySelectorAll('[data-qf-show]'), function (box) {
+          var rule = box.getAttribute('data-qf-show').split('=');
+          var show = rule[1].split('|').indexOf(live(rule[0])) > -1;
+          if (box.hidden === show) changed = true;
+          box.hidden = !show;
+          each(box.querySelectorAll('input, select, textarea'), function (c) { c.disabled = !show; });
+        });
+        if (!changed) break;
+      }
       var start = form.elements.event_date, end = form.elements.end_date;
       if (start && end) end.min = start.value || today;
     }
@@ -1012,6 +1025,7 @@
         if (picks) lines.push(groups[k].label + ': ' + picks);
       });
       ['date', 'location', 'headcount'].forEach(function (k) { if (!seen[k]) data.append(k, ''); });
+      ['phone', 'company', 'heard'].forEach(function (k) { if (!data.has(k)) data.append(k, ''); });
       var who = value('company') || name;
       var what = (form.getAttribute('data-qf-title') || 'Quote request') + ': ' + who;
       if (seen.date && data.get('date')) what += ', ' + data.get('date');
