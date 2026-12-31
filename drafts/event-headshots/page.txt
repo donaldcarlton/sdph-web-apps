@@ -1,3 +1,4 @@
+<!-- draft build: 2026-12-30 19:12 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
