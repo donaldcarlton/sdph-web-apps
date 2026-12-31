@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-31 13:05 PST -->
+<!-- draft build: 2026-12-31 13:07 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -941,10 +941,10 @@
   function track(data) {
     try {
       var dl = (window.dataLayer = window.dataLayer || []);
-      dl.push(data);
-      var p = { send_to: GA4 }, k;
+      var name = data.event, p = { send_to: GA4 }, k;
       for (k in data) if (k !== 'event') p[k] = data[k];
-      (function () { dl.push(arguments); })('event', data.event, p);
+      dl.push(data);
+      (function () { dl.push(arguments); })('event', name, p);
     } catch (x) {}
   }
 
