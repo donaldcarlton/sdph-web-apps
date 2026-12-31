@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-30 20:16 PST -->
+<!-- draft build: 2026-12-31 12:28 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -371,6 +371,7 @@
 .sdph-qf .sdph-qf-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--qf-blue); }
 .sdph-qf .sdph-qf-check:has(input:checked) { border-color: var(--qf-blue); background: #eef4fc; }
 .sdph-qf .sdph-qf-check:has(input:focus-visible) { outline: 3px solid rgba(61, 140, 247, .45); outline-offset: 1px; }
+.sdph-qf .sdph-qf-note { margin: -4px 0 0; font-size: 14px; line-height: 1.45; color: var(--qf-muted) !important; }
 .sdph-qf .sdph-qf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .sdph-qf .sdph-qf-err { margin: 20px 0 0; padding: 14px 16px; background: #fdecea; border-radius: 8px; font-size: 15px; color: #7a1a14 !important; }
 .sdph-qf .sdph-qf-err a { color: inherit; font-weight: 600; }
@@ -705,6 +706,11 @@
 <label class="sdph-qf-f"><span>Coverage needed <i aria-hidden="true">*</i></span><select name="coverage" required><option value="">Choose one</option><option>Half day (up to 4 hours)</option><option>Full day (up to 8 hours)</option><option>Multiple days</option><option>Not sure yet</option></select></label>
 <label class="sdph-qf-f" data-qf-show="coverage=Multiple days" hidden><span>Last day of the event</span><input name="end_date" type="date"></label>
 <label class="sdph-qf-f" data-qf-show="coverage=Multiple days" hidden><span>Days of headshot coverage</span><select name="days"><option value="">Choose one</option><option>2 days</option><option>3 days</option><option>4 days</option><option>5 or more days</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-show="days=2 days|3 days|4 days" hidden><span>Day 1 coverage</span><select name="day_1"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-show="days=2 days|3 days|4 days" hidden><span>Day 2 coverage</span><select name="day_2"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-show="days=3 days|4 days" hidden><span>Day 3 coverage</span><select name="day_3"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-show="days=4 days" hidden><span>Day 4 coverage</span><select name="day_4"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<p class="sdph-qf-note sdph-qf-wide" data-qf-show="days=5 or more days" hidden>For five or more days, tell us the hours for each day in the notes below.</p>
 <label class="sdph-qf-f sdph-qf-wide"><span>Venue or city <i aria-hidden="true">*</i></span><input name="venue" type="text" data-qf-as="location" placeholder="Hotel, convention center, or city" required></label>
 <label class="sdph-qf-f"><span>Expected attendees</span><select name="attendees" data-qf-as="headcount"><option value="">Choose one</option><option>Under 100</option><option>100 to 250</option><option>250 to 500</option><option>500 to 1,000</option><option>More than 1,000</option><option>Not sure yet</option></select></label>
 <label class="sdph-qf-f" data-qf-show="attendees=250 to 500|500 to 1,000|More than 1,000" hidden><span>Number of booths</span><select name="booths"><option>Recommend what we need</option><option>1 booth</option><option>2 booths</option><option>3 or more booths</option></select></label>
