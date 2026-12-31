@@ -1,4 +1,4 @@
-<!-- draft build: 2026-12-31 14:23 PST -->
+<!-- draft build: 2026-12-31 14:29 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -734,9 +734,9 @@
 <label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 6 coverage</span><select name="day_6"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
 <label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 7 coverage</span><select name="day_7"><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
 <p class="sdph-qf-note sdph-qf-wide" data-qf-plan="note" hidden>For five or more days, tell us the hours for each day in the notes below.</p>
-<label class="sdph-qf-f sdph-qf-wide"><span>Venue name or address <i aria-hidden="true">*</i></span><input name="venue" type="text" data-qf-as="location" data-qf-msg="Enter the venue name or address, or the city if the venue is not set." placeholder="Hotel, convention center, office, or city" required></label>
+<label class="sdph-qf-f sdph-qf-wide"><span>Venue name or address</span><input name="venue" type="text" data-qf-as="location" placeholder="Hotel, convention center, office, or city"></label>
 <label class="sdph-qf-f"><span>Expected attendees</span><input name="attendees" type="text" data-qf-as="headcount" placeholder="A number, a range, or not sure"></label>
-<label class="sdph-qf-f" data-qf-show="attendees&gt;=250" hidden><span>Number of booths</span><select name="booths"><option>Recommend what we need</option><option>1 booth</option><option>2 booths</option><option>3 or more booths</option></select></label>
+<label class="sdph-qf-f" data-qf-show="attendees&gt;=250" hidden><span>Number of booths</span><select name="booths"><option>1 booth</option><option>2 booths</option><option>3 or more booths</option><option>Not sure, please advise</option></select></label>
 <fieldset class="sdph-qf-f sdph-qf-wide" data-qf-group="Add-ons and notes"><legend>Add-ons you are interested in</legend><div class="sdph-qf-checks">
 <label class="sdph-qf-check"><input type="checkbox" name="addons" value="Retouching for every attendee">Retouching for every attendee</label>
 <label class="sdph-qf-check"><input type="checkbox" name="addons" value="Hair and makeup artist">Hair and makeup artist</label>
