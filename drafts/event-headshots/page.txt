@@ -1,4 +1,4 @@
-<!-- draft build: 2027-01-01 14:38 PST -->
+<!-- draft build: 2027-01-01 14:39 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -228,7 +228,9 @@
 .sdph-ev .sdph-ev-rc-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--ev-blue); opacity: 0; transition: opacity .25s ease; }
 .sdph-ev .sdph-ev-rc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(17, 17, 17, .12); }
 .sdph-ev .sdph-ev-rc-card:hover::before { opacity: 1; }
-.sdph-ev .sdph-ev-rc-title { font: 600 23px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .01em; text-transform: none; }
+.sdph-ev .sdph-ev-rc-title { font: 500 23px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .02em; text-transform: none; }
+/* FAQ questions are H3 for heading order. Keep the weight and spacing they had as H4, over the site-wide H3 rule. */
+.sdph-ev .sdph-ev-faq summary h3.sdph-ev-h4 { font-weight: 600 !important; letter-spacing: .01em !important; }
 .sdph-ev .sdph-ev-rc-quote { font-size: 15.5px; line-height: 1.7; color: var(--ev-body); }
 .sdph-ev .sdph-ev-rc-on .sdph-ev-rc-quote { max-height: calc(1.7em * 5); overflow: hidden; }
 .sdph-ev .sdph-ev-rc-on .sdph-ev-rc-quote.sdph-ev-rc-open { max-height: none; }
