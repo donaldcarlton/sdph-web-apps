@@ -1,4 +1,4 @@
-<!-- draft build: 2027-01-01 15:40 PST -->
+<!-- draft build: 2027-01-01 15:47 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -458,7 +458,9 @@
    (those devices show no "mm/dd/yyyy" placeholder of their own). */
 @supports (-webkit-touch-callout: none) {
   .sdph-qf input[type=date]::-webkit-date-and-time-value { text-align: left; }
-  .sdph-qf input[type=date].sdph-qf-blank::before { content: 'Tap to choose a date'; color: #8a919b; }
+  /* Fixed height and one-line hint, so the hint can never stretch the box. */
+  .sdph-qf input[type=date] { height: 50px; overflow: hidden; }
+  .sdph-qf input[type=date].sdph-qf-blank::before { content: 'Tap to choose a date'; display: inline-block; flex: none; width: max-content; white-space: nowrap; line-height: 24px; color: #7b828d; }
   .sdph-qf input[type=date].sdph-qf-blank:disabled::before { content: ''; }
 }
 </style>
