@@ -1,4 +1,4 @@
-<!-- draft build: 2027-01-01 15:17 PST -->
+<!-- draft build: 2027-01-01 15:40 PST -->
 <!-- SDPH Event Headshot Booths v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -361,6 +361,31 @@
 .sdph-ev .sdph-ev-close .sdph-ev-btn { margin-top: 28px; }
 @media (max-width: 680px) { .sdph-ev .sdph-ev-sec.sdph-ev-close { padding: 52px 0; } }
 
+/* Phones and small tablets: each section reads heading, then picture, then details. Desktop is unchanged. */
+@media (max-width: 820px) {
+  /* Built for: heading and line above the video, buttons under it */
+  .sdph-ev #ev-uses .sdph-ev-uses-top { display: flex; flex-direction: column; gap: 18px; }
+  .sdph-ev #ev-uses .sdph-ev-uses-top > .sdph-ev-stack { display: contents; }
+  .sdph-ev #ev-uses .sdph-ev-uses-top h2 { order: 1; }
+  .sdph-ev #ev-uses .sdph-ev-uses-top .sdph-ev-stack > p { order: 2; }
+  .sdph-ev #ev-uses .sdph-ev-uses-top > figure { order: 3; margin: 6px 0; }
+  .sdph-ev #ev-uses .sdph-ev-uses-top .sdph-ev-cta-btns { order: 4; }
+  /* Why: portraits between the intro and the benefits */
+  .sdph-ev #ev-why > .sdph-ev-wrap { gap: 18px; }
+  .sdph-ev #ev-why .sdph-ev-stack { display: contents; }
+  .sdph-ev #ev-why h2 { order: 1; }
+  .sdph-ev #ev-why .sdph-ev-stack > p { order: 2; }
+  .sdph-ev #ev-why .sdph-ev-quad { order: 3; margin: 14px 0 22px; }
+  .sdph-ev #ev-why .sdph-ev-benefits { order: 4; margin-top: 0; }
+  /* How it works: portrait strip under the heading, then the steps */
+  .sdph-ev #ev-how { display: flex; flex-direction: column; }
+  .sdph-ev #ev-how > .sdph-ev-wrap:first-child { display: contents; }
+  .sdph-ev #ev-how .sdph-ev-split-head { order: 1; padding: 0 22px; margin-bottom: 0; }
+  .sdph-ev #ev-how .sdph-ev-faces { order: 2; width: 100%; max-width: none; margin: 0; box-sizing: border-box; padding-top: 30px; padding-bottom: 40px; }
+  .sdph-ev #ev-how .sdph-ev-steps { order: 3; padding: 0 22px; }
+  .sdph-ev #ev-how > .sdph-ev-wrap:last-child { order: 4; width: 100%; margin: 0; box-sizing: border-box; }
+}
+
 /* ---- Quote form (shared component: class prefix sdph-qf) ---- */
 .sdph-qf, .sdph-qf-done { --qf-blue: #1e73d2; --qf-line: #c9d0d9; --qf-text: #1a1a1a; --qf-muted: #555b66; --qf-bad: #b3261e; font: 400 16px/1.5 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--qf-text); text-align: left; }
 .sdph-qf * , .sdph-qf-done * { box-sizing: border-box; }
@@ -427,6 +452,14 @@
   .sdph-qf .sdph-qf-btn { width: 100%; }
   .sdph-qf .sdph-qf-actions { justify-content: center; text-align: center; }
   .sdph-ev .sdph-ev-form { padding: 24px 18px 26px; }
+}
+
+/* iPhone and iPad only: a picked date sits left like the other fields, and an empty date box shows a hint
+   (those devices show no "mm/dd/yyyy" placeholder of their own). */
+@supports (-webkit-touch-callout: none) {
+  .sdph-qf input[type=date]::-webkit-date-and-time-value { text-align: left; }
+  .sdph-qf input[type=date].sdph-qf-blank::before { content: 'Tap to choose a date'; color: #8a919b; }
+  .sdph-qf input[type=date].sdph-qf-blank:disabled::before { content: ''; }
 }
 </style>
 <div class="sdph-ev sdph-ev-page">
@@ -1037,6 +1070,8 @@
         el.textContent = matches(el.getAttribute('data-qf-alt')) ? el.getAttribute('data-qf-alt-text') : el.getAttribute('data-qf-base');
       });
       plan();
+      /* Marks empty date boxes so iPhones can show a hint in them (see form.css). */
+      each(form.querySelectorAll('input[type=date]'), function (d) { d.classList.toggle('sdph-qf-blank', !d.value); });
     }
     /* Dates drive the coverage questions.
        One date: a single required "Coverage needed" picker.
