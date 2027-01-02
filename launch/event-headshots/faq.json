@@ -33,15 +33,19 @@
  },
  {
   "q": "What does an event headshot booth cost?",
-  "a": "A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day."
+  "a": "A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Basic retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day."
  },
  {
   "q": "What's included in the booth fee?",
-  "a": "Everything needed for a complete headshot experience: a photographer and assistant, studio lighting and backdrop, setup and breakdown, QR code and kiosk sign-up, 15 to 30 images per person in a private gallery delivered within minutes, the participant list after the event, VIP time slots, travel within San Diego County, and ongoing gallery hosting. Retouching for every attendee, a hair and makeup artist, and custom backdrops or signage are optional add-ons."
+  "a": "Everything needed for a complete headshot experience: a photographer and assistant, studio lighting and backdrop, setup and breakdown, QR code and kiosk sign-up, 15 to 30 images per person in a private gallery delivered within minutes, the participant list after the event, VIP time slots, travel within San Diego County, and ongoing gallery hosting. Basic retouching for every attendee, a hair and makeup artist, and custom backdrops or signage are optional add-ons."
  },
  {
   "q": "Can attendees get retouched images?",
-  "a": "Yes. You can add professional retouching for every attendee at $750 per half day or $1,500 per full day, or attendees can buy retouching individually from their private gallery. Retouched images are delivered in 3 to 5 business days."
+  "a": "Yes. You can add basic retouching for every attendee at $750 per half day or $1,500 per full day, or attendees can buy retouching individually from their private gallery. Retouched images are delivered in 3 to 5 business days."
+ },
+ {
+  "q": "What is the difference between a team session and an event headshot booth?",
+  "a": "A team session gives each person about 5 minutes of guided time, usually on a schedule your team signs up for, and includes one image per person retouched in detail by our retoucher. An event headshot booth is built for attendees dropping in: each person gets 2 to 3 minutes, and retouching is not included in the day rate. Basic retouching for every attendee is an optional add-on. For headshots on your company website or directory, a team session is the better fit."
  },
  {
   "q": "Do you offer hair and makeup services?",
