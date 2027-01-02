@@ -104,11 +104,15 @@ team_incl = ['Mobile studio setup with professional lighting and backdrop, for o
              'High resolution and web resolution files',
              'Commercial and personal usage license for all delivered images']
 TEAM_SPACE = 'On-site sessions need a minimum of 10 x 10 feet of cleared floor space to set up the mobile studio (backdrop and lighting).'
-# Team pricing, confirmed by Donald 2027-01-01: "from" rates per person by team size. The first three are the lowest rates in his
-# June to December 2026 quotes for those sizes. The time is his estimate of 5 minutes per person, with 8 hours to a day.
-TEAM_TIERS = [('3 to 9 people', '$140', '15 to 45 minutes'), ('10 to 24 people', '$120', '1 to 2 hours'), ('25 to 49 people', '$100', '2 to 4 hours'),
+# Team pricing, confirmed by Donald 2027-01-01 and 01-02: "from" rates per person by team size. He raised 3 to 9 people to $150 on 01-02
+# (3 to 4 people are $180, so the top rate is a floor, never a ceiling: nothing on the page may present it as the most a team pays).
+# The $120 and $100 rates are the lowest in his June to December 2026 quotes for those sizes. The time is his estimate of 5 minutes per person, with 8 hours to a day.
+TEAM_TIERS = [('3 to 9 people', '$150', '15 to 45 minutes'), ('10 to 24 people', '$120', '1 to 2 hours'), ('25 to 49 people', '$100', '2 to 4 hours'),
               ('50 to 99 people', '$90', '4 to 8 hours'), ('100 to 149 people', '$80', '1 to 2 days'), ('150+ people', '$75', '2 or more days')]
 TEAM_LOW, TEAM_HIGH = TEAM_TIERS[-1][1], TEAM_TIERS[0][1]
+_sz = lambda size: size.replace(' people', '').replace('150+', '150 or more')
+TEAM_RATES_TEXT = (f'from {TEAM_TIERS[0][1]} per person for {_sz(TEAM_TIERS[0][0])} people, '
+                   + ', '.join(f'{r} for {_sz(sz)}' for sz, r, t in TEAM_TIERS[1:-1]) + f', and {TEAM_TIERS[-1][1]} for {_sz(TEAM_TIERS[-1][0])}')
 # Most team sessions are on-site, so the setup fee and travel lead this list and are not called optional. Travel carries no number (Donald).
 team_fees = [('On-site setup fee', 'We bring the studio to your office or hotel. Studio sessions have no setup fee.', '$399'),
              ('Travel fee', 'No travel fee within San Diego County. Quoted for locations outside the county.', 'Quoted'),
@@ -146,7 +150,7 @@ faqs = [
     ('Do I need to pay a deposit to book?',
      'Individual sessions are booked online with no deposit required. Corporate team sessions are reserved with a $500 retainer. Event headshot booths are reserved with a signed photography agreement and a $500 retainer per event day.'),
     ('How much do corporate team headshots cost?',
-     "Team headshots are priced per person, and the rate drops as your team grows: from $140 per person for 3 to 9 people, $120 for 10 to 24, $100 for 25 to 49, $90 for 50 to 99, $80 for 100 to 149, and $75 for 150 or more. Most team sessions take place at your office or hotel, which adds a $399 on-site setup fee. There is no travel fee within San Diego County, and travel outside the county is quoted with your session. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."),
+     "Team headshots are priced per person, and the rate drops as your team grows: " + TEAM_RATES_TEXT + ". Most team sessions take place at your office or hotel, which adds a $399 on-site setup fee. There is no travel fee within San Diego County, and travel outside the county is quoted with your session. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."),
     ('Do you offer group or team discounts?',
      "Yes. Team headshots are priced per person, and the per-person rate drops as your group gets larger. Event headshot booths are priced by the half day or full day, with a lower rate for each additional full day. Request a quote from either page and we'll respond within 24 hours."),
     ('What does an event headshot booth cost?',
@@ -196,7 +200,7 @@ hero = f'''<!-- ============================================================
   </div>
   <nav class="sdph-pch-paths" aria-label="Pricing by service">
     {path('#pc-individual', 'Individuals', 'Sessions from <b>$229</b>')}
-    {path('#pc-teams', 'Teams', f'<b>{TEAM_LOW}</b> to <b>{TEAM_HIGH}</b> per person')}
+    {path('#pc-teams', 'Teams', f'<b>{TEAM_LOW}</b> to <b>{TEAM_HIGH}+</b> per person')}
     {path('#pc-events', 'Events', 'Booths from <b>$2,999</b> per half day')}
   </nav>
 </div>
@@ -335,9 +339,9 @@ num = lambda s: s.replace('$', '').replace(',', '') + '.00'
 ind_offers = [offer(n, num(p), href, f'{specs[0]}, {specs[1]}, {specs[2]}.'.replace(' session,', ' studio session,')) for n, p, specs, d, href, k, t in plans]
 ind_offers += [offer(n, num(p), href, specs.replace(' · ', ', ') + '.') for _, _, rows in more for n, p, specs, d, href, k in rows]
 team_cat = {'@type': 'OfferCatalog', 'name': 'Corporate Team Headshots', 'url': BASE + L_TEAM,
-            'description': 'Priced per person by team size: from $140 per person for 3 to 9 people down to $75 per person for 150 or more. On-site at your office or hotel, or in studio, for teams of 3 to 300+. A $500 retainer reserves the date.',
+            'description': f'Priced per person by team size: from {TEAM_HIGH} per person for 3 to 9 people down to {TEAM_LOW} per person for 150 or more. On-site at your office or hotel, or in studio, for teams of 3 to 300+. A $500 retainer reserves the date.',
             'itemListElement': [
-                {'@type': 'AggregateOffer', 'name': 'Team headshots, per person', 'lowPrice': num(TEAM_LOW), 'highPrice': num(TEAM_HIGH), 'priceCurrency': 'USD', 'url': BASE + L_TEAM,
+                {'@type': 'AggregateOffer', 'name': 'Team headshots, per person', 'lowPrice': num(TEAM_LOW), 'priceCurrency': 'USD', 'url': BASE + L_TEAM,
                  'description': 'Per-person rate by team size: ' + ', '.join(f'{size} from {rate}' for size, rate, t in TEAM_TIERS) + '.'},
                 offer('On-site setup fee', '399.00', L_TEAM, 'For sessions at your office or hotel. Studio sessions have no setup fee.'),
                 offer('Group photos', '249.00', L_TEAM, 'From $249.'),
