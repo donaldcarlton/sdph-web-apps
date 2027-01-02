@@ -29,20 +29,23 @@ L_INDIVIDUAL = '/individual-headshots'
 
 # ---------------------------------------------------------------- images (portfolio and event page images already on the site)
 IMG = {
-    'express':  ('162588e8-3cfb-4623-b5dd-f0ed4a9b1536/Headshots_San_Diego-47.jpg', 1440, 1029, 'Professional headshot of a woman in a black blazer on a light gray backdrop by ' + SBS),
-    'pro':      ('91073387-50b5-4478-a543-49710bd8b22e/Headshots_San_Diego-26.jpg', 1440, 1029, 'Professional headshot of a man in a gray plaid blazer on a dark gray backdrop by ' + SBS),
-    'exec':     ('603512bb-f960-445f-b10e-95869b2a89ba/Headshots_San_Diego-17.jpg', 1440, 1029, 'Professional headshot of a woman in a blue blazer on a medium gray backdrop by ' + SBS),
-    'mobile':   ('a8e4d10b-5830-4e02-b9d3-95c98ce9b8a9/Headshots_San_Diego-24.jpg', 1440, 1029, 'Headshot of a woman in a navy blazer on a gray backdrop'),
-    'enviro':   ('1743490059386-KNI1LEPGVUP08F7H0WDD/0046_SDPH_%25282%2529.jpg', 1841, 1315, 'Environmental headshot of a woman in a black blazer in an office setting'),
-    'eras':     ('1fe10cf8-f554-4418-bf49-5afc171c0c74/Headshots_San_Diego-61.jpg', 1440, 1029, 'Headshot of a physician in a white coat'),
-    'military': ('77fe3816-6572-487f-8775-38b8c6881946/Headshots_San_Diego-20.jpg', 1029, 1440, 'Official portrait of a Navy officer in front of an American flag'),
+    # The seven session photos are the ones on the booking cards at /online-booking (Donald, 2027-01-02), so each session shows the same
+    # face here and where it is booked. The last value is the crop position those cards use for a square frame.
+    'express':  ('c4fce6dd-e028-454e-b625-4fb3ff0d85d9/Headshots_San_Diego-56.jpg', 1440, 1029, 'Professional headshot of a man in a black sweater on a white backdrop by ' + SBS, '75% 20%'),
+    'pro':      ('9fa5bd22-59ab-44cd-a707-3710191d092c/Headshots_San_Diego-37.jpg', 1440, 1029, 'Professional headshot of a woman in a gray top on a dark gray backdrop by ' + SBS, '70% 20%'),
+    'exec':     ('509b7e78-2d75-43b2-815c-9eb8f30722d9/Headshot_San_Diego-69.jpg', 1440, 1029, 'Professional headshot of a woman in a white blazer on a tan backdrop by ' + SBS, '65% 20%'),
+    'mobile':   ('982c0415-cca6-4ef1-b6ca-bab73321da46/Headshots_San_Diego-31.jpg', 1440, 1029, 'Headshot of a man in a navy blazer on a dark gray backdrop', '40% 20%'),
+    'enviro':   ('df56a20d-a80c-4b2b-9eb7-1746f5f8f3d5/Headshots_San_Diego-57.jpg', 1440, 1029, 'Environmental headshot of a woman in a black blazer in an office setting', '40% 20%'),
+    'eras':     ('8397e891-dc45-4c22-902c-994b6ebe5356/Headshots_San_Diego-15.jpg', 1440, 1029, 'Headshot of a woman in glasses and a black blazer on a gray backdrop', '70% 20%'),
+    'military': ('a9abf89a-1bdf-4c80-9145-c58073171e2e/Headshots_San_Diego-42.jpg', 1029, 1440, 'Official portrait of a Navy service member in dress uniform in front of an American flag', '50% 15%'),
     'booth':    ('a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg', 2500, 1406, 'Photographer photographing an attendee at a San Diego event headshot booth, with her image on a laptop for review'),
     'sheet':    ('184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg', 1000, 1000, 'Corporate team headshots in one consistent style by ' + SBS),
 }
 
 
 def img(key, widths, sizes, cls='', lazy=True, style='', alt=None):
-    path, w, h, a = IMG[key]
+    path, w, h, a = IMG[key][:4]
+    style = style or (f'object-position:{IMG[key][4]}' if len(IMG[key]) > 4 else '')
     a = a if alt is None else alt
     srcset = ', '.join(f'{PF}{path}?format={x}w {x}w' for x in widths)
     mid = widths[min(1, len(widths) - 1)]
@@ -52,7 +55,8 @@ def img(key, widths, sizes, cls='', lazy=True, style='', alt=None):
 
 
 def thumb(key, px, cls='', lazy=True, alt=None, style=''):
-    path, w, h, a = IMG[key]
+    path, w, h, a = IMG[key][:4]
+    style = style or (f'object-position:{IMG[key][4]}' if len(IMG[key]) > 4 else '')
     a = a if alt is None else alt
     return (f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="{PF}{path}?format=300w" alt="{E(a)}" width="{px}" height="{px}"'
             f'{f" style={chr(34)}{style}{chr(34)}" if style else ""}{" loading=" + chr(34) + "lazy" + chr(34) + " decoding=" + chr(34) + "async" + chr(34) if lazy else ""}>')
@@ -233,7 +237,7 @@ def plan_card(n, p, specs, d, href, key, top):
 
 def more_group(label, note, rows):
     items = ''.join(
-        f'<li>{thumb(key, 84, cls="sdph-pc-more-pic", style="object-position:50% 12%" if key == "military" else "")}'
+        f'<li>{thumb(key, 84, cls="sdph-pc-more-pic")}'
         f'<div class="sdph-pc-more-txt"><h4 class="sdph-pc-h4">{E(n)}</h4><p class="sdph-pc-more-specs">{E(specs)}</p><p>{E(d)}</p></div>'
         f'<div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">{p}</span><a class="sdph-pc-btn sdph-pc-btn-line" href="{href}" aria-label="Book the {E(n)} online">Book Online</a></div></li>'
         for n, p, specs, d, href, key in rows)
