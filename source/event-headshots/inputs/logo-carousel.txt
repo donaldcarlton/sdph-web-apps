@@ -1,0 +1,160 @@
+<div class="sdph-logo-carousel">
+  <style>
+    .sdph-logo-carousel {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      padding: 25px 0;
+      clip-path: inset(0 50px);
+    }
+    .sdph-logo-track {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 40px;
+      animation: sdph-scroll 100s linear infinite;
+      flex-shrink: 0;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .sdph-logo-cell {
+      flex-shrink: 0;
+    }
+    .sdph-logo-img {
+      display: block;
+      width: 200px;
+      max-width: 200px;
+      object-fit: contain;
+      filter: grayscale(1);
+    }
+    /* Mobile responsive — fixed cells with object-fit */
+    @media (max-width: 768px) {
+      .sdph-logo-carousel {
+        padding: 8px 0;
+        gap: 15px;
+        clip-path: inset(0 8px);
+      }
+      .sdph-logo-track {
+        gap: 0;
+        animation-duration: 60s;
+      }
+      .sdph-logo-cell {
+        width: 90px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 8px;
+      }
+      .sdph-logo-img {
+        height: 100% !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: contain !important;
+      }
+    }
+    /* Tablet */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .sdph-logo-carousel {
+        padding: 15px 0;
+        gap: 25px;
+        clip-path: inset(0 30px);
+      }
+      .sdph-logo-track {
+        gap: 0;
+        animation-duration: 100s;
+      }
+      .sdph-logo-cell {
+        width: 140px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 12px;
+      }
+      .sdph-logo-img {
+        height: 100% !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: contain !important;
+      }
+    }
+    @keyframes sdph-scroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-100%, 0, 0);
+      }
+    }
+  </style>
+  <div class="sdph-logo-track" aria-label="Client logos">
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/d572d2fa-0295-443e-a4d9-88ed847c063a/Dell+Logo.png" alt="Dell logo" class="sdph-logo-img" style="height:114px; width:90%" decoding="async"></div> 
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/e07c71d6-dead-46b1-b884-862d2dbf1f31/Union+Bank+Logo.png" alt="Union Bank logo" class="sdph-logo-img" style="height:46px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/566c5692-7528-4eff-8f62-b7ef01cdf560/JP+Morgan+Logo.png" alt="J.P. Morgan logo" class="sdph-logo-img" style="height:44px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/db9922a2-e0b5-450e-b715-76cc19031f3f/PwC+Logo.png" alt="PwC logo" class="sdph-logo-img" style="height:80px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/ad3ef100-5dc9-4b2d-b14c-46a35459c73a/Qualcomm+Logo.png" alt="Qualcomm logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/79f6122b-69c6-4e4e-9f4b-d198fdf7c142/Petco+Logo.png" alt="Petco logo" class="sdph-logo-img" style="height:46px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/c067d27f-a421-4d7c-a493-8093ac88d8db/Merrill+Lynch+Logo.png" alt="Merrill Lynch logo" class="sdph-logo-img" style="height:60px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/7e7ad105-901f-4fb4-ad5d-2ab3ebe1e3c7/Sony+Logo.png" alt="Sony logo" class="sdph-logo-img" style="height:30px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/894db8e4-f8b5-4ccc-95f4-6a97ac70ea50/Illumina+Logo.png" alt="Illumina logo" class="sdph-logo-img" style="height:48px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/596e69d8-45ef-4daf-8a44-642abb2d0ab3/Wells+Fargo+Advisors+Logo.png" alt="Wells Fargo Advisors logo" class="sdph-logo-img" style="height:70px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/de30bd6b-3ba5-4503-9b0e-0a1bf1e0cfc5/Raytheon+Logo.png" alt="Raytheon logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/e578de96-7361-4632-9c39-ba6147826624/Cushman+%26+Wakefield+Logo.png" alt="Cushman & Wakefield logo" class="sdph-logo-img" style="height:46px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/9a2c61a6-b2f5-4b39-acf3-fc7a33973c3e/Service+Now+Logo.png" alt="ServiceNow logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/8ecfe521-dbcd-4db6-a674-63242083cf41/Morgan+Stanley+Logo.png" alt="Morgan Stanley logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/19a2e277-9c0b-43c9-89ea-70ea521b6401/Ameriprise+Logo.png" alt="Ameriprise Financial logo" class="sdph-logo-img" style="height:65px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/66e9ff45-3d23-41d8-853d-2b6e20ea990f/LPL+Financial+Logo.png" alt="LPL Financial logo" class="sdph-logo-img" style="height:72px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/c97cbf79-7575-491e-853d-f9604f74b015/Intuit+Logo.png" alt="Intuit logo" class="sdph-logo-img" style="height:46px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/180185f9-d973-41a3-9fdb-7b3152e8b5dd/Solar+Turbines+Logo.png" alt="Solar Turbines logo" class="sdph-logo-img" style="height:50px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/62ceed16-beee-4aaa-a0fe-d7ceeb583bf7/Sinerton+Logo.png" alt="Swinerton logo" class="sdph-logo-img" style="height:100px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/a17de8d7-cb33-4779-93da-f7aa492c0486/USD+Logo.png" alt="University of San Diego logo" class="sdph-logo-img" style="height:110px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/cd4a0b43-3902-4788-af40-6a4aeb71d4bc/Berkshire+Hathaway+Home+Services+Logo.png" alt="Berkshire Hathaway HomeServices logo" class="sdph-logo-img" style="height:100px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/179ddf7a-0758-4065-8f1a-7fcb1a10cc32/Pacific+Sothebys+Logo.png" alt="Pacific Sotheby's International Realty logo" class="sdph-logo-img" style="height:85px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/9c89df39-b210-4563-9bfb-61205e9a0457/UCSD+Logo.png" alt="UC San Diego logo" class="sdph-logo-img" style="height:80px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/2b4cd925-2698-4680-be35-1fa0242c7b8a/Keller+Williams+Logo.png" alt="Keller Williams logo" class="sdph-logo-img" style="height:75px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/7eb7e801-3735-40de-a220-5c29683b2b85/Dentons+Logo.png" alt="Dentons logo" class="sdph-logo-img" style="height:53px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/167ab3b6-8f4d-4af1-b516-2dcbd3557f33/Dinsmore+Logo.png" alt="Dinsmore logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/66de24e8-e0d9-4747-8b58-a97fa9ca193b/AFP+Logo.png" alt="AFP logo" class="sdph-logo-img" style="height:80px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/f42d98b3-44f0-4557-9d36-1166c902c196/Crinetics+Logo.png" alt="Crinetics Pharmaceuticals logo" class="sdph-logo-img" style="height:65px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/ddaebde5-5fde-48bb-8cc2-f87bc3760dd3/Commonwealth+Financial+Logo.png" alt="Commonwealth Financial Network logo" class="sdph-logo-img" style="height:55px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/53147907-9a8e-41d8-b4e8-769275ba22cd/Duane+Morris+Logo.png" alt="Duane Morris logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+  </div>
+  <div class="sdph-logo-track" aria-label="Client logos" aria-hidden="true">
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/d572d2fa-0295-443e-a4d9-88ed847c063a/Dell+Logo.png" alt="Dell logo" class="sdph-logo-img" style="height:114px; width:90%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/e07c71d6-dead-46b1-b884-862d2dbf1f31/Union+Bank+Logo.png" alt="Union Bank logo" class="sdph-logo-img" style="height:46px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/566c5692-7528-4eff-8f62-b7ef01cdf560/JP+Morgan+Logo.png" alt="J.P. Morgan logo" class="sdph-logo-img" style="height:44px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/db9922a2-e0b5-450e-b715-76cc19031f3f/PwC+Logo.png" alt="PwC logo" class="sdph-logo-img" style="height:80px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/ad3ef100-5dc9-4b2d-b14c-46a35459c73a/Qualcomm+Logo.png" alt="Qualcomm logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/79f6122b-69c6-4e4e-9f4b-d198fdf7c142/Petco+Logo.png" alt="Petco logo" class="sdph-logo-img" style="height:46px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/c067d27f-a421-4d7c-a493-8093ac88d8db/Merrill+Lynch+Logo.png" alt="Merrill Lynch logo" class="sdph-logo-img" style="height:60px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/7e7ad105-901f-4fb4-ad5d-2ab3ebe1e3c7/Sony+Logo.png" alt="Sony logo" class="sdph-logo-img" style="height:30px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/894db8e4-f8b5-4ccc-95f4-6a97ac70ea50/Illumina+Logo.png" alt="Illumina logo" class="sdph-logo-img" style="height:48px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/596e69d8-45ef-4daf-8a44-642abb2d0ab3/Wells+Fargo+Advisors+Logo.png" alt="Wells Fargo Advisors logo" class="sdph-logo-img" style="height:70px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/de30bd6b-3ba5-4503-9b0e-0a1bf1e0cfc5/Raytheon+Logo.png" alt="Raytheon logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/e578de96-7361-4632-9c39-ba6147826624/Cushman+%26+Wakefield+Logo.png" alt="Cushman & Wakefield logo" class="sdph-logo-img" style="height:46px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/9a2c61a6-b2f5-4b39-acf3-fc7a33973c3e/Service+Now+Logo.png" alt="ServiceNow logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/8ecfe521-dbcd-4db6-a674-63242083cf41/Morgan+Stanley+Logo.png" alt="Morgan Stanley logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/19a2e277-9c0b-43c9-89ea-70ea521b6401/Ameriprise+Logo.png" alt="Ameriprise Financial logo" class="sdph-logo-img" style="height:65px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/66e9ff45-3d23-41d8-853d-2b6e20ea990f/LPL+Financial+Logo.png" alt="LPL Financial logo" class="sdph-logo-img" style="height:72px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/c97cbf79-7575-491e-853d-f9604f74b015/Intuit+Logo.png" alt="Intuit logo" class="sdph-logo-img" style="height:46px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/180185f9-d973-41a3-9fdb-7b3152e8b5dd/Solar+Turbines+Logo.png" alt="Solar Turbines logo" class="sdph-logo-img" style="height:50px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/62ceed16-beee-4aaa-a0fe-d7ceeb583bf7/Sinerton+Logo.png" alt="Swinerton logo" class="sdph-logo-img" style="height:100px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/a17de8d7-cb33-4779-93da-f7aa492c0486/USD+Logo.png" alt="University of San Diego logo" class="sdph-logo-img" style="height:110px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/cd4a0b43-3902-4788-af40-6a4aeb71d4bc/Berkshire+Hathaway+Home+Services+Logo.png" alt="Berkshire Hathaway HomeServices logo" class="sdph-logo-img" style="height:100px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/179ddf7a-0758-4065-8f1a-7fcb1a10cc32/Pacific+Sothebys+Logo.png" alt="Pacific Sotheby's International Realty logo" class="sdph-logo-img" style="height:85px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/9c89df39-b210-4563-9bfb-61205e9a0457/UCSD+Logo.png" alt="UC San Diego logo" class="sdph-logo-img" style="height:80px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/2b4cd925-2698-4680-be35-1fa0242c7b8a/Keller+Williams+Logo.png" alt="Keller Williams logo" class="sdph-logo-img" style="height:75px; width:100%" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/7eb7e801-3735-40de-a220-5c29683b2b85/Dentons+Logo.png" alt="Dentons logo" class="sdph-logo-img" style="height:53px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/167ab3b6-8f4d-4af1-b516-2dcbd3557f33/Dinsmore+Logo.png" alt="Dinsmore logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/66de24e8-e0d9-4747-8b58-a97fa9ca193b/AFP+Logo.png" alt="AFP logo" class="sdph-logo-img" style="height:80px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/f42d98b3-44f0-4557-9d36-1166c902c196/Crinetics+Logo.png" alt="Crinetics Pharmaceuticals logo" class="sdph-logo-img" style="height:65px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/ddaebde5-5fde-48bb-8cc2-f87bc3760dd3/Commonwealth+Financial+Logo.png" alt="Commonwealth Financial Network logo" class="sdph-logo-img" style="height:55px" decoding="async"></div>
+        <div class="sdph-logo-cell"><img src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/53147907-9a8e-41d8-b4e8-769275ba22cd/Duane+Morris+Logo.png" alt="Duane Morris logo" class="sdph-logo-img" style="height:42px" decoding="async"></div>
+  </div>
+</div>

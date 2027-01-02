@@ -1,0 +1,42 @@
+<form class="sdph-qf" data-qf="event" data-qf-title="Event booth quote request" action="#" method="post" novalidate aria-label="Event headshot booth quote request">
+<div class="sdph-qf-grid">
+<div class="sdph-qf-top sdph-qf-wide"><h3 class="sdph-qf-h">Your event</h3><span class="sdph-qf-key"><i aria-hidden="true">*</i> Required</span></div>
+<div class="sdph-qf-f" data-qf-group="Event"><label class="sdph-qf-in"><span><span data-qf-first>Event date</span> <i aria-hidden="true">*</i></span><input name="event_date" type="date" data-qf-as="date" data-qf-msg="Choose a date, or tick Date not set yet." required></label><label class="sdph-qf-tick"><input type="checkbox" name="date_tbd" value="Date not set yet" data-qf-as="date" data-qf-off="event_date">Date not set yet</label></div>
+<label class="sdph-qf-f" data-qf-plan="end"><span>Last day, for multi-day events</span><input name="end_date" type="date" data-qf-label="Last day of the event"></label>
+<label class="sdph-qf-f sdph-qf-row" data-qf-plan="cover"><span>Coverage needed <i aria-hidden="true">*</i></span><select name="coverage" data-qf-msg="Choose the coverage you need, or pick Not sure yet." required><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="count" hidden><span>How many days of coverage?</span><select name="days" disabled><option value="">Choose one</option><option>2 days</option><option>3 days</option><option>4 days</option><option>5 days</option><option>6 days</option><option>7 days</option><option>More than 7 days</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f sdph-qf-row" data-qf-plan="day" hidden><span>Day 1 coverage</span><select name="day_1" disabled><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 2 coverage</span><select name="day_2" disabled><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 3 coverage</span><select name="day_3" disabled><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 4 coverage</span><select name="day_4" disabled><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 5 coverage</span><select name="day_5" disabled><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 6 coverage</span><select name="day_6" disabled><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<label class="sdph-qf-f" data-qf-plan="day" hidden><span>Day 7 coverage</span><select name="day_7" disabled><option value="">Choose one</option><option>Full day (up to 8 hours)</option><option>Half day (up to 4 hours)</option><option>Not sure yet</option></select></label>
+<p class="sdph-qf-note sdph-qf-wide" data-qf-plan="note" hidden>For events longer than a week, tell us which days you need headshots in the notes below.</p>
+<label class="sdph-qf-f sdph-qf-wide"><span>Venue name or address</span><input name="venue" type="text" data-qf-as="location" placeholder="Hotel, convention center, office, or city"></label>
+<label class="sdph-qf-f"><span>Expected attendees</span><input name="attendees" type="text" data-qf-as="headcount" placeholder="A number, a range, or not sure"></label>
+<label class="sdph-qf-f" data-qf-show="attendees&gt;=250" hidden><span>Number of booths</span><select name="booths"><option>1 booth</option><option>2 booths</option><option>3 or more booths</option><option>Not sure, please advise</option></select></label>
+<fieldset class="sdph-qf-f sdph-qf-wide" data-qf-group="Add-ons and notes"><legend>Add-ons you are interested in</legend><div class="sdph-qf-checks">
+<label class="sdph-qf-check"><input type="checkbox" name="addons" value="Retouching for every attendee">Retouching for every attendee</label>
+<label class="sdph-qf-check"><input type="checkbox" name="addons" value="Hair and makeup artist">Hair and makeup artist</label>
+<label class="sdph-qf-check"><input type="checkbox" name="addons" value="Custom backdrop or signage">Custom backdrop or signage</label>
+</div></fieldset>
+<label class="sdph-qf-f sdph-qf-wide"><span>Schedule and anything else we should know</span><textarea name="details" rows="4" placeholder="Session times, breaks, or questions"></textarea></label>
+<label class="sdph-qf-f"><span>How did you hear about us?</span><select name="heard"><option value="">Choose one</option><option>Google</option><option>Yelp</option><option>AI (ChatGPT, Claude, Gemini)</option><option>Referral</option><option>Return client</option><option>Reddit</option><option>LinkedIn</option><option>Social media</option><option>Other</option></select></label>
+<h3 class="sdph-qf-h sdph-qf-sep sdph-qf-wide">Where should we send your quote?</h3>
+<label class="sdph-qf-f" data-qf-group="Contact"><span>Full name <i aria-hidden="true">*</i></span><input name="name" type="text" autocomplete="name" data-qf-msg="Enter your name." required></label>
+<label class="sdph-qf-f"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" inputmode="email" data-qf-msg="Enter your email so we can send your quote." required></label>
+<label class="sdph-qf-f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label class="sdph-qf-f"><span>Company or organization</span><input name="company" type="text" autocomplete="organization"></label>
+</div>
+<div class="sdph-qf-hp" aria-hidden="true"><label>Leave this field empty<input name="qf_leave_blank" type="text" tabindex="-1" autocomplete="off"></label></div>
+<p class="sdph-qf-err" role="alert" hidden></p>
+<div class="sdph-qf-actions"><button type="submit" class="sdph-qf-btn">Request My Quote</button><span>We reply with a quote within 24 hours.</span></div>
+<p class="sdph-qf-fine">Your details are used only to prepare your quote, never for marketing.</p>
+</form>
+<div class="sdph-qf-done" role="status" tabindex="-1" hidden>
+<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#1e73d2"/><path d="M16 28l8 8 15-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Thanks<span data-qf-first></span>. Your request is in.</h3>
+<p>You will have a quote by email within 24 hours. A confirmation is on its way to <strong data-qf-email>your inbox</strong>.</p>
+<p>Need it sooner? Call <a href="tel:+16196188003">(619) 618-8003</a>.</p>
+</div>

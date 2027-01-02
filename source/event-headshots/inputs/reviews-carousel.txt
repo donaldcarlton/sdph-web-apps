@@ -1,0 +1,879 @@
+<!-- ============================================================
+     SDPH TESTIMONIALS CAROUSEL
+     ============================================================ -->
+<!-- SDPH Testimonials Carousel — Code Block -->
+<!-- Updated 2026-12: 18 Google reviews, newest first. Google count 87, Yelp count 63. -->
+<!-- To update counts later: search this file for "87" (3 places) and "63" (3 places). -->
+<section class="sdph-reviews-section" aria-label="Client Reviews">
+
+  <div class="sdph-reviews-inner">
+
+    <div class="sdph-carousel-wrapper" role="region" aria-label="Client testimonials">
+      <div class="sdph-carousel-track" id="sdphCarouselTrack">
+
+        <!-- Card 1 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Helped Me Relax and Feel Confident in Front of the Camera</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;I had a wonderful experience with Donald at San Diego Professional Headshots. I came in pretty nervous after years away from the job market, and feeling self-conscious about having my photo taken. Donald was relaxed, kind, and very clear with his direction, which helped me relax and feel confident in front of the camera. He was generous with his time, even letting me try a second shirt when I wasn&#39;t sure about my first choice, and he was thoughtful about getting the best photos for me. I&#39;m really happy with the photos, and excited to see the retouched versions. I would absolutely recommend him, especially if you&#39;re nervous about having your photo taken.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Kathryn MacKinnon</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Seriously So Great to Work With</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Don was seriously so great to work with. He obviously knows what he is doing - and incredibly clear with directions, but also, flexible to what the client may prefer (e.g., smile, hair placement, angle, lighting, etc). He truly engages the client with choosing what look came out best, which images to keep, and the turnaround ins unmatched. Got the link same day, and expedited retouch availability with very convenient - the photos turned out so well. THANK YOU, Don! You are amazing.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Rebecca Fricke</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Exceeded My Expectations From Start to Finish</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;San Diego Professional Headshots was exactly that&mdash;professional! My experience exceeded my expectations from start to finish. Donald has a beautiful, fully equipped studio complete with a changing room, clothing rack, and everything you need to feel prepared and comfortable. The entire process was seamless and easy, and Donald made me feel relaxed in front of the camera. I walked away with several fantastic headshots that I&rsquo;ll be proud to use for years to come. I highly recommend San Diego Professional Headshots to anyone looking for high-quality, professional photos.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Caroline L. Hood</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">10/10 Would Recommend and Hire Don Again</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;I hired San Diego Professional Headshots to do a 2-day corporate headshot event. Don was exceptionally collaborative, professional, flexible and responsive to all of our needs and changes. The shoot went flawlessly, we completed over 150 employee headshots, and everyone had a very positive experience. The photos came out beautifully. 10/10 would recommend and hire Don again!&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Nicole Naviglia</span>
+              <span class="sdph-author-context">Event Coordinator · 2-Day Corporate Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">A Natural, Confident Image</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Donald is an amazing photographer. He was able to get me to relax and work through the small body adjustments that make all the difference between an awkward pose and a natural, confident image.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Chris Moore</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Seamless From Start to Finish</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;San Diego Professional Headshots are absolutely wonderful! Donald and his team did our company headshots, they made the entire experience seamless from start to finish, with clear communication, incredible patience, and flexibility throughout the process. Beyond the logistics, the sessions themselves were comfortable, positive, and genuinely enjoyable. Their professionalism, kindness, and talent truly show in the final results!&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Jaclyn</span>
+              <span class="sdph-author-context">Corporate Team Headshots</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Gallery Ready Before I Could Drive Home</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;What an amazing experience. I was in and out within 15 minutes, but did not feel rushed at all. My photo gallery was ready before I could even drive home. The photos were outstanding and very professional. I would highly recommend San Diego Professional Headshots for anyone needing high quality head shot photos!&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Lynn Katz</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Coming Back Every Two Years for Six Years</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;I have used Donald&#39;s professional headshots service for the past 6 years. Every 2 years, I visit Donald for updated headshots. It&#39;s been great to see his business grow over the years. My experience in his studio is great. What I love most is that he ensures I leave the studio with photos I am happy and confident with. He&#39;s a true professional.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Diana King</span>
+              <span class="sdph-author-context">Repeat Client · 6 Years</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">The Best Headshots I&#39;ve Ever Had Taken</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Donald is an amazing photographer! He had reviewed the information I had sent him ahead of time, offered great advice just prior to the session, excellent direction and coaching during the session, and gave me the opportunity to review the images taken partway through the session and again at the end. The resulting images were by far the best headshots I&#39;ve ever had taken. I would highly recommend him to anyone in need of professional photos.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Laura Tesler Waldman</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Quick Turnover and Response Times</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Don was a nice and professional photographer to work with. Quick turnover and response times and respectful throughout the entire process.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Jessica Chiang</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">I Am Not a Model, But Donald Made Me Feel Like One</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;The booking process was easy and convenient, with options that fit my schedule. My session had all the accommodation I needed to spiff up, and I was made to feel at ease during the whole process. I am not a model, but Donald made me feel like one, and I am so happy with the results. I recommend San Diego Professional Headshots wholeheartedly.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Michael</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Worth Every Penny</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;When I saw that this place has 5.0 with more than 40 reviews in Google I thought &#39;oh wow, how do they do it?&#39; Then I met Donald and had my professional headshots taken, and all I can say is &#39;Excellent&#39;. The whole experience was pleasant, he is an expert photographer and communicates very well even to a guy with zero experience in posing like me. The shots look amazing and he delivered on time. Worth every penny!&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Ignacio Yañez</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 13 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">I Walked Away Wanting to Take More Pictures</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Donald was hired by our company for headshots and a team photo. Right away I could see his attention to detail in just the poses he had me do which felt weird at first but made complete sense after seeing how the pictures came out. Although I feel awkward taking pictures Donald made me feel comfortable and relaxed behind the lens. Donald also gave me a chance to review all the images to ensure I saw options I liked before finishing. Once I chose a picture he was able to touch it up and get back to me super quick! I literally walked away from that experience wanting to take more pictures.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Richard Araujo</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 14 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">I Never Like Photos of Myself</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;This was the easiest and most relaxed photo session I have ever had. I had a hard time narrowing down the final two that I needed because I liked so many of the photos---and I never like photos of myself. He had some great tips to make the photos more attractive and natural. Highly recommend San Diego Professional Headshots.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Susan Stapczynski</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 15 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">I Never Felt Comfortable in Front of the Camera</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Don does an outstanding job! I needed professional headshots for my profile and marketing. I never felt comfortable in front of the camera but he made the session easy for me. He guided me throughout the process and gave me several images to choose from on the spot. I&#39;m extremely happy with the final results and highly recommend his professionalism and artistic skills. Thanks Don!&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Jo Aisporna</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 16 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">Helpful Coaching and a Quick Turnaround</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Donald was incredible - very professional, seamless experience with helpful coaching and a quick turnaround! The images are just what I needed for work and he made it a very comfortable, positive experience. Highly recommend!&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Tiffany Zhang</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 17 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">A True Expert in This Field</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Donald was incredibly helpful, he is a true expert in this field and made me feel very comfortable despite how unnatural it feels to get professional photos done. He made great suggestions on my appearance and asked all the right questions so he could craft the final look so it was precisely what I needed. I would highly recommend using San Diego Professional Headshots!&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Robert Borho</span>
+              <span class="sdph-author-context">Individual Headshot Session</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 18 -->
+        <div class="sdph-review-card" role="article">
+          <div class="sdph-card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="sdph-review-card-title">He Is a True Artist</p>
+          <blockquote class="sdph-card-quote">
+            &ldquo;Donald is amazing. Not only did he accommodate me on short notice through his online booking platform, but he took a wonderful portrait photo for my medical residency application. Though I was tempted to use an older photo, I am so glad I chose to have Donald take this important professional image. He is a true artist.&rdquo;
+          </blockquote>
+          <div class="sdph-card-author">
+            <div class="sdph-author-info">
+              <span class="sdph-author-name">Brian Trausch</span>
+              <span class="sdph-author-context">Medical Resident · ERAS Application</span>
+            </div>
+            <div class="sdph-google-badge" aria-label="Google Review">
+              <svg class="sdph-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+              </svg>
+              <span>Google Review</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.sdph-carousel-track -->
+    </div><!-- /.sdph-carousel-wrapper -->
+
+    <!-- Navigation -->
+    <div class="sdph-carousel-nav" role="group" aria-label="Carousel navigation">
+      <button class="sdph-nav-btn sdph-nav-prev" id="sdphPrev" aria-label="Previous review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="sdph-slide-counter" id="sdphCounter">1 / 15</div>
+      <button class="sdph-nav-btn sdph-nav-next" id="sdphNext" aria-label="Next review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- Trust strip: one rating per platform + Yelp award badge -->
+    <div class="sdph-trust-strip">
+      <div class="sdph-rating-block">
+        <a href="https://g.page/r/CewDRljhprsXEAg/review" target="_blank" rel="noopener noreferrer" class="sdph-rating-stat" aria-label="Rated 5.0 out of 5 from 87 Google reviews. Read them on Google (opens in a new tab)">
+          <span class="sdph-rating-score">5.0</span>
+          <span class="sdph-stars-inline" aria-hidden="true">★★★★★</span>
+          <span class="sdph-rating-label">87 Google Reviews <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span>
+        </a>
+        <a href="https://www.yelp.com/biz/san-diego-professional-headshots-san-diego" target="_blank" rel="noopener noreferrer" class="sdph-rating-stat" aria-label="Rated 5.0 out of 5 from 63 Yelp reviews. Read them on Yelp (opens in a new tab)">
+          <span class="sdph-rating-score">5.0</span>
+          <span class="sdph-stars-inline" aria-hidden="true">★★★★★</span>
+          <span class="sdph-rating-label">63 Yelp Reviews <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span>
+        </a>
+      </div>
+      <div class="sdph-trust-divider" aria-hidden="true"></div>
+      <img class="sdph-yelp-badge" src="https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/33903bf0-7f90-442e-bbed-26c705fa822b/Yelp+People+Love+Us+Award+Badge.png?content-type=image%2Fpng" alt="People Love Us on Yelp award recipient: 2020, 2022, 2025, 2026" loading="lazy">
+    </div>
+
+  </div><!-- /.sdph-reviews-inner -->
+</section>
+
+<style>
+/* ============================================================
+   SDPH Testimonials Carousel
+   Namespace: sdph-reviews- / sdph-carousel- / sdph-card-
+   Updated: 2026-12 — per-platform rating stats, clean quote clipping
+   ============================================================ */
+
+.sdph-reviews-section {
+  background: transparent;
+  padding: 15px 24px;
+  font-family: var(--sdph-font-body, 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.sdph-reviews-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Carousel wrapper — clips overflow */
+.sdph-carousel-wrapper {
+  overflow: hidden;
+  position: relative;
+  /* breathing room so card shadows aren't clipped */
+  padding: 8px 4px 24px;
+  margin: -8px -4px -8px;
+}
+
+.sdph-carousel-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+  align-items: stretch;
+}
+
+/* Review Card */
+.sdph-review-card {
+  flex: 0 0 calc(25% - 18px);
+  min-width: calc(25% - 18px);
+  background: #ffffff;
+  border: none;
+  border-radius: var(--sdph-radius, 14px);
+  box-shadow: var(--sdph-shadow, 0 2px 20px rgba(0,0,0,0.06));
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Gold signature edge, revealed on hover */
+.sdph-review-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--sdph-gold, #c8a86e);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sdph-review-card:hover {
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.10);
+  transform: translateY(-3px);
+}
+
+.sdph-review-card:hover::before {
+  opacity: 1;
+}
+
+.sdph-card-stars {
+  color: var(--sdph-gold, #c8a86e);
+  font-size: 17px;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.sdph-review-card-title {
+  font-family: var(--sdph-font-display, 'Barlow Condensed', sans-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--sdph-ink, #1f1f1f);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  margin: 0;
+  /* Never let a Squarespace scroll animation leave the headline hidden */
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.sdph-card-quote {
+  font-family: var(--sdph-font-body, 'Open Sans', sans-serif);
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+  color: var(--sdph-gray-body, #666666);
+  font-style: italic;
+  margin: 0;
+  flex: 1;
+  quotes: "\201C" "\201D";
+  /* Truncation: exactly 5 full lines, so no line is cut in half.
+     The read-more JS adds "...more" when the full quote is taller than 140px,
+     which is anything of 6 lines or more at both font sizes. Keep 5 lines. */
+  max-height: calc(1.7em * 5);
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.sdph-card-quote.sdph-expanded {
+  max-height: 600px;
+}
+
+.sdph-read-more {
+  font-family: var(--sdph-font-body, 'Open Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sdph-ink, #1f1f1f);
+  background: none;
+  border: none;
+  padding: 4px 0 0;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.sdph-read-more:hover {
+  color: var(--sdph-gold, #c8a86e);
+}
+
+.sdph-card-author {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--sdph-gray-line, #e5e5e5);
+}
+
+.sdph-author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sdph-author-name {
+  font-family: var(--sdph-font-body, 'Open Sans', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sdph-ink, #1f1f1f);
+  line-height: 1.2;
+}
+
+/* #767676 is the lightest gray that passes 4.5:1 on white at this size */
+.sdph-author-context {
+  font-family: var(--sdph-font-body, 'Open Sans', sans-serif);
+  font-size: 12px;
+  color: #767676;
+  line-height: 1.3;
+}
+
+.sdph-google-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.sdph-google-badge span {
+  font-family: var(--sdph-font-body, 'Open Sans', sans-serif);
+  font-size: 11px;
+  color: #767676;
+  white-space: nowrap;
+}
+
+.sdph-google-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* Navigation */
+.sdph-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.sdph-nav-btn {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--sdph-ink, #1f1f1f);
+  background: transparent;
+  color: var(--sdph-ink, #1f1f1f);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.sdph-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sdph-nav-btn:hover {
+  background: var(--sdph-ink, #1f1f1f);
+  color: #ffffff;
+}
+
+.sdph-nav-btn:focus-visible {
+  outline: 2px solid var(--sdph-gold, #c8a86e);
+  outline-offset: 2px;
+}
+
+.sdph-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.sdph-slide-counter {
+  font-family: var(--sdph-font-body, 'Open Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sdph-ink, #1f1f1f);
+  letter-spacing: 0.08em;
+  min-width: 48px;
+  text-align: center;
+}
+
+/* Trust strip: one rating per platform + Yelp award badge */
+.sdph-trust-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  background: transparent;
+  border: none;
+  padding: 8px 32px;
+  margin-top: 44px;
+  margin-bottom: 12px;
+}
+
+.sdph-rating-block {
+  display: flex;
+  align-items: stretch;
+  gap: 48px;
+}
+
+/* Each stat is one link: score, stars, count */
+.sdph-rating-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--sdph-ink, #1f1f1f);
+}
+
+.sdph-rating-score {
+  font-family: var(--sdph-font-display, 'Barlow Condensed', sans-serif);
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 0.9;
+  color: var(--sdph-ink, #1f1f1f);
+}
+
+.sdph-stars-inline {
+  color: var(--sdph-gold, #c8a86e);
+  font-size: 20px;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.sdph-rating-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--sdph-font-body, 'Open Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sdph-rating-label svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.sdph-rating-stat:hover .sdph-rating-label {
+  border-color: var(--sdph-ink, #1f1f1f);
+}
+
+.sdph-rating-stat:focus-visible {
+  outline: 2px solid var(--sdph-gold, #c8a86e);
+  outline-offset: 6px;
+}
+
+.sdph-trust-divider {
+  width: 1px;
+  height: 96px;
+  background: #d4d4d4;
+  flex-shrink: 0;
+}
+
+.sdph-yelp-badge {
+  height: 150px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+/* Tablet: 2 cards */
+@media (max-width: 1024px) {
+  .sdph-review-card {
+    flex: 0 0 calc(50% - 12px);
+    min-width: calc(50% - 12px);
+  }
+}
+
+/* Mobile: 1 card */
+@media (max-width: 600px) {
+  .sdph-reviews-section {
+    padding: 15px 16px;
+  }
+  .sdph-review-card {
+    flex: 0 0 100%;
+    min-width: 100%;
+    padding: 24px 20px;
+  }
+  .sdph-carousel-track {
+    gap: 16px;
+  }
+  .sdph-card-quote {
+    font-size: 14px;
+  }
+  .sdph-trust-strip {
+    padding: 8px 0;
+    gap: 28px;
+    margin-top: 36px;
+  }
+  .sdph-rating-block {
+    gap: 28px;
+  }
+  .sdph-rating-score {
+    font-size: 44px;
+  }
+  .sdph-rating-label {
+    font-size: 12px;
+  }
+  .sdph-yelp-badge {
+    height: 130px;
+  }
+  .sdph-trust-divider {
+    display: none;
+  }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .sdph-carousel-track,
+  .sdph-review-card,
+  .sdph-card-quote {
+    transition: none;
+  }
+  .sdph-review-card:hover {
+    transform: none;
+  }
+}
+</style>
