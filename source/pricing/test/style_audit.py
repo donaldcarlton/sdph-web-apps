@@ -8,7 +8,7 @@ JS = r"""() => {
   const f = e => { const c = cs(e); return [c.fontFamily.split(',')[0].replace(/"/g,''), c.fontSize, c.fontWeight, c.textTransform, c.letterSpacing].join(' '); };
   grp('h2', 'h2', f); grp('h3', 'h3', f); grp('h4', 'h4', f);
   grp('cards', '.sdph-pc-card, .sdph-pc-plan, .sdph-pc-team-price', e => { const c = cs(e); return [c.borderRadius, 'pad ' + c.paddingTop + '/' + c.paddingLeft, c.backgroundColor, c.borderTopWidth + ' ' + c.borderTopColor, c.boxShadow === 'none' ? 'no shadow' : 'shadow'].join(' · '); });
-  grp('prices', '.sdph-pc-price, .sdph-pc-more-price, .sdph-pc-tier-rate b, .sdph-pc-rate b, .sdph-pc-team-addons b, .sdph-pc-addon-price', e => { const c = cs(e); return [e.className.split(' ')[0] || e.parentNode.className.split(' ')[0], c.fontFamily.split(',')[0].replace(/"/g,''), c.fontSize, c.fontWeight, c.color].join(' '); });
+  grp('prices', '.sdph-pc-price, .sdph-pc-more-price, .sdph-pc-tier-rate b, .sdph-pc-rate b, .sdph-pc-addstrip b, .sdph-pc-addon-price', e => { const c = cs(e); return [e.className.split(' ')[0] || e.parentNode.className.split(' ')[0], c.fontFamily.split(',')[0].replace(/"/g,''), c.fontSize, c.fontWeight, c.color].join(' '); });
   grp('buttons', '.sdph-pc-btn', e => { const c = cs(e); return [c.fontSize, c.paddingTop + '/' + c.paddingLeft, c.backgroundColor, c.borderRadius].join(' '); });
   grp('badges', '.sdph-pc-badge, .sdph-pc-rate-tag, [class*=tag]', e => { const c = cs(e); return [e.className, c.fontSize, c.backgroundColor, c.textTransform].join(' '); });
   grp('checks', '.sdph-pc-checks li', e => { const c = cs(e); return [c.fontSize, c.lineHeight].join(' '); });
