@@ -102,12 +102,14 @@ team_incl = ['Guided posing and direction to help everyone look confident and na
              'High resolution and web resolution files',
              'Commercial and personal usage license for all delivered images']
 # Team pricing as Donald set it on 2027-01-01: per person by team size, as low as $75, which is the rate for teams of over 150 people.
-# TEAM_TIERS holds "from" rates by team size once he confirms them: [('3 to 9 people', '$000'), ...]. While it is empty the page prints
+# TEAM_TIERS holds "from" rates by team size once he confirms them. His bands: 3 to 9, 10 to 24, 25 to 49, 50 to 99, 100 to 149, 150+. While it is empty the page prints
 # the single $75 line with its team size. Never fill it with unconfirmed numbers.
 TEAM_TIERS = []
 if os.environ.get('PC_SAMPLE_TIERS'):  # layout sample only, built into PC_OUT. Rates are from the retired 2026 calculator, not current.
     assert os.environ.get('PC_OUT'), 'sample tiers must never be written to the draft files'
-    TEAM_TIERS = [('3 to 9 people', '$170'), ('10 to 24 people', '$140'), ('25 to 49 people', '$110'), ('50 to 149 people', '$92'), ('150+ people', '$75')]
+    # Donald's six bands (2027-01-01). $140, $120 and $100 are the lowest rates in his June to December 2026 quotes for those sizes,
+    # $75 is his figure, and $85 and $80 are placeholders until he sets them.
+    TEAM_TIERS = [('3 to 9 people', '$140'), ('10 to 24 people', '$120'), ('25 to 49 people', '$100'), ('50 to 99 people', '$85'), ('100 to 149 people', '$80'), ('150+ people', '$75')]
 # Most team sessions are on-site, so the setup fee and travel lead this list and are not called optional. Travel carries no number (Donald).
 team_fees = [('On-site setup fee', 'We bring the studio to your office or hotel. Studio sessions have no setup fee.', '$399'),
              ('Travel fee', 'No travel fee within San Diego County. Quoted for locations outside the county.', 'Quoted'),
