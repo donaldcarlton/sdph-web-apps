@@ -121,7 +121,7 @@ money = lambda n: f'${n:,}'
 # Most team sessions are on-site, so the setup fee and travel lead this list and are not called optional. Travel carries no number (Donald).
 # Order set by Donald (2027-01-02). The setup fee is shown in the two pricing cards, so it is not repeated here.
 team_addons = [('Group photos', 'Team and group portraits.', 'From $249'),
-               ('Additional look', 'A second outfit for each person, such as scrubs and business attire.', '$60 per person'),
+               ('Additional look', 'A second outfit for each person, such as scrubs and business attire.', '$50 per person'),
                ('Hair and makeup artist', 'On-site touch-ups so your team is camera-ready.', 'From $700'),
                ('Travel fee', 'No travel fee within San Diego County. Quoted for locations outside the county.', 'Quoted')]
 rates = [('Half Day', '$2,999', 'Up to 4 hours of coverage. Minimum booking.', ''),
@@ -131,7 +131,7 @@ ev_incl = ['On-site mobile studio with professional lighting and backdrop', 'Pho
            'Guided posing and on-the-spot image review for every attendee', 'QR code and tablet kiosk check-in with your custom fields',
            '15 to 30 images per person in a branded private gallery, delivered within minutes', 'Participant list delivered after the event',
            'VIP time slots before, during, or after the event', 'Travel within San Diego County, setup, and breakdown', 'Ongoing gallery hosting']
-addons = [('Retouching for every attendee', 'Delivered in 3 to 5 business days.', '$750 half day<br>$1,500 full day'),
+addons = [('Basic retouching for every attendee', 'Delivered in 3 to 5 business days.', '$750 half day<br>$1,500 full day'),
           ('Additional booths', 'Run several booths at once for larger events.', 'Same rate as<br>the first booth'),
           ('Hair and makeup artist', 'On-site touch-ups so attendees are camera-ready.', '$700 half day<br>$1,200 full day'),
           ('Custom backdrop or signage', 'Branded for your event or a sponsor.', 'From $500')]
@@ -141,7 +141,7 @@ faqs = [
     ('Which individual session should I book?',
      'The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $229 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images.'),
     ('Is retouching included in the price?',
-     "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."),
+     "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, basic retouching is an optional add-on."),
     ('When will I receive my photos?',
      'For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee. For team sessions, each person receives a private proof gallery within 24 hours. At event headshot booths, attendees receive their gallery by email within minutes.'),
     ('Can I add more looks to my session?',
@@ -153,7 +153,9 @@ faqs = [
     ('Do you offer group or team discounts?',
      "Yes. Team headshots are priced per person, and the per-person rate drops as your group gets larger. Event headshot booths are priced by the half day or full day, with a lower rate for each additional full day. Request a quote from either page and we'll respond within 24 hours."),
     ('What does an event headshot booth cost?',
-     'A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day.'),
+     'A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Basic retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day.'),
+    ('What is the difference between a team session and an event headshot booth?',
+     'A team session gives each person about 5 minutes of guided time, usually on a schedule your team signs up for, and includes one image per person retouched in detail by our retoucher. An event headshot booth is built for attendees dropping in: each person gets 2 to 3 minutes, and retouching is not included in the day rate. Basic retouching for every attendee is an optional add-on. For headshots on your company website or directory, a team session is the better fit.'),
     ('Is there a travel fee?',
      'There is no travel fee within San Diego County for team sessions or event headshot booths. Outside the county a travel fee applies and is quoted with your session, and multi-day events require hotel accommodations. Team sessions at your office or hotel have a $399 on-site setup fee. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request.'),
     ('Do you offer military discounts?',
@@ -225,7 +227,7 @@ def more_group(label, note, rows):
         f'<div class="sdph-pc-more-txt"><h4 class="sdph-pc-h4">{E(n)}</h4><p class="sdph-pc-more-specs">{E(specs)}</p><p>{E(d)}</p></div>'
         f'<div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">{p}</span><a class="sdph-pc-btn sdph-pc-btn-line" href="{href}" aria-label="Book the {E(n)} online">Book Online</a></div></li>'
         for n, p, specs, d, href, key in rows)
-    return (f'<div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv"><div class="sdph-pc-group"><h3 class="sdph-pc-group-name">{E(label)}</h3><p>{E(note)}</p></div>'
+    return (f'<div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv"><div class="sdph-pc-group"><h3 class="sdph-pc-h3">{E(label)}</h3><p>{E(note)}</p></div>'
             f'<ul class="sdph-pc-more">{items}</ul></div>')
 
 
@@ -237,7 +239,8 @@ def team_options():
     fee = ' class="sdph-pc-tier-fee"'
     per_rows = ''.join(row(size, f'About {t}', f'<i>from</i> <b>{rate}</b>') for size, rate, t in TEAM_TIERS)
     per_rows += row('On-site setup fee', 'Added to sessions at your office or hotel. None for studio sessions.', '<b>$399</b>', cls=fee)
-    per = ('<div class="sdph-pc-team-price sdph-pc-rv"><div class="sdph-pc-opt-head"><h3 class="sdph-pc-h3">Per person</h3><p>Best for teams under 40 people.</p></div>'
+    per = ('<div class="sdph-pc-team-price sdph-pc-rv"><span class="sdph-pc-badge">Best for teams under 40</span>'
+           '<div class="sdph-pc-opt-head"><h3 class="sdph-pc-h3">Per person</h3><p>One rate for each person, set by your team size.</p></div>'
            f'<ul>{per_rows}</ul>'
            '<p>Your rate steps down gradually as your team grows. Session times are estimates at about 5 minutes per person.</p></div>')
     plus = f'+ {money(DAY_PP)} per person'
@@ -246,8 +249,9 @@ def team_options():
     day_rows += row('Each extra hour', 'When your team needs a little more than a half day', f'<b>{money(HOUR)}</b>', cls=fee)
     day_rows += row('On-site setup', 'Part of the day rate', '<b>Included</b>', cls=fee)
     n = 45
-    day = ('<div class="sdph-pc-team-price sdph-pc-team-light sdph-pc-rv"><div class="sdph-pc-opt-head"><h3 class="sdph-pc-h3">Day rate + per person</h3>'
-           '<p>Best for 40 or more people, or an open sign-up day.</p></div>'
+    day = ('<div class="sdph-pc-team-price sdph-pc-rv"><span class="sdph-pc-badge">Best for 40 or more people</span>'
+           '<div class="sdph-pc-opt-head"><h3 class="sdph-pc-h3">Day rate + per person</h3>'
+           '<p>A day rate, plus one rate for each person. Also for open sign-up days.</p></div>'
            f'<ul>{day_rows}</ul>'
            f'<p>Example: {n} people in a half day is {money(HALF)} plus {n} at {money(DAY_PP)} each, for {money(HALF + n * DAY_PP)}.</p></div>')
     return f'<div class="sdph-pc-team-opts">{per}{day}</div>'
@@ -270,7 +274,7 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <p>One-on-one guided sessions with retouching included. No deposit required.</p>
 <p class="sdph-pc-rated">{STARS5}<span>Rated 5.0 on <a href="{G_REVIEWS}" target="_blank" rel="noopener noreferrer">Google ({GOOGLE_COUNT} reviews)</a> and <a href="{Y_REVIEWS}" target="_blank" rel="noopener noreferrer">Yelp ({YELP_COUNT} reviews)</a></span></p>
 </div>
-<div class="sdph-pc-group sdph-pc-rv"><h3 class="sdph-pc-group-name">Studio sessions</h3><p>At our Miramar studio.</p></div>
+<div class="sdph-pc-group sdph-pc-rv"><h3 class="sdph-pc-h3">Studio sessions</h3><p>At our Miramar studio.</p></div>
 <div class="sdph-pc-g3 sdph-pc-plans">{''.join(plan_card(*p) for p in plans)}</div>
 <div class="sdph-pc-after sdph-pc-rv"><div><p>Book Online opens that session's booking page. Pick a date and time, fill in your details, and you're confirmed.</p><p>Not sure which session fits? <a class="sdph-pc-text-link" href="{L_INDIVIDUAL}">Compare everything included in each session</a>.</p></div>
 <div><p><strong>Standard retouching</strong> is light hair, skin, and clothing cleanup for a polished, natural image.</p><p><strong>Premium retouching</strong> adds advanced cleanup, with subtle refinements such as acne and under-eye cleanup.</p></div></div>
@@ -282,17 +286,16 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <!-- Corporate team headshots -->
 <section id="pc-teams" class="sdph-pc-sec" data-pc-bar="{BAR_TEAM}"><div class="sdph-pc-wrap">
 <div class="sdph-pc-team-top">
-<div class="sdph-pc-stack sdph-pc-team-head sdph-pc-rv">
-<h2 class="sdph-pc-h2">Corporate team headshots</h2>
-<p>Fully managed on-site sessions at your office or hotel for teams of 3 to 300+, with consistent results across your whole team. Studio sessions are also available.</p>
-</div>
-{img('sheet', (500, 750, 1000), '(max-width: 820px) 100vw, 620px', cls='sdph-pc-sheet sdph-pc-rv')}
-<div class="sdph-pc-team-incl sdph-pc-rv"><h3 class="sdph-pc-h3">What&#39;s included</h3>
+<h2 class="sdph-pc-h2 sdph-pc-team-h2 sdph-pc-rv">Corporate team headshots</h2>
+<div class="sdph-pc-team-incl sdph-pc-rv">
+<p class="sdph-pc-team-intro">Fully managed on-site sessions at your office or hotel for teams of 3 to 300+, with consistent results across your whole team. Studio sessions are also available.</p>
+<h3 class="sdph-pc-h3">What&#39;s included</h3>
 <ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in team_incl)}</ul>
 <p class="sdph-pc-team-space">{TEAM_SPACE}</p></div>
+{img('sheet', (500, 750, 1000), '(max-width: 820px) 100vw, 620px', cls='sdph-pc-sheet sdph-pc-rv')}
 </div>
 {team_options()}
-<div class="sdph-pc-card sdph-pc-team-addons sdph-pc-rv"><h3 class="sdph-pc-h3">Add-ons</h3><ul>{addon_cells(team_addons)}</ul><p class="sdph-pc-card-foot">A $500 retainer reserves your date.</p></div>
+<div class="sdph-pc-card sdph-pc-card-dark sdph-pc-team-addons sdph-pc-rv"><h3 class="sdph-pc-h3">Add-ons</h3><ul>{addon_cells(team_addons)}</ul><p class="sdph-pc-card-foot">A $500 retainer reserves your date.</p></div>
 <div class="sdph-pc-quotebox sdph-pc-rv"><div><strong>Pricing for your team within 24 hours</strong><span>Send your team size and location, and we'll reply with a detailed quote.</span></div><a class="sdph-pc-btn" href="{L_TEAM_QUOTE}">Get a Team Quote</a></div>
 </div></section>
 
@@ -373,8 +376,8 @@ catalog = {'@context': 'https://schema.org', '@type': 'OfferCatalog', '@id': URL
                 'itemListElement': [offer('Event headshot booth, half day', '2999.00', L_EVENT, 'Up to 4 hours. Minimum booking.'),
                                     offer('Event headshot booth, full day', '4999.00', L_EVENT, 'Up to 8 hours.'),
                                     offer('Event headshot booth, additional full day', '3999.00', L_EVENT, 'Up to 8 hours per added day, when added to a full day.'),
-                                    offer('Retouching for every attendee, half day', '750.00', L_EVENT),
-                                    offer('Retouching for every attendee, full day', '1500.00', L_EVENT)]}]}
+                                    offer('Basic retouching for every attendee, half day', '750.00', L_EVENT),
+                                    offer('Basic retouching for every attendee, full day', '1500.00', L_EVENT)]}]}
 webpage = {'@context': 'https://schema.org', '@type': 'WebPage', '@id': URL + '#webpage', 'name': 'Headshot Pricing in San Diego', 'description': DESC, 'url': URL,
            'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', 'h2']},
            'about': {'@type': 'LocalBusiness', '@id': BASE + '/#business'}, 'mainEntity': {'@id': URL + '#rates'}}

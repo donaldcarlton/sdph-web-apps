@@ -2,9 +2,9 @@
   SDPH Pricing: PAGE HEADER CODE INJECTION (for launch, not yet installed)
   Where: the pricing page's own settings (gear icon) > Advanced > Page Header Code Injection.
   Replace everything in that box with this file when the redesigned page launches.
-  Built 2027-01-02 02:24 PST from the draft page block.
+  Built 2027-01-02 03:05 PST from the draft page block.
 
-  FAQ schema: the 12 questions on the new page, word for word.
+  FAQ schema: the 13 questions on the new page, word for word.
   WebPage schema: the description matches the prices printed on the page (Donald's standing instruction). Put the same
     text in the page's SEO description field: "Headshot pricing in San Diego: individual sessions from $229 with online booking, team headshots from $100 per person, and event headshot booths from $2,999."
   Rates schema: the seven individual sessions, the public team figures and the event rates.
@@ -207,14 +207,14 @@
         },
         {
           "@type": "Offer",
-          "name": "Retouching for every attendee, half day",
+          "name": "Basic retouching for every attendee, half day",
           "price": "750.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/event-headshots"
         },
         {
           "@type": "Offer",
-          "name": "Retouching for every attendee, full day",
+          "name": "Basic retouching for every attendee, full day",
           "price": "1500.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/event-headshots"
@@ -253,7 +253,7 @@
       "name": "Is retouching included in the price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."
+        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, basic retouching is an optional add-on."
       }
     },
     {
@@ -301,7 +301,15 @@
       "name": "What does an event headshot booth cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day."
+        "text": "A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Basic retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a team session and an event headshot booth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A team session gives each person about 5 minutes of guided time, usually on a schedule your team signs up for, and includes one image per person retouched in detail by our retoucher. An event headshot booth is built for attendees dropping in: each person gets 2 to 3 minutes, and retouching is not included in the day rate. Basic retouching for every attendee is an optional add-on. For headshots on your company website or directory, a team session is the better fit."
       }
     },
     {
