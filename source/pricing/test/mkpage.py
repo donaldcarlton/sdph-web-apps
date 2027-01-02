@@ -1,7 +1,7 @@
 """Builds test/page.html: the hero and page blocks inside a rough stand-in for the Squarespace page frame."""
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = os.path.join(HERE, '..', '..', '..', 'drafts', 'pricing')
+D = os.environ.get('PC_OUT') or os.path.join(HERE, '..', '..', '..', 'drafts', 'pricing')
 hero = open(os.path.join(D, 'hero.txt')).read()
 page = open(os.path.join(D, 'page.txt')).read()
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -136,20 +136,38 @@
 .sdph-pc .sdph-pc-note { margin-top: 28px; font-size: 15.5px; color: var(--pc-body) !important; }
 .sdph-pc .sdph-pc-note strong { color: var(--pc-text); }
 
-/* ---- Corporate teams: the per-person rate, how it works, add-ons, recent projects ---- */
-.sdph-pc .sdph-pc-team-price .sdph-pc-label { font-size: 15px; letter-spacing: .12em; color: var(--pc-text) !important; }
-.sdph-pc .sdph-pc-team-price { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 4px; padding: 22px 26px; background: var(--pc-mist); border-left: 4px solid var(--pc-blue); }
+/* ---- Corporate teams: the per-person price band, what's included beside the team sheet, fees, recent projects ---- */
+.sdph-pc .sdph-pc-team-price { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px 56px; margin-bottom: 52px; padding: 28px 34px; background: var(--pc-mist); border-left: 4px solid var(--pc-blue); }
+.sdph-pc .sdph-pc-team-price > div { display: flex; flex-direction: column; gap: 10px; }
+.sdph-pc .sdph-pc-team-price > p { max-width: 560px; font-size: 15.5px; line-height: 1.6; color: var(--pc-body) !important; }
 .sdph-pc .sdph-pc-team-from { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: var(--pc-text) !important; }
 .sdph-pc .sdph-pc-team-from b { font-size: 68px; line-height: .95; font-weight: 600; color: var(--pc-ink); padding: 0 4px; }
-.sdph-pc .sdph-pc-team-list { margin-top: 2px; }
-/* the sheet is six rows of six. The frame shows the top five rows so the two columns end near the same height. */
-.sdph-pc .sdph-pc-sheet { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 0; border-radius: 14px; background: #e6e9ee; }
-.sdph-pc .sdph-pc-team-more { gap: 24px; align-items: stretch; margin-top: 48px; }
-.sdph-pc .sdph-pc-projects li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--pc-line); }
-.sdph-pc .sdph-pc-projects b { font: 600 46px/1 'Barlow Condensed', sans-serif; color: var(--pc-blue); }
-.sdph-pc .sdph-pc-projects div { display: flex; flex-direction: column; gap: 3px; }
+/* the team size the $75 rate belongs to sits on its own line, directly under the number it qualifies */
+.sdph-pc .sdph-pc-team-from span { display: block; margin-top: 6px; font: 600 16px/1.4 'Open Sans', sans-serif; letter-spacing: 0; color: var(--pc-body); }
+/* with confirmed rates: one cell per team size */
+.sdph-pc .sdph-pc-team-tiers { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.sdph-pc .sdph-pc-team-tiers ul { display: grid; grid-template-columns: repeat(var(--pc-n, 5), minmax(0, 1fr)); gap: 0; }
+.sdph-pc .sdph-pc-team-tiers li { display: flex; flex-direction: column; gap: 4px; padding: 6px 22px 8px; border-left: 1px solid #cfd6df; }
+.sdph-pc .sdph-pc-team-tiers li:first-child { padding-left: 0; border-left: 0; }
+.sdph-pc .sdph-pc-tier-size { font-size: 16px; font-weight: 700; color: var(--pc-text); }
+.sdph-pc .sdph-pc-tier-rate { font: 600 22px/1 'Barlow Condensed', sans-serif; color: var(--pc-body); }
+.sdph-pc .sdph-pc-tier-rate i { font-style: normal; }
+.sdph-pc .sdph-pc-tier-rate b { font-size: 52px; font-weight: 600; color: var(--pc-ink); }
+.sdph-pc .sdph-pc-tier-unit { font-size: 14.5px; color: var(--pc-muted); }
+.sdph-pc .sdph-pc-team-tiers > p { max-width: none; }
+.sdph-pc .sdph-pc-team-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.sdph-pc .sdph-pc-team-top .sdph-pc-h3 { margin-bottom: 20px; }
+/* the sheet is six rows of six. The frame shows the top four rows, which sits level with the list beside it. */
+.sdph-pc .sdph-pc-sheet { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 0; border-radius: 14px; background: #e6e9ee; }
+.sdph-pc .sdph-pc-team-more { gap: 24px; align-items: stretch; margin-top: 52px; }
+.sdph-pc .sdph-pc-card-foot { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--pc-line); font-size: 15px; color: var(--pc-body) !important; }
+/* one compact row per project: people, client and what was done, then when */
+.sdph-pc .sdph-pc-projects li { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--pc-line); }
+.sdph-pc .sdph-pc-projects b { font: 600 34px/1 'Barlow Condensed', sans-serif; color: var(--pc-blue); }
+.sdph-pc .sdph-pc-projects div { display: flex; flex-direction: column; gap: 2px; }
 .sdph-pc .sdph-pc-projects strong { font-size: 16px; }
-.sdph-pc .sdph-pc-projects span { font-size: 15px; line-height: 1.5; color: var(--pc-body); }
+.sdph-pc .sdph-pc-projects span { font-size: 14.5px; line-height: 1.5; color: var(--pc-body); }
+.sdph-pc .sdph-pc-projects em { font-style: normal; font-size: 14px; white-space: nowrap; color: var(--pc-muted); }
 .sdph-pc .sdph-pc-quotebox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 24px; padding: 26px 32px; background: var(--pc-ink); color: #fff; border-radius: 14px; }
 .sdph-pc .sdph-pc-quotebox > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
 .sdph-pc .sdph-pc-quotebox strong { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; }
@@ -224,15 +242,14 @@
   .sdph-pc .sdph-pc-incl { margin-bottom: 44px; }
   .sdph-pc .sdph-pc-incl .sdph-pc-checks { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-btns, .sdph-pc .sdph-pc-btns .sdph-pc-btn { width: 100%; }
-  /* Teams: heading, then the headshots, then the details */
-  .sdph-pc .sdph-pc-team-top { display: flex; flex-direction: column; gap: 18px; }
-  .sdph-pc .sdph-pc-team-top > .sdph-pc-stack { display: contents; }
-  .sdph-pc .sdph-pc-team-top .sdph-pc-h2 { order: 1; }
-  .sdph-pc .sdph-pc-team-top .sdph-pc-stack > p { order: 2; }
-  .sdph-pc .sdph-pc-team-top .sdph-pc-sheet { order: 3; margin: 6px 0; }
-  .sdph-pc .sdph-pc-team-top .sdph-pc-team-price { order: 4; margin: 0; }
-  .sdph-pc .sdph-pc-team-top .sdph-pc-stack > .sdph-pc-h3 { order: 5; margin-top: 10px; }
-  .sdph-pc .sdph-pc-team-top .sdph-pc-team-list { order: 6; margin-top: 0; }
+  /* Teams: heading, price, then the headshots, then what's included */
+  .sdph-pc .sdph-pc-team-price { grid-template-columns: minmax(0, 1fr); margin-bottom: 30px; padding: 24px 22px; }
+  .sdph-pc .sdph-pc-team-tiers ul { grid-template-columns: minmax(0, 1fr); }
+  .sdph-pc .sdph-pc-team-tiers li, .sdph-pc .sdph-pc-team-tiers li:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 12px 0; border-left: 0; border-top: 1px solid #cfd6df; }
+  .sdph-pc .sdph-pc-tier-rate { grid-column: 2; grid-row: 1 / span 2; }
+  .sdph-pc .sdph-pc-tier-rate b { font-size: 42px; }
+  .sdph-pc .sdph-pc-team-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-sheet { order: -1; }
   .sdph-pc .sdph-pc-team-more { margin-top: 32px; }
   .sdph-pc .sdph-pc-quotebox { padding: 24px 22px; }
   .sdph-pc .sdph-pc-quotebox .sdph-pc-btn { width: 100%; }
@@ -255,11 +272,11 @@
   .sdph-pc .sdph-pc-more-buy .sdph-pc-btn { padding: 14px 22px; }
   .sdph-pc .sdph-pc-team-from { font-size: 26px; }
   .sdph-pc .sdph-pc-team-from b { font-size: 58px; }
-  /* phones: the number and the client share a line, and the detail runs the full width under them */
-  .sdph-pc .sdph-pc-projects li { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; }
+  /* phones: people, client and date share a line, and the detail runs the full width under them */
+  .sdph-pc .sdph-pc-projects li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; }
   .sdph-pc .sdph-pc-projects div { display: contents; }
-  .sdph-pc .sdph-pc-projects span { grid-column: 1 / -1; }
-  .sdph-pc .sdph-pc-projects b { font-size: 40px; }
+  .sdph-pc .sdph-pc-projects span { grid-column: 1 / -1; grid-row: 2; }
+  .sdph-pc .sdph-pc-projects b { font-size: 30px; }
   .sdph-pc .sdph-pc-sec.sdph-pc-close { padding: 52px 0; }
   .sdph-pc .sdph-pc-addons > div { flex-direction: column; gap: 6px; }
   .sdph-pc .sdph-pc-addon-price { text-align: left; }
