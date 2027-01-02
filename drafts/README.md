@@ -9,6 +9,7 @@ and inserts it into the page, so a pushed revision shows up on refresh with no r
 | Draft page on the site | File loaded |
 |---|---|
 | `/event-headshots-1` | `drafts/event-headshots/page.txt` |
+| `/pricing-draft` | `drafts/pricing/page.txt` (hero block: `drafts/pricing/hero.txt`, header code for launch: `drafts/pricing/header.txt`) |
 
 Rules:
 - Files here are drafts. Live pages never load from this folder.

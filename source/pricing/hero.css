@@ -1,0 +1,86 @@
+/* ---- Section treatment (targets only the section holding this block) ---- */
+/* A plain dark section: the three service links are the focus, so there is no video or photo behind the text */
+.page-section:has(.sdph-pch) .section-background { background: #111111 !important; }
+.page-section:has(.sdph-pch) .section-background::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(80% 110% at 88% 60%, #1c2431 0%, rgba(17, 17, 17, 0) 64%);
+}
+.page-section:has(.sdph-pch) { min-height: 0 !important; }
+/* Let the section's height follow this block instead of Squarespace's fixed grid rows */
+.fluid-engine:has(.sdph-pch) { grid-template-rows: none !important; grid-auto-rows: auto !important; }
+
+/* ---- Hero content ---- */
+.sdph-pch {
+  --pch-blue: #1e73d2; --pch-blue-bright: #3d8cf7; --pch-star: #f5b301;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "copy paths" "trust paths";
+  column-gap: 64px; row-gap: 26px; align-items: center; padding: 8px 0 28px; text-align: left; color: #fff;
+  font-family: var(--sdph-font-body, 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+.sdph-pch * { box-sizing: border-box; }
+/* Keep Squarespace's scroll animations from hiding this text */
+.sdph-pch .preFade, .sdph-pch .preScale, .sdph-pch .preSlide, .sdph-pch .preClip, .sdph-pch .preFlex {
+  opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important;
+}
+.sdph-pch .sdph-pch-copy { grid-area: copy; align-self: end; }
+.sdph-pch .sdph-pch-eyebrow {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 20px;
+  font-family: Oswald, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.3;
+  letter-spacing: .16em; text-transform: uppercase; color: #d3d8e0 !important;
+}
+.sdph-pch .sdph-pch-eyebrow::before { content: ""; width: 36px; height: 3px; background: var(--pch-blue-bright); flex-shrink: 0; }
+.sdph-pch .sdph-pch-h1 {
+  margin: 0 0 22px; text-align: left; color: #fff !important;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; text-transform: uppercase;
+  font-size: clamp(46px, 4.7vw, 88px); line-height: .97; letter-spacing: .005em;
+}
+.sdph-pch .sdph-pch-h1 span { color: var(--pch-blue-bright); white-space: nowrap; }
+.sdph-pch .sdph-pch-lead {
+  margin: 0; max-width: 580px; text-align: left; color: #e3e6ea !important;
+  font-size: clamp(17px, 1.15vw, 21px); line-height: 1.6;
+}
+.sdph-pch .sdph-pch-trust {
+  grid-area: trust; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; color: #e3e6ea;
+}
+.sdph-pch .sdph-pch-trust li { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sdph-pch .sdph-pch-trust li::before { content: none; }
+.sdph-pch .sdph-pch-trust strong { color: #fff; font-weight: 700; }
+.sdph-pch .sdph-pch-trust svg { fill: var(--pch-star); flex-shrink: 0; }
+
+/* ---- Three service links: the focus of the first screen ---- */
+.sdph-pch .sdph-pch-paths { grid-area: paths; display: flex; flex-direction: column; gap: 14px; }
+.sdph-pch .sdph-pch-path {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr) 40px; align-items: center; gap: 20px; padding: 14px 20px 14px 14px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px;
+  color: #fff !important; text-decoration: none !important; transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.sdph-pch .sdph-pch-path:hover { background: rgba(61, 140, 247, .14); border-color: var(--pch-blue-bright); transform: translateX(4px); }
+.sdph-pch .sdph-pch-path:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.sdph-pch .sdph-pch-thumb { display: block; width: 104px; height: 104px; overflow: hidden; border-radius: 10px; background: #26282c; }
+.sdph-pch .sdph-pch-thumb img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* one corner of the team contact sheet: four headshots in a matching style */
+.sdph-pch .sdph-pch-thumb-sheet img { width: 300%; height: 300%; }
+.sdph-pch .sdph-pch-path-txt { display: flex; flex-direction: column; gap: 3px; }
+.sdph-pch .sdph-pch-path-label { font: 500 13px/1.3 Oswald, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--pch-blue-bright); }
+.sdph-pch .sdph-pch-path-price { font: 600 40px/1.05 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: #fff; }
+.sdph-pch .sdph-pch-path-line { font-size: 14.5px; line-height: 1.45; color: #c9ced6; }
+.sdph-pch .sdph-pch-arrow { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 50%; color: #fff; transition: background .2s ease, border-color .2s ease; }
+.sdph-pch .sdph-pch-path:hover .sdph-pch-arrow { background: var(--pch-blue); border-color: var(--pch-blue); }
+@media (prefers-reduced-motion: reduce) {
+  .sdph-pch .sdph-pch-path, .sdph-pch .sdph-pch-arrow { transition: none; }
+  .sdph-pch .sdph-pch-path:hover { transform: none; }
+}
+
+/* ---- Tablets and phones: the links sit under the text, and the trust line comes last ---- */
+@media (max-width: 1023px) {
+  .sdph-pch { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "paths" "trust"; row-gap: 28px; }
+  .sdph-pch .sdph-pch-copy { align-self: auto; }
+}
+@media (max-width: 767px) {
+  .sdph-pch { padding: 0 0 12px; row-gap: 24px; }
+  .sdph-pch .sdph-pch-path { grid-template-columns: 76px minmax(0, 1fr) 36px; gap: 14px; padding: 12px 14px 12px 12px; }
+  .sdph-pch .sdph-pch-thumb { width: 76px; height: 76px; }
+  .sdph-pch .sdph-pch-path-price { font-size: 32px; }
+  .sdph-pch .sdph-pch-path-line { font-size: 14px; }
+  .sdph-pch .sdph-pch-arrow { width: 36px; height: 36px; }
+}

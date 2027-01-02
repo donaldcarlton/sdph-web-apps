@@ -1,0 +1,6 @@
+test/node_modules/
+test/shots/
+test/page.html
+test/package.json
+test/package-lock.json
+__pycache__/

@@ -1,0 +1,283 @@
+<!-- ============================================================
+  SDPH Pricing: PAGE HEADER CODE INJECTION (for launch, not yet installed)
+  Where: the pricing page's own settings (gear icon) > Advanced > Page Header Code Injection.
+  Replace everything in that box with this file when the redesigned page launches.
+  Built 2027-01-01 19:23 PST from the draft page block.
+
+  FAQ schema: the 12 questions on the new page, word for word.
+  WebPage schema: name and description are the live page's current ones. The description still says
+    "corporate team headshots from $597". Change it here only when Donald approves new wording.
+  Rates schema: the seven individual sessions and the event rates. No team prices, to match the page.
+  Dropped: the old "keep code block text visible" style, which targeted the old page block.
+============================================================ -->
+
+<!-- Header fade over the dark hero (same as the event page) -->
+<style>
+  .header-announcement-bar-wrapper, .header-background-solid {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 1.0) 0%, rgba(0, 0, 0, 0.0) 70%) !important;
+    opacity: 1 !important;
+  }
+</style>
+
+<!-- WebPage Schema - Pricing -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.sandiegoprofessionalheadshots.com/pricing#webpage",
+  "name": "Headshot Pricing in San Diego",
+  "description": "Headshot pricing in San Diego: individual sessions from $199 with online booking, corporate team headshots from $597, and event headshot booths from $2,999.",
+  "url": "https://www.sandiegoprofessionalheadshots.com/pricing",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      "h1",
+      "h2"
+    ]
+  },
+  "about": {
+    "@type": "LocalBusiness",
+    "@id": "https://www.sandiegoprofessionalheadshots.com/#business"
+  },
+  "mainEntity": {
+    "@id": "https://www.sandiegoprofessionalheadshots.com/pricing#rates"
+  }
+}
+</script>
+
+<!-- Pricing Rates Schema - Pricing -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "@id": "https://www.sandiegoprofessionalheadshots.com/pricing#rates",
+  "name": "Headshot Pricing",
+  "url": "https://www.sandiegoprofessionalheadshots.com/pricing",
+  "provider": {
+    "@type": "LocalBusiness",
+    "@id": "https://www.sandiegoprofessionalheadshots.com/#business"
+  },
+  "itemListElement": [
+    {
+      "@type": "OfferCatalog",
+      "name": "Individual Headshot Sessions",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Express Studio Session",
+          "price": "199.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/express-studio-session",
+          "description": "20 minute studio session, 1 look, 1 retouched image."
+        },
+        {
+          "@type": "Offer",
+          "name": "Professional Studio Session",
+          "price": "295.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/professional-studio-session",
+          "description": "30 minute studio session, 2 looks, 2 retouched images."
+        },
+        {
+          "@type": "Offer",
+          "name": "Executive Studio Session",
+          "price": "495.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/executive-studio-session",
+          "description": "60 minute studio session, 3 looks, 3 retouched images."
+        },
+        {
+          "@type": "Offer",
+          "name": "Mobile Studio Location Session",
+          "price": "495.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/mobile-studio-session",
+          "description": "Up to 30 minutes, plus setup, Up to 2 looks, 2 retouched images."
+        },
+        {
+          "@type": "Offer",
+          "name": "Environmental Headshot Session",
+          "price": "695.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/environmental-headshot-session",
+          "description": "Up to 60 minutes, Up to 3 looks, 3 retouched images."
+        },
+        {
+          "@type": "Offer",
+          "name": "ERAS Residency Headshot Session",
+          "price": "249.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/residency-headshots",
+          "description": "20 minute session, 1 look, 1 retouched image."
+        },
+        {
+          "@type": "Offer",
+          "name": "Military & Civil Service Studio Session",
+          "price": "249.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/military-civil-service",
+          "description": "20 minute session, 1 look, 1 retouched image."
+        }
+      ]
+    },
+    {
+      "@type": "OfferCatalog",
+      "name": "Corporate Team Headshots",
+      "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
+      "description": "Priced per person by quote, with volume rates that drop as the group grows. About 5 minutes per person, in studio or on-site, for teams of 3 to 300+. A $500 retainer reserves the date."
+    },
+    {
+      "@type": "OfferCatalog",
+      "name": "Event Headshot Booths",
+      "description": "Every booth includes on-site mobile studio with professional lighting and backdrop, photographer and assistant for your full coverage window, guided posing and on-the-spot image review for every attendee, qR code and tablet kiosk check-in with your custom fields, 15 to 30 images per person in a branded private gallery, delivered within minutes, participant list delivered after the event, vIP time slots before, during, or after the event, travel within San Diego County, setup, and breakdown, and ongoing gallery hosting. A $500 retainer per event day reserves the dates.",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Event headshot booth, half day",
+          "price": "2999.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/event-headshots",
+          "description": "Up to 4 hours. Minimum booking."
+        },
+        {
+          "@type": "Offer",
+          "name": "Event headshot booth, full day",
+          "price": "4999.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/event-headshots",
+          "description": "Up to 8 hours."
+        },
+        {
+          "@type": "Offer",
+          "name": "Event headshot booth, additional full day",
+          "price": "3999.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/event-headshots",
+          "description": "Up to 8 hours per added day, when added to a full day."
+        },
+        {
+          "@type": "Offer",
+          "name": "Retouching for every attendee, half day",
+          "price": "750.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/event-headshots"
+        },
+        {
+          "@type": "Offer",
+          "name": "Retouching for every attendee, full day",
+          "price": "1500.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/event-headshots"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- FAQPage Schema: /pricing -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.sandiegoprofessionalheadshots.com/pricing#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much do headshots cost in San Diego?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Professional headshot pricing in San Diego typically ranges from $100 to $500 or more for an individual session, depending on the photographer's experience, what is included, and the level of retouching. Some photographers charge a session fee that includes no images, then add a fee for each photo you keep. Our packages include the session and your retouched images. Individual sessions at San Diego Professional Headshots are $199 for the Express session, $295 for the Professional session, and $495 for the Executive session, with on-location sessions from $495."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which individual session should I book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $199 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is retouching included in the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When will I receive my photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add more looks to my session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Additional looks can be added for an additional fee if time allows. We will help you decide what makes sense during your session."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to pay a deposit to book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Individual sessions are booked online with no deposit required. Corporate team sessions are reserved with a $500 retainer. Event headshot booths are reserved with a signed photography agreement and a $500 retainer per event day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much do corporate team headshots cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Team headshots are priced per person, with tiered volume rates that decrease as your team size increases. Sessions take about 5 minutes per person and can be photographed in our studio or on-site at your office. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer group or team discounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Team headshots are priced per person, and the per-person rate drops as your group gets larger. Event headshot booths are priced by the half day or full day, with a lower rate for each additional full day. Request a quote from either page and we'll respond within 24 hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does an event headshot booth cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a travel fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. For team sessions at your office, travel and setup are part of your quote. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer military discounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. As a veteran-owned business, we offer a 10 percent discount for active duty and prior military service members with valid ID. Use code MIL10 during online booking and upload a photo of your military or veteran ID on the booking form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I book a team or event session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Request a quote from the team or event page and you will receive a proposal for your group size, location, and dates. A $500 retainer reserves a team date, and event bookings are reserved with a $500 retainer per event day."
+      }
+    }
+  ]
+}
+</script>
