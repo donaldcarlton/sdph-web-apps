@@ -66,6 +66,13 @@
   .sdph-pch .sdph-pch-path-line { display: none; }
   .sdph-pch .sdph-pch-arrow { width: 36px; height: 36px; }
 }
+/* Narrow phones: the label sits above the price in every row, so the three rows match */
+@media (max-width: 480px) {
+  .sdph-pch .sdph-pch-path { padding: 9px 14px 9px 18px; }
+  .sdph-pch .sdph-pch-path-txt { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 1px; }
+  .sdph-pch .sdph-pch-path-label { flex: none; }
+  .sdph-pch .sdph-pch-path-price { font-size: 28px; }
+}
 @media (max-width: 767px) {
   .page-section:has(.sdph-pch) .content-wrapper { padding-top: 6px !important; padding-bottom: 30px !important; }
 }
