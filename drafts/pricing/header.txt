@@ -2,7 +2,7 @@
   SDPH Pricing: PAGE HEADER CODE INJECTION (for launch, not yet installed)
   Where: the pricing page's own settings (gear icon) > Advanced > Page Header Code Injection.
   Replace everything in that box with this file when the redesigned page launches.
-  Built 2027-01-01 19:23 PST from the draft page block.
+  Built 2027-01-01 19:29 PST from the draft page block.
 
   FAQ schema: the 12 questions on the new page, word for word.
   WebPage schema: name and description are the live page's current ones. The description still says

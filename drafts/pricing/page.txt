@@ -1,4 +1,4 @@
-<!-- draft build: 2027-01-01 19:23 PST -->
+<!-- draft build: 2027-01-01 19:29 PST -->
 <!-- SDPH Pricing v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -165,7 +165,8 @@
 .sdph-pc .sdph-pc-rate:first-child { padding-left: 0; border-left: 0; }
 .sdph-pc .sdph-pc-rate-name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .sdph-pc .sdph-pc-rate-name .sdph-pc-h3 { font: 500 15px/1.4 Oswald, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.sdph-pc .sdph-pc-rate-name h3.sdph-pc-h3 { font-weight: 500 !important; letter-spacing: .14em !important; }
+/* the site-wide H3 rule forces mixed case, so uppercase is set with !important here */
+.sdph-pc .sdph-pc-rate-name h3.sdph-pc-h3 { font-weight: 500 !important; letter-spacing: .14em !important; text-transform: uppercase !important; }
 .sdph-pc .sdph-pc-tag { padding: 4px 9px; background: var(--pc-blue); color: #fff; font: 500 11.5px/1.2 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .sdph-pc .sdph-pc-rate b { font: 600 clamp(56px, 5.2vw, 88px)/1 'Barlow Condensed', sans-serif; color: var(--pc-blue-bright); }
 .sdph-pc .sdph-pc-rate p { font-size: 15.5px; color: var(--pc-on-dark) !important; }
