@@ -1,29 +1,27 @@
 <!-- ============================================================
-     SDPH Pricing (v2) : HERO
+     SDPH Pricing (v2) : PAGE HEADER
      Where: Squarespace Code Block in the first section of the page.
             The section has a plain dark background (no video or image).
-     Notes: - This block holds the page H1.
+     Notes: - Pricing is an information page, so this is a compact header, not a hero.
+            - This block holds the page H1.
             - Stretch the code block across the full width of the grid.
             - The three links jump to #pc-individual, #pc-teams and #pc-events,
               which live in the page-body code block in the section below.
      ============================================================ -->
 <style>
 /* ---- Section treatment (targets only the section holding this block) ---- */
-/* A plain dark section: the three service links are the focus, so there is no video or photo behind the text */
+/* Pricing is an information page, so this is a compact page header, not a landing-page hero:
+   a plain dark band with the page title and three links, and the prices start on the first screen. */
 .page-section:has(.sdph-pch) .section-background { background: #111111 !important; }
-.page-section:has(.sdph-pch) .section-background::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(80% 110% at 88% 60%, #1c2431 0%, rgba(17, 17, 17, 0) 64%);
-}
 .page-section:has(.sdph-pch) { min-height: 0 !important; }
+.page-section:has(.sdph-pch) .content-wrapper { padding-top: 14px !important; padding-bottom: 44px !important; }
 /* Let the section's height follow this block instead of Squarespace's fixed grid rows */
 .fluid-engine:has(.sdph-pch) { grid-template-rows: none !important; grid-auto-rows: auto !important; }
 
-/* ---- Hero content ---- */
+/* ---- Header content ---- */
 .sdph-pch {
-  --pch-blue: #1e73d2; --pch-blue-bright: #3d8cf7; --pch-star: #f5b301;
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "copy paths" "trust paths";
-  column-gap: 64px; row-gap: 26px; align-items: center; padding: 8px 0 28px; text-align: left; color: #fff;
+  --pch-blue: #1e73d2; --pch-blue-bright: #3d8cf7;
+  display: flex; flex-direction: column; gap: 28px; text-align: left; color: #fff;
   font-family: var(--sdph-font-body, 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 .sdph-pch * { box-sizing: border-box; }
@@ -31,99 +29,65 @@
 .sdph-pch .preFade, .sdph-pch .preScale, .sdph-pch .preSlide, .sdph-pch .preClip, .sdph-pch .preFlex {
   opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important;
 }
-.sdph-pch .sdph-pch-copy { grid-area: copy; align-self: end; }
-.sdph-pch .sdph-pch-eyebrow {
-  display: flex; align-items: center; gap: 14px; margin: 0 0 20px;
-  font-family: Oswald, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.3;
-  letter-spacing: .16em; text-transform: uppercase; color: #d3d8e0 !important;
-}
-.sdph-pch .sdph-pch-eyebrow::before { content: ""; width: 36px; height: 3px; background: var(--pch-blue-bright); flex-shrink: 0; }
 .sdph-pch .sdph-pch-h1 {
-  margin: 0 0 22px; text-align: left; color: #fff !important;
+  margin: 0 0 12px; text-align: left; color: #fff !important;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 600; text-transform: uppercase;
-  font-size: clamp(46px, 4.7vw, 88px); line-height: .97; letter-spacing: .005em;
+  font-size: clamp(38px, 3.5vw, 62px); line-height: 1; letter-spacing: .005em;
 }
 .sdph-pch .sdph-pch-h1 span { color: var(--pch-blue-bright); white-space: nowrap; }
-.sdph-pch .sdph-pch-lead {
-  margin: 0; max-width: 580px; text-align: left; color: #e3e6ea !important;
-  font-size: clamp(17px, 1.15vw, 21px); line-height: 1.6;
-}
-.sdph-pch .sdph-pch-trust {
-  grid-area: trust; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
-  margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; color: #e3e6ea;
-}
-.sdph-pch .sdph-pch-trust li { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.sdph-pch .sdph-pch-trust li::before { content: none; }
-.sdph-pch .sdph-pch-trust strong { color: #fff; font-weight: 700; }
-.sdph-pch .sdph-pch-trust svg { fill: var(--pch-star); flex-shrink: 0; }
+.sdph-pch .sdph-pch-lead { margin: 0; max-width: 760px; text-align: left; color: #e3e6ea !important; font-size: clamp(16.5px, 1.05vw, 19px); line-height: 1.55; }
 
-/* ---- Three service links: the focus of the first screen ---- */
-.sdph-pch .sdph-pch-paths { grid-area: paths; display: flex; flex-direction: column; gap: 14px; }
+/* ---- Three service links: each jumps to its prices ---- */
+.sdph-pch .sdph-pch-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .sdph-pch .sdph-pch-path {
-  display: grid; grid-template-columns: 104px minmax(0, 1fr) 40px; align-items: center; gap: 20px; padding: 14px 20px 14px 14px;
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px;
-  color: #fff !important; text-decoration: none !important; transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 16px; min-height: 64px; padding: 18px 22px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .2); border-radius: 14px;
+  color: #fff !important; text-decoration: none !important; transition: background .2s ease, border-color .2s ease;
 }
-.sdph-pch .sdph-pch-path:hover { background: rgba(61, 140, 247, .14); border-color: var(--pch-blue-bright); transform: translateX(4px); }
+.sdph-pch .sdph-pch-path:hover { background: rgba(61, 140, 247, .14); border-color: var(--pch-blue-bright); }
 .sdph-pch .sdph-pch-path:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.sdph-pch .sdph-pch-thumb { display: block; width: 104px; height: 104px; overflow: hidden; border-radius: 10px; background: #26282c; }
-.sdph-pch .sdph-pch-thumb img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-/* one corner of the team contact sheet: four headshots in a matching style */
-.sdph-pch .sdph-pch-thumb-sheet img { width: 300%; height: 300%; }
-.sdph-pch .sdph-pch-path-txt { display: flex; flex-direction: column; gap: 3px; }
+.sdph-pch .sdph-pch-path-txt { align-self: start; display: flex; flex-direction: column; gap: 3px; }
 .sdph-pch .sdph-pch-path-label { font: 500 13px/1.3 Oswald, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--pch-blue-bright); }
-.sdph-pch .sdph-pch-path-price { font: 600 40px/1.05 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: #fff; }
+.sdph-pch .sdph-pch-path-price { font: 600 36px/1.05 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: #fff; }
 .sdph-pch .sdph-pch-path-line { font-size: 14.5px; line-height: 1.45; color: #c9ced6; }
 .sdph-pch .sdph-pch-arrow { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 50%; color: #fff; transition: background .2s ease, border-color .2s ease; }
+.sdph-pch .sdph-pch-arrow svg { transform: rotate(90deg); }
 .sdph-pch .sdph-pch-path:hover .sdph-pch-arrow { background: var(--pch-blue); border-color: var(--pch-blue); }
-@media (prefers-reduced-motion: reduce) {
-  .sdph-pch .sdph-pch-path, .sdph-pch .sdph-pch-arrow { transition: none; }
-  .sdph-pch .sdph-pch-path:hover { transform: none; }
-}
+@media (prefers-reduced-motion: reduce) { .sdph-pch .sdph-pch-path, .sdph-pch .sdph-pch-arrow { transition: none; } }
 
-/* ---- Tablets and phones: the links sit under the text, and the trust line comes last ---- */
-@media (max-width: 1023px) {
-  .sdph-pch { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "paths" "trust"; row-gap: 28px; }
-  .sdph-pch .sdph-pch-copy { align-self: auto; }
+/* ---- Tablets and phones: the links stack into slim rows ---- */
+@media (max-width: 900px) {
+  .sdph-pch { gap: 22px; }
+  .sdph-pch .sdph-pch-paths { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sdph-pch .sdph-pch-path { grid-template-columns: minmax(0, 1fr) 36px; padding: 12px 14px 12px 18px; }
+  .sdph-pch .sdph-pch-path-txt { align-self: center; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+  .sdph-pch .sdph-pch-path-label { flex: 0 0 104px; }
+  .sdph-pch .sdph-pch-path-price { font-size: 30px; }
+  .sdph-pch .sdph-pch-path-line { display: none; }
+  .sdph-pch .sdph-pch-arrow { width: 36px; height: 36px; }
 }
 @media (max-width: 767px) {
-  .sdph-pch { padding: 0 0 12px; row-gap: 24px; }
-  .sdph-pch .sdph-pch-path { grid-template-columns: 76px minmax(0, 1fr) 36px; gap: 14px; padding: 12px 14px 12px 12px; }
-  .sdph-pch .sdph-pch-thumb { width: 76px; height: 76px; }
-  .sdph-pch .sdph-pch-path-price { font-size: 32px; }
-  .sdph-pch .sdph-pch-path-line { font-size: 14px; }
-  .sdph-pch .sdph-pch-arrow { width: 36px; height: 36px; }
+  .page-section:has(.sdph-pch) .content-wrapper { padding-top: 6px !important; padding-bottom: 30px !important; }
 }
 </style>
 
 <div class="sdph-pch">
   <div class="sdph-pch-copy">
-    <p class="sdph-pch-eyebrow">Individuals · Teams · Events</p>
     <h1 class="sdph-pch-h1">Headshot Pricing in <span>San Diego</span></h1>
     <p class="sdph-pch-lead">Clear rates for individual sessions, corporate teams, and event headshot booths. Individual sessions can be booked online today.</p>
   </div>
   <nav class="sdph-pch-paths" aria-label="Pricing by service">
     <a class="sdph-pch-path" href="#pc-individual">
-      <span class="sdph-pch-thumb"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/f5b3ef84-d13d-4d46-ba5f-757c0af9ed22/Headshots_San_Diego-3.jpg?format=300w" alt="" width="104" height="104" style="object-position:50% 20%"></span>
       <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Individuals</span><span class="sdph-pch-path-price">From $199</span><span class="sdph-pch-path-line">Studio and on-location sessions. Book online.</span></span>
       <span class="sdph-pch-arrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a class="sdph-pch-path" href="#pc-teams">
-      <span class="sdph-pch-thumb sdph-pch-thumb-sheet"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=500w" alt="" width="104" height="104"></span>
       <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Teams</span><span class="sdph-pch-path-price">Custom quote</span><span class="sdph-pch-path-line">Teams of 3 to 300+, in our studio or at your offices.</span></span>
       <span class="sdph-pch-arrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a class="sdph-pch-path" href="#pc-events">
-      <span class="sdph-pch-thumb"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg?format=300w" alt="" width="104" height="104" style="object-position:66% 50%"></span>
       <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Events</span><span class="sdph-pch-path-price">From $2,999</span><span class="sdph-pch-path-line">Headshot booths by the half day or full day.</span></span>
       <span class="sdph-pch-arrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </nav>
-  <ul class="sdph-pch-trust">
-    <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><strong>5.0</strong> on Google</li>
-    <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><strong>5.0</strong> on Yelp</li>
-    <li>BBB Accredited</li>
-    <li>PPA Member</li>
-    <li>Since 2010</li>
-  </ul>
 </div>

@@ -1,19 +1,20 @@
 # Pricing page: source files
 
-Working files behind the redesigned `/pricing` page (draft started 2027-01-01). Built to the same
+Working files behind the redesigned `/pricing` page (draft started 2027-01-01). It uses the same
 design system as the event page, with its own class prefix: `sdph-pc-` for the page body and
-`sdph-pch` for the hero.
+`sdph-pch` for the page header.
+
+Pricing is an information page, not a landing page, so it has a compact page header and no client
+logo carousel, numbers band or review section. Its only proof is one rating line beside the
+booking buttons.
 
 | File | What it is |
 |---|---|
-| `build.py` | Builds the hero block, the page-body block and the page header code. All copy, prices, links and image choices live in it. |
+| `build.py` | Builds the page header block (`hero.txt`), the page-body block and the page header code. All copy, prices, links and image choices live in it. |
 | `page.css` | Styles for the page body. Root `.sdph-pc.sdph-pc-page`. |
-| `hero.css` | Styles for the hero block. Root `.sdph-pch`. |
-| `page.js` | Review carousel, phone action bar, scroll reveal and number count-up. |
-| `test/mkpage.py`, `test/check.py`, `test/crop.py` | Local render checks (Playwright with the system Chrome). |
-
-It reads the client logos and the review cards from `../event-headshots/inputs/`, so both pages
-stay on the same set.
+| `hero.css` | Styles for the compact page header block. Root `.sdph-pch`. |
+| `page.js` | Phone action bar and scroll reveal. |
+| `test/mkpage.py`, `test/check.py`, `test/bar_test.py`, `test/crop.py` | Local render checks (Playwright with the system Chrome). |
 
 ## Rebuild
 

@@ -1,7 +1,7 @@
-"""Builds the redesigned /pricing page: the hero code block, the page-body code block, and the page header code.
+"""Builds the redesigned /pricing page: the page header code block, the page-body code block, and the page header code.
 
 Run from this folder:  python3 build.py
-Writes:  ../../drafts/pricing/hero.txt     hero block, pasted into the hero section's code block
+Writes:  ../../drafts/pricing/hero.txt     page header block (holds the H1), pasted into the first section's code block
          ../../drafts/pricing/page.txt     page-body block, loaded by the draft page's loader
          ../../drafts/pricing/header.txt   page header code (schema), installed at launch
 
@@ -15,7 +15,6 @@ from zoneinfo import ZoneInfo
 E = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'drafts', 'pricing')
-SHARED = os.path.join(HERE, '..', 'event-headshots', 'inputs')
 TEAM_PRICES = os.environ.get('TEAM_PRICES') == '1'
 PF = 'https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/'
 BASE = 'https://www.sandiegoprofessionalheadshots.com'
@@ -39,11 +38,9 @@ IMG = {
     'enviro':   ('1743490059386-KNI1LEPGVUP08F7H0WDD/0046_SDPH_%25282%2529.jpg', 1841, 1315, 'Environmental headshot of a woman in a black blazer in an office setting'),
     'eras':     ('1fe10cf8-f554-4418-bf49-5afc171c0c74/Headshots_San_Diego-61.jpg', 1440, 1029, 'Headshot of a physician in a white coat'),
     'military': ('77fe3816-6572-487f-8775-38b8c6881946/Headshots_San_Diego-20.jpg', 1029, 1440, 'Official portrait of a Navy officer in front of an American flag'),
-    'hero':     ('f5b3ef84-d13d-4d46-ba5f-757c0af9ed22/Headshots_San_Diego-3.jpg', 1440, 1029, ''),
     'sheet':    ('184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg', 1000, 1000, 'Corporate team headshots in one consistent style by ' + SBS),
     'booth':    ('a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg', 2500, 1406, 'Photographer photographing an attendee at a San Diego event headshot booth, with her image on a laptop for review'),
 }
-YELP = 'https://images.squarespace-cdn.com/content/54c6eb0ce4b0f6cdd67c1196/33903bf0-7f90-442e-bbed-26c705fa822b/Yelp+People+Love+Us+Award+Badge.png?format=300w'
 
 
 def img(key, widths, sizes, cls='', lazy=True, style='', alt=None):
@@ -67,13 +64,8 @@ def thumb(key, px, cls='', lazy=True, alt=None, style=''):
 CHECK = '<svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHECK_SM = CHECK.replace('width="20" height="20"', 'width="17" height="17"')
 PLUS = '<svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
-STAR16 = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>'
-FIGSTAR = '<svg class="sdph-pc-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.7l-5.9 3.1 1.2-6.6L2.5 9.6l6.6-.9z"/></svg>'
 ARROW = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-GSPRITE = '<svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="sdph-pc-i-google" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></symbol></svg>'
-GICON = '<svg aria-hidden="true" width="14" height="14"><use href="#sdph-pc-i-google"></use></svg>'
-EXT = '<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
-STARS5 = '<span class="sdph-pc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>'
+STARS5 = '<span class="sdph-pc-stars" aria-hidden="true">★★★★★</span>'
 
 # ---------------------------------------------------------------- content
 # Individual sessions. Prices, times, looks, retouched images and descriptions are as on the live /pricing page (read 2027-01-01).
@@ -117,9 +109,6 @@ addons = [('Retouching for every attendee', 'Delivered in 3 to 5 business days.'
           ('Additional booths', 'Run several booths at once for larger events.', 'Same rate as<br>the first booth'),
           ('Hair and makeup artist', 'On-site touch-ups so attendees are camera-ready.', '$700 half day<br>$1,200 full day'),
           ('Custom backdrop or signage', 'Branded for your event or a sponsor.', 'From $500')]
-figs = [('14,000+', 'Happy clients', 'data-pc-count="14000" data-pc-suffix="+"', ''), ('16', 'Years in business', 'data-pc-count="16"', ''),
-        ('5.0', 'On Google and Yelp', 'data-pc-count="5" data-pc-dec="1"', FIGSTAR), ('4×', 'Yelp award winner', 'data-pc-count="4" data-pc-suffix="×"', ''),
-        ('One', 'Specialty: headshots', '', '')]
 team_price_cell = '<strong>From $597</strong> for a team of three in studio. Volume pricing for larger teams.' if TEAM_PRICES else '<strong>Per person, by quote.</strong> The rate drops as your group grows.'
 glance = [
     ('Pricing', '<strong>$199 to $695</strong> per session', team_price_cell, '<strong>$2,999</strong> half day, <strong>$4,999</strong> full day'),
@@ -161,40 +150,20 @@ BAR_IND = 'Individual sessions from $199|Book Online|' + L_BOOK
 BAR_TEAM = ('Teams from $597' if TEAM_PRICES else 'Teams of 3 to 300+') + '|Get a Team Quote|' + L_TEAM_QUOTE
 BAR_EVENT = 'Half days from $2,999|Get an Event Quote|' + L_EVENT_QUOTE
 
-# ---------------------------------------------------------------- client logos and reviews (same source files as the event page)
-_logo_src = open(os.path.join(SHARED, 'logo-carousel.txt')).read()
-_logos = re.findall(r'<img src="([^"]+)" alt="([^"]*)" class="sdph-logo-img" style="([^"]*)"', _logo_src)[:30]
-assert len(_logos) == 30, len(_logos)
-
-
-def logo_track(hidden):
-    cells = ''.join(f'<div class="sdph-pc-logo-cell"><img class="sdph-pc-logo-img" src="{s}?format=300w" alt="{"" if hidden else a}" style="{st}" loading="lazy" decoding="async"></div>' for s, a, st in _logos)
-    return f'<div class="sdph-pc-logo-track"{" aria-hidden=" + chr(34) + "true" + chr(34) if hidden else ""}>{cells}</div>'
-
-
-_rev_src = open(os.path.join(SHARED, 'reviews-carousel.txt')).read()
-_cards = re.findall(r'<p class="sdph-review-card-title">(.*?)</p>\s*<blockquote class="sdph-card-quote">\s*(.*?)\s*</blockquote>.*?<span class="sdph-author-name">(.*?)</span>\s*<span class="sdph-author-context">(.*?)</span>', _rev_src, re.S)
-assert len(_cards) == 18, len(_cards)
-FEAT = [c for c in _cards if c[0] == 'Worth Every Penny']
-assert len(FEAT) == 1
-FEAT = FEAT[0]
-REVIEWS = [c for c in _cards if c is not FEAT]
+# ---------------------------------------------------------------- the one line of proof on the page
 GOOGLE_COUNT, YELP_COUNT = 87, 63  # as shown on the live event and individual pages, 2027-01-01. Re-check before launch.
+G_REVIEWS = 'https://g.page/r/CewDRljhprsXEAg/review'
+Y_REVIEWS = 'https://www.yelp.com/biz/san-diego-professional-headshots-san-diego'
 
-
-def rcard(t, q, n, c):
-    return (f'<li class="sdph-pc-rc-card">{STARS5}<p class="sdph-pc-rc-title">{t}</p><blockquote class="sdph-pc-rc-quote">{q}</blockquote>'
-            f'<div class="sdph-pc-rc-by"><div><strong>{n}</strong><span>{c}</span></div><div class="sdph-pc-rc-src">{GICON}<span>Google Review</span></div></div></li>')
-
-
-# ---------------------------------------------------------------- hero block
+# ---------------------------------------------------------------- page header block
 HERO_CSS = open(os.path.join(HERE, 'hero.css')).read()
 team_path_price = 'From $597' if TEAM_PRICES else 'Custom quote'
 hero = f'''<!-- ============================================================
-     SDPH Pricing (v2) : HERO
+     SDPH Pricing (v2) : PAGE HEADER
      Where: Squarespace Code Block in the first section of the page.
             The section has a plain dark background (no video or image).
-     Notes: - This block holds the page H1.
+     Notes: - Pricing is an information page, so this is a compact header, not a hero.
+            - This block holds the page H1.
             - Stretch the code block across the full width of the grid.
             - The three links jump to #pc-individual, #pc-teams and #pc-events,
               which live in the page-body code block in the section below.
@@ -204,34 +173,23 @@ hero = f'''<!-- ============================================================
 
 <div class="sdph-pch">
   <div class="sdph-pch-copy">
-    <p class="sdph-pch-eyebrow">Individuals · Teams · Events</p>
     <h1 class="sdph-pch-h1">Headshot Pricing in <span>San Diego</span></h1>
     <p class="sdph-pch-lead">Clear rates for individual sessions, corporate teams, and event headshot booths. Individual sessions can be booked online today.</p>
   </div>
   <nav class="sdph-pch-paths" aria-label="Pricing by service">
     <a class="sdph-pch-path" href="#pc-individual">
-      <span class="sdph-pch-thumb">{thumb('hero', 104, lazy=False, alt='', style='object-position:50% 20%')}</span>
       <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Individuals</span><span class="sdph-pch-path-price">From $199</span><span class="sdph-pch-path-line">Studio and on-location sessions. Book online.</span></span>
       <span class="sdph-pch-arrow">{ARROW}</span>
     </a>
     <a class="sdph-pch-path" href="#pc-teams">
-      <span class="sdph-pch-thumb sdph-pch-thumb-sheet"><img src="{PF}{IMG['sheet'][0]}?format=500w" alt="" width="104" height="104"></span>
       <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Teams</span><span class="sdph-pch-path-price">{team_path_price}</span><span class="sdph-pch-path-line">Teams of 3 to 300+, in our studio or at your offices.</span></span>
       <span class="sdph-pch-arrow">{ARROW}</span>
     </a>
     <a class="sdph-pch-path" href="#pc-events">
-      <span class="sdph-pch-thumb">{thumb('booth', 104, lazy=False, alt='', style='object-position:66% 50%')}</span>
       <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Events</span><span class="sdph-pch-path-price">From $2,999</span><span class="sdph-pch-path-line">Headshot booths by the half day or full day.</span></span>
       <span class="sdph-pch-arrow">{ARROW}</span>
     </a>
   </nav>
-  <ul class="sdph-pch-trust">
-    <li>{STAR16}<strong>5.0</strong> on Google</li>
-    <li>{STAR16}<strong>5.0</strong> on Yelp</li>
-    <li>BBB Accredited</li>
-    <li>PPA Member</li>
-    <li>Since 2010</li>
-  </ul>
 </div>
 '''
 
@@ -269,17 +227,12 @@ else:
 
 page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}">
 
-<!-- Client logo carousel (same logos and motion as the rest of the site) -->
-<section class="sdph-pc-logos" aria-label="Clients">
-<p class="sdph-pc-label sdph-pc-logos-label">Trusted by leading organizations</p>
-<div class="sdph-pc-logo-carousel">{logo_track(False)}{logo_track(True)}</div>
-</section>
-
 <!-- Individual sessions -->
 <section id="pc-individual" class="sdph-pc-sec sdph-pc-mist" data-pc-bar="{BAR_IND}"><div class="sdph-pc-wrap">
 <div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
 <h2 class="sdph-pc-h2">Individual headshot sessions</h2>
 <p>One-on-one guided sessions with retouching included. Pick a session and book a time online. No deposit required.</p>
+<p class="sdph-pc-rated">{STARS5}<span>Rated 5.0 on <a href="{G_REVIEWS}" target="_blank" rel="noopener noreferrer">Google ({GOOGLE_COUNT} reviews)</a> and <a href="{Y_REVIEWS}" target="_blank" rel="noopener noreferrer">Yelp ({YELP_COUNT} reviews)</a></span></p>
 </div>
 <div class="sdph-pc-group sdph-pc-rv"><p class="sdph-pc-label">Studio sessions</p><p>At our Miramar studio.</p></div>
 <div class="sdph-pc-g3 sdph-pc-plans">{''.join(plan_card(*p) for p in plans)}</div>
@@ -290,11 +243,6 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <div class="sdph-pc-card sdph-pc-help"><h3 class="sdph-pc-h3">Not sure which session fits?</h3><p>The Professional session is the right fit for most professionals. <a class="sdph-pc-text-link" href="{L_INDIVIDUAL}">Compare everything included in each session</a>, or see every option on the booking page.</p><a class="sdph-pc-btn" href="{L_BOOK}">Book Online</a></div>
 </div>
 </div>
-</div></section>
-
-<!-- Figures band (business-wide figures, as on the event page) -->
-<section class="sdph-pc-dark sdph-pc-figures" aria-label="San Diego Professional Headshots by the numbers"><div class="sdph-pc-wrap sdph-pc-g5">
-{''.join(f'<div class="sdph-pc-rv"><b><em {a}>{n}</em>{st}</b><span>{E(l)}</span></div>' for n, l, a, st in figs)}
 </div></section>
 
 <!-- Corporate team headshots -->
@@ -335,31 +283,6 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 </div>
 </div></section>
 
-<!-- Reviews: one featured review, ratings, and the review carousel -->
-<section id="pc-reviews" class="sdph-pc-sec"><div class="sdph-pc-wrap">
-{GSPRITE}
-<div class="sdph-pc-rev-head sdph-pc-rv">
-<div class="sdph-pc-stack">
-<h2 class="sdph-pc-h2">What clients say</h2>
-<p>Every review here is from a real client.</p>
-</div>
-<div class="sdph-pc-ratings">
-<a class="sdph-pc-rating" href="https://g.page/r/CewDRljhprsXEAg/review" target="_blank" rel="noopener noreferrer" aria-label="Rated 5.0 out of 5 from {GOOGLE_COUNT} Google reviews. Read them on Google (opens in a new tab)"><b>5.0</b><span class="sdph-pc-stars" aria-hidden="true">★★★★★</span><span class="sdph-pc-rating-label">{GOOGLE_COUNT} Google reviews {EXT}</span></a>
-<a class="sdph-pc-rating" href="https://www.yelp.com/biz/san-diego-professional-headshots-san-diego" target="_blank" rel="noopener noreferrer" aria-label="Rated 5.0 out of 5 from {YELP_COUNT} Yelp reviews. Read them on Yelp (opens in a new tab)"><b>5.0</b><span class="sdph-pc-stars" aria-hidden="true">★★★★★</span><span class="sdph-pc-rating-label">{YELP_COUNT} Yelp reviews {EXT}</span></a>
-<img class="sdph-pc-yelp" src="{YELP}" width="300" height="186" alt="People Love Us on Yelp award recipient: 2020, 2022, 2025, 2026" loading="lazy" decoding="async">
-</div>
-</div>
-<figure class="sdph-pc-feature sdph-pc-rv">
-<div class="sdph-pc-feature-lead">{STARS5}<p class="sdph-pc-feature-kicker">Featured review · Individual headshot session</p><p class="sdph-pc-feature-title">{FEAT[0]}</p></div>
-<div><blockquote class="sdph-pc-feature-quote">{FEAT[1]}</blockquote>
-<figcaption class="sdph-pc-rc-by"><div><strong>{FEAT[2]}</strong><span>{FEAT[3]}</span></div><div class="sdph-pc-rc-src">{GICON}<span>Google Review</span></div></figcaption></div>
-</figure>
-<div class="sdph-pc-rc sdph-pc-rv" data-pc-carousel>
-<div class="sdph-pc-rc-view" role="region" aria-label="More client reviews" tabindex="0"><ul class="sdph-pc-rc-track">{''.join(rcard(*r) for r in REVIEWS)}</ul></div>
-<div class="sdph-pc-rc-nav" role="group" aria-label="Review navigation"><button type="button" class="sdph-pc-rc-btn" data-pc-prev aria-label="Previous reviews"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><span class="sdph-pc-rc-count" data-pc-count-label aria-live="polite">1 / {len(REVIEWS)}</span><button type="button" class="sdph-pc-rc-btn" data-pc-next aria-label="Next reviews"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button></div>
-</div>
-</div></section>
-
 <!-- At a glance: how each service is booked, paid for and delivered -->
 <section id="pc-glance" class="sdph-pc-sec sdph-pc-mist"><div class="sdph-pc-wrap">
 <div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
@@ -392,7 +315,7 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 
 stamp = datetime.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y-%m-%d %H:%M %Z')
 page = (f'<!-- draft build: {stamp} -->\n'
-        '<!-- SDPH Pricing v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the hero section. -->\n'
+        '<!-- SDPH Pricing v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the page header section. -->\n'
         f'<style>\n{PAGE_CSS}</style>\n{page_body}\n<script>\n{PAGE_JS}</script>\n')
 
 # ---------------------------------------------------------------- page header code (schema). FAQ text is taken from the built page, so it always matches.
@@ -443,7 +366,7 @@ header = f'''<!-- ============================================================
   Dropped: the old "keep code block text visible" style, which targeted the old page block.
 ============================================================ -->
 
-<!-- Header fade over the dark hero (same as the event page) -->
+<!-- Header fade over the dark page header (same as the event page) -->
 <style>
   .header-announcement-bar-wrapper, .header-background-solid {{
     background: linear-gradient(to bottom, rgba(0, 0, 0, 1.0) 0%, rgba(0, 0, 0, 0.0) 70%) !important;
@@ -470,4 +393,4 @@ assert 'drafts/event-headshots/page.txt' in _loader
 open(os.path.join(OUT, 'loader.html'), 'w').write(_loader.replace('drafts/event-headshots/page.txt', 'drafts/pricing/page.txt'))
 for bad in ('\u2014', 'sdph-ev', '--ev-'):
     assert bad not in page + hero, bad
-print('hero', len(hero), 'page', len(page), 'header', len(header), '| faq', len(qa), '| reviews', len(REVIEWS) + 1, '| team prices', TEAM_PRICES)
+print('hero', len(hero), 'page', len(page), 'header', len(header), '| faq', len(qa), '| team prices', TEAM_PRICES)
