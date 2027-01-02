@@ -232,7 +232,7 @@ def more_group(label, note, rows):
 
 
 def team_options():
-    """Two ways to book, side by side and built the same way: per person for teams under 40 (the black card), and a day rate plus a
+    """Two ways to book, side by side and built the same way: per person for teams under 40, and a day rate plus a
     per-person rate for larger teams. Every day-rate row shows the per-person rate next to it, so the sum is never in doubt."""
     row = lambda name, note, price, extra='', cls='': (f'<li{cls}><span class="sdph-pc-tier-size">{E(name)}</span><span class="sdph-pc-tier-rate">{price}'
                                                        + (f'<em>{E(extra)}</em>' if extra else '') + f'</span><span class="sdph-pc-tier-time">{E(note)}</span></li>')
@@ -287,16 +287,20 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <section id="pc-teams" class="sdph-pc-sec" data-pc-bar="{BAR_TEAM}"><div class="sdph-pc-wrap">
 <div class="sdph-pc-team-top">
 <h2 class="sdph-pc-h2 sdph-pc-team-h2 sdph-pc-rv">Corporate team headshots</h2>
-<div class="sdph-pc-team-incl sdph-pc-rv">
+<div class="sdph-pc-team-body sdph-pc-rv">
 <p class="sdph-pc-team-intro">Fully managed on-site sessions at your office or hotel for teams of 3 to 300+, with consistent results across your whole team. Studio sessions are also available.</p>
-<div class="sdph-pc-card sdph-pc-card-dark sdph-pc-team-inclcard"><h3 class="sdph-pc-h3">What&#39;s included</h3>
-<ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in team_incl)}</ul>
-<p class="sdph-pc-team-space">{TEAM_SPACE}</p></div></div>
-{img('sheet', (500, 750, 1000), '(max-width: 820px) 100vw, 620px', cls='sdph-pc-sheet sdph-pc-rv')}
+<div class="sdph-pc-team-cta"><a class="sdph-pc-btn" href="{L_TEAM_QUOTE}">Get a Team Quote</a><span>You&#39;ll have a quote within 24 hours.</span></div>
+</div>
+{img('sheet', (500, 750, 1000), '(max-width: 820px) 100vw, 580px', cls='sdph-pc-sheet sdph-pc-rv')}
 </div>
 {team_options()}
-<div class="sdph-pc-card sdph-pc-team-addons sdph-pc-rv"><h3 class="sdph-pc-h3">Add-ons</h3><ul>{addon_cells(team_addons)}</ul><p class="sdph-pc-card-foot">A $500 retainer reserves your date.</p></div>
-<div class="sdph-pc-quotebox sdph-pc-rv"><div><strong>Pricing for your team within 24 hours</strong><span>Send your team size and location, and we'll reply with a detailed quote.</span></div><a class="sdph-pc-btn" href="{L_TEAM_QUOTE}">Get a Team Quote</a></div>
+<div class="sdph-pc-card sdph-pc-card-dark sdph-pc-incl sdph-pc-team-inclstrip sdph-pc-rv"><h3 class="sdph-pc-h3">What&#39;s included</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in team_incl)}</ul>
+<p class="sdph-pc-team-space">{TEAM_SPACE}</p></div>
+<div class="sdph-pc-team-addons sdph-pc-rv"><h3 class="sdph-pc-h3">Add-ons</h3><ul>{addon_cells(team_addons)}</ul></div>
+<div class="sdph-pc-cta-row sdph-pc-cta-light sdph-pc-rv">
+<p class="sdph-pc-cta-line">Pricing for your team within 24 hours <span>Send your team size and location, and we&#39;ll reply with a detailed quote. A $500 retainer reserves your date.</span></p>
+<a class="sdph-pc-btn" href="{L_TEAM_QUOTE}">Get a Team Quote</a>
+</div>
 </div></section>
 
 <!-- Event headshot booths -->
