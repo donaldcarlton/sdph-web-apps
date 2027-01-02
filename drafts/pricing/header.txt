@@ -2,11 +2,11 @@
   SDPH Pricing: PAGE HEADER CODE INJECTION (for launch, not yet installed)
   Where: the pricing page's own settings (gear icon) > Advanced > Page Header Code Injection.
   Replace everything in that box with this file when the redesigned page launches.
-  Built 2027-01-02 00:13 PST from the draft page block.
+  Built 2027-01-02 01:32 PST from the draft page block.
 
   FAQ schema: the 12 questions on the new page, word for word.
   WebPage schema: the description matches the prices printed on the page (Donald's standing instruction). Put the same
-    text in the page's SEO description field: "Headshot pricing in San Diego: individual sessions from $229 with online booking, team headshots as low as $75 per person, and event headshot booths from $2,999."
+    text in the page's SEO description field: "Headshot pricing in San Diego: individual sessions from $229 with online booking, team headshots from $100 per person, and event headshot booths from $2,999."
   Rates schema: the seven individual sessions, the public team figures and the event rates.
   Dropped: the old "keep code block text visible" style, which targeted the old page block.
 ============================================================ -->
@@ -26,7 +26,7 @@
   "@type": "WebPage",
   "@id": "https://www.sandiegoprofessionalheadshots.com/pricing#webpage",
   "name": "Headshot Pricing in San Diego",
-  "description": "Headshot pricing in San Diego: individual sessions from $229 with online booking, team headshots as low as $75 per person, and event headshot booths from $2,999.",
+  "description": "Headshot pricing in San Diego: individual sessions from $229 with online booking, team headshots from $100 per person, and event headshot booths from $2,999.",
   "url": "https://www.sandiegoprofessionalheadshots.com/pricing",
   "speakable": {
     "@type": "SpeakableSpecification",
@@ -124,15 +124,31 @@
       "@type": "OfferCatalog",
       "name": "Corporate Team Headshots",
       "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
-      "description": "Priced per person by team size: from $150 per person for 3 to 9 people down to $75 per person for 150 or more. On-site at your office or hotel, or in studio, for teams of 3 to 300+. A $500 retainer reserves the date.",
+      "description": "Teams under 40 are priced per person, from $150 per person for 3 to 9 people to $100 for 25 to 39. Teams of 40 or more are priced by the half day ($2,399) or full day ($3,499) plus $50 per person. On-site at your office or hotel, or in studio, for teams of 3 to 300+. A $500 retainer reserves the date.",
       "itemListElement": [
         {
           "@type": "AggregateOffer",
           "name": "Team headshots, per person",
-          "lowPrice": "75.00",
+          "lowPrice": "100.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
-          "description": "Per-person rate by team size: 3 to 9 people from $150, 10 to 24 people from $120, 25 to 49 people from $100, 50 to 99 people from $90, 100 to 149 people from $80, 150+ people from $75."
+          "description": "Per-person rate by team size: 3 to 9 people from $150, 10 to 24 people from $120, 25 to 39 people from $100."
+        },
+        {
+          "@type": "Offer",
+          "name": "Team headshots, half day",
+          "price": "2399.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
+          "description": "Up to 4 hours on site, plus $50 per person. Setup included."
+        },
+        {
+          "@type": "Offer",
+          "name": "Team headshots, full day",
+          "price": "3499.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
+          "description": "Up to 8 hours on site, plus $50 per person. Setup included."
         },
         {
           "@type": "Offer",
@@ -140,7 +156,7 @@
           "price": "399.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
-          "description": "For sessions at your office or hotel. Studio sessions have no setup fee."
+          "description": "For per-person sessions at your office or hotel. Studio sessions have no setup fee."
         },
         {
           "@type": "Offer",
@@ -269,7 +285,7 @@
       "name": "How much do corporate team headshots cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Team headshots are priced per person, and the rate drops as your team grows: from $150 per person for 3 to 9 people, $120 for 10 to 24, $100 for 25 to 49, $90 for 50 to 99, $80 for 100 to 149, and $75 for 150 or more. Most team sessions take place at your office or hotel, which adds a $399 on-site setup fee. There is no travel fee within San Diego County, and travel outside the county is quoted with your session. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
+        "text": "Team headshots are priced two ways. Teams under 40 are priced per person: from $150 per person for 3 to 9 people, $120 for 10 to 24, and $100 for 25 to 39, plus a $399 on-site setup fee. Teams of 40 or more, and open sign-up days, are priced by time: $2,399 for a half day of up to 4 hours or $3,499 for a full day of up to 8 hours, plus $50 per person, with setup included. There is no travel fee within San Diego County, and travel outside the county is quoted with your session. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
       }
     },
     {
