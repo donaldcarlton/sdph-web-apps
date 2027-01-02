@@ -120,10 +120,12 @@ HALF, HOUR, FULL, DAY_PP = 2399, 300, 3499, 50
 money = lambda n: f'${n:,}'
 # Add-ons for individual sessions, with the prices Donald gave on 2027-01-02. The live site already says additional retouching is bought
 # through the gallery, additional looks depend on time, and expedited turnaround is for when timing is critical. It printed no prices.
-ind_addons = [('Additional retouched image', 'For each image beyond those included with your session. Order it from your gallery.', '$50 per image'),
-              ('Additional look', 'One more outfit, added at your session if time allows.', '$50 per look'),
+# How they are added (Donald, 2027-01-02): all of them on the session's booking page or during the session. An additional retouched image
+# can also be ordered through the gallery. A full-body portrait is head to toe and includes the feet.
+ind_addons = [('Additional retouched image', 'For each image beyond those included with your session. You can also order it from your gallery afterward.', '$50 per image'),
+              ('Additional look', 'One more outfit in your session.', '$50 per look'),
               ('Additional look and retouched image', 'One more look and one more retouched image together, saving $20.', '$80'),
-              ('Full-body portrait', 'A full-length portrait added to your headshot session.', '$100'),
+              ('Full-body portrait', 'A head-to-toe portrait that includes your feet.', '$100'),
               ('Expedited retouching', 'Your retouched images within 24 hours, for when timing is critical.', '$50')]
 # Most team sessions are on-site, so the setup fee and travel lead this list and are not called optional. Travel carries no number (Donald).
 # Order set by Donald (2027-01-02). The setup fee is shown in the two pricing cards, so it is not repeated here.
@@ -287,7 +289,7 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <div><p><strong>Standard retouching</strong> is light hair, skin, and clothing cleanup for a polished, natural image.</p><p><strong>Premium retouching</strong> adds advanced cleanup, with subtle refinements such as acne and under-eye cleanup.</p></div></div>
 <div class="sdph-pc-card sdph-pc-card-dark sdph-pc-incl sdph-pc-rv"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in studio_incl)}</ul></div>
 <div class="sdph-pc-g2 sdph-pc-more-wrap">{''.join(more_group(*g) for g in more)}</div>
-<div class="sdph-pc-addstrip sdph-pc-addstrip-5 sdph-pc-ind-addons sdph-pc-rv"><h3 class="sdph-pc-h3">Add-ons</h3><ul>{addon_cells(ind_addons)}</ul></div>
+<div class="sdph-pc-addstrip sdph-pc-addstrip-5 sdph-pc-ind-addons sdph-pc-rv"><div class="sdph-pc-group"><h3 class="sdph-pc-h3">Add-ons</h3><p>Add any of these when you book online or during your session.</p></div><ul>{addon_cells(ind_addons)}</ul></div>
 <p class="sdph-pc-note sdph-pc-rv"><strong>Military discount:</strong> active duty and prior military service members get 10 percent off with code MIL10 at online booking, with valid ID.</p>
 </div></section>
 
