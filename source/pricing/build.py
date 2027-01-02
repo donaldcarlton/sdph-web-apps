@@ -192,7 +192,7 @@ def plan_card(n, p, specs, d, href, key, top):
     return (f'<div class="sdph-pc-plan sdph-pc-rv{" sdph-pc-plan-top" if top else ""}">'
             f'{"<span class=" + chr(34) + "sdph-pc-badge" + chr(34) + ">Most popular</span>" if top else ""}'
             f'<div class="sdph-pc-plan-pic">{img(key, (300, 500), "112px")}</div>'
-            f'<div class="sdph-pc-plan-body"><h3 class="sdph-pc-h3">{E(n)}</h3><p class="sdph-pc-price">{p}</p>'
+            f'<div class="sdph-pc-plan-body"><h4 class="sdph-pc-h3">{E(n)}</h4><p class="sdph-pc-price">{p}</p>'
             f'<ul class="sdph-pc-specs">{"".join(f"<li>{CHECK_SM}{E(s)}</li>" for s in specs)}</ul><p>{E(d)}</p>'
             f'<a class="sdph-pc-btn{"" if top else " sdph-pc-btn-line"}" href="{href}" aria-label="Book the {E(n)} online">Book Online</a></div></div>')
 
@@ -200,10 +200,10 @@ def plan_card(n, p, specs, d, href, key, top):
 def more_group(label, note, rows):
     items = ''.join(
         f'<li>{thumb(key, 84, cls="sdph-pc-more-pic", style="object-position:50% 12%" if key == "military" else "")}'
-        f'<div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">{E(n)}</h3><p class="sdph-pc-more-specs">{E(specs)}</p><p>{E(d)}</p></div>'
+        f'<div class="sdph-pc-more-txt"><h4 class="sdph-pc-h4">{E(n)}</h4><p class="sdph-pc-more-specs">{E(specs)}</p><p>{E(d)}</p></div>'
         f'<div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">{p}</span><a class="sdph-pc-btn sdph-pc-btn-line" href="{href}" aria-label="Book the {E(n)} online">Book Online</a></div></li>'
         for n, p, specs, d, href, key in rows)
-    return (f'<div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv"><div class="sdph-pc-group"><p class="sdph-pc-label">{E(label)}</p><p>{E(note)}</p></div>'
+    return (f'<div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv"><div class="sdph-pc-group"><h3 class="sdph-pc-group-name">{E(label)}</h3><p>{E(note)}</p></div>'
             f'<ul class="sdph-pc-more">{items}</ul></div>')
 
 
@@ -220,7 +220,7 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <p>One-on-one guided sessions with retouching included. No deposit required.</p>
 <p class="sdph-pc-rated">{STARS5}<span>Rated 5.0 on <a href="{G_REVIEWS}" target="_blank" rel="noopener noreferrer">Google ({GOOGLE_COUNT} reviews)</a> and <a href="{Y_REVIEWS}" target="_blank" rel="noopener noreferrer">Yelp ({YELP_COUNT} reviews)</a></span></p>
 </div>
-<div class="sdph-pc-group sdph-pc-rv"><p class="sdph-pc-label">Studio sessions</p><p>At our Miramar studio.</p></div>
+<div class="sdph-pc-group sdph-pc-rv"><h3 class="sdph-pc-group-name">Studio sessions</h3><p>At our Miramar studio.</p></div>
 <div class="sdph-pc-g3 sdph-pc-plans">{''.join(plan_card(*p) for p in plans)}</div>
 <div class="sdph-pc-after sdph-pc-rv"><p>Book Online opens that session's booking page. Pick a date and time, fill in your details, and you're confirmed.</p><p>Not sure which session fits? <a class="sdph-pc-text-link" href="{L_INDIVIDUAL}">Compare everything included in each session</a>.</p></div>
 <div class="sdph-pc-card sdph-pc-card-dark sdph-pc-incl sdph-pc-rv"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in studio_incl)}</ul></div>
