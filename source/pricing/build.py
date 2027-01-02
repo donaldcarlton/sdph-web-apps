@@ -290,7 +290,6 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <div class="sdph-pc-card sdph-pc-card-dark sdph-pc-incl sdph-pc-rv"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in studio_incl)}</ul></div>
 <div class="sdph-pc-g2 sdph-pc-more-wrap">{''.join(more_group(*g) for g in more)}</div>
 <div class="sdph-pc-addstrip sdph-pc-addstrip-5 sdph-pc-ind-addons sdph-pc-rv"><div class="sdph-pc-group"><h3 class="sdph-pc-h3">Add-ons</h3><p>Add any of these when you book online or during your session.</p></div><ul>{addon_cells(ind_addons)}</ul></div>
-<p class="sdph-pc-note sdph-pc-rv"><strong>Military discount:</strong> active duty and prior military service members get 10 percent off with code MIL10 at online booking, with valid ID.</p>
 </div></section>
 
 <!-- Corporate team headshots -->
