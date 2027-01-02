@@ -138,12 +138,10 @@
 
 /* ---- Corporate teams: the per-person price band, what's included beside the team sheet, fees, recent projects ---- */
 /* two ways to book, side by side. Per person is the one black card among this section's white ones: a cell per team size, rates in bright blue */
-.sdph-pc .sdph-pc-team-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; margin-bottom: 52px; }
+.sdph-pc .sdph-pc-team-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; margin-bottom: 24px; }
 .sdph-pc .sdph-pc-opt-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
 .sdph-pc .sdph-pc-opt-head p { font-size: 16px; line-height: 1.5; color: var(--pc-body) !important; }
 .sdph-pc .sdph-pc-team-price .sdph-pc-opt-head p { color: var(--pc-on-dark) !important; }
-.sdph-pc .sdph-pc-team-day .sdph-pc-opt-head { margin-bottom: 18px; }
-.sdph-pc .sdph-pc-team-day .sdph-pc-opt-head .sdph-pc-h3 { margin-bottom: 0; }
 .sdph-pc .sdph-pc-team-price { display: flex; flex-direction: column; gap: 16px; padding: 34px 32px 30px; background: var(--pc-ink); color: #fff; border-radius: 14px; }
 .sdph-pc .sdph-pc-team-price > p { margin-top: auto; }
 .sdph-pc .sdph-pc-team-price .sdph-pc-h3 { color: #fff !important; }
@@ -157,20 +155,33 @@
 .sdph-pc .sdph-pc-tier-rate i { font-style: normal; }
 .sdph-pc .sdph-pc-tier-rate b { font-size: 52px; font-weight: 600; color: var(--pc-blue-bright); }
 .sdph-pc .sdph-pc-tier-fee .sdph-pc-tier-rate b { font-size: 34px; color: #fff; }
-.sdph-pc .sdph-pc-team-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-.sdph-pc .sdph-pc-team-top .sdph-pc-h3 { margin-bottom: 20px; }
+/* day-rate rows: the per-person rate sits directly under each day rate, so it reads as day rate plus per person */
+.sdph-pc .sdph-pc-tier-rate em { display: block; margin-top: 6px; font: 700 15px/1.2 'Open Sans', sans-serif; font-style: normal; letter-spacing: 0; color: var(--pc-blue-bright); }
+/* the same card in white, for the second way to book */
+.sdph-pc .sdph-pc-team-light { background: #fff; border: 1px solid var(--pc-line); color: var(--pc-text); }
+.sdph-pc .sdph-pc-team-light .sdph-pc-h3 { color: var(--pc-text) !important; }
+.sdph-pc .sdph-pc-team-light .sdph-pc-opt-head p, .sdph-pc .sdph-pc-team-light > p { color: var(--pc-body) !important; }
+.sdph-pc .sdph-pc-team-light li { border-top-color: var(--pc-line); }
+.sdph-pc .sdph-pc-team-light .sdph-pc-tier-size { color: var(--pc-text); }
+.sdph-pc .sdph-pc-team-light .sdph-pc-tier-time { color: var(--pc-muted); }
+.sdph-pc .sdph-pc-team-light .sdph-pc-tier-rate b, .sdph-pc .sdph-pc-team-light .sdph-pc-tier-fee .sdph-pc-tier-rate b { color: var(--pc-ink); }
+.sdph-pc .sdph-pc-team-light .sdph-pc-tier-rate em { color: var(--pc-blue-text); }
+/* top of the section: heading and what's included on the left, the team sheet on the right, starting level with the heading */
+.sdph-pc .sdph-pc-team-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head sheet" "incl sheet"; gap: 34px 64px; align-items: start; margin-bottom: 56px; }
+.sdph-pc .sdph-pc-team-head { grid-area: head; }
+.sdph-pc .sdph-pc-team-incl { grid-area: incl; }
+.sdph-pc .sdph-pc-team-incl .sdph-pc-h3 { margin-bottom: 20px; }
 .sdph-pc .sdph-pc-team-space { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--pc-line); font-size: 15px; line-height: 1.55; color: var(--pc-body) !important; }
-/* the sheet is six rows of six. The frame shows the top four rows, which sits level with the list beside it. */
-.sdph-pc .sdph-pc-sheet { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 0; border-radius: 14px; background: #e6e9ee; }
-.sdph-pc .sdph-pc-team-more { gap: 24px; align-items: stretch; margin-top: 52px; }
+/* the sheet is six rows of six. The frame shows the top five rows. The small top margin lines its edge up with the top of the heading's capitals. */
+.sdph-pc .sdph-pc-sheet { grid-area: sheet; display: block; width: 100%; height: auto; margin-top: 9px; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 0; border-radius: 14px; background: #e6e9ee; }
+/* add-ons: one strip, four across */
+.sdph-pc .sdph-pc-team-addons ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 22px; }
+.sdph-pc .sdph-pc-team-addons li { display: flex; flex-direction: column; gap: 5px; padding: 4px 24px 4px; border-left: 1px solid var(--pc-line); }
+.sdph-pc .sdph-pc-team-addons li:first-child { padding-left: 0; border-left: 0; }
+.sdph-pc .sdph-pc-team-addons strong { font-size: 16px; }
+.sdph-pc .sdph-pc-team-addons b { font: 600 26px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: var(--pc-ink); }
+.sdph-pc .sdph-pc-team-addons span { font-size: 14.5px; line-height: 1.5; color: var(--pc-muted); }
 .sdph-pc .sdph-pc-card-foot { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--pc-line); font-size: 15px; color: var(--pc-body) !important; }
-/* one compact row per project: people, client and what was done, then when */
-.sdph-pc .sdph-pc-projects li { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--pc-line); }
-.sdph-pc .sdph-pc-projects b { font: 600 34px/1 'Barlow Condensed', sans-serif; color: var(--pc-blue); }
-.sdph-pc .sdph-pc-projects div { display: flex; flex-direction: column; gap: 2px; }
-.sdph-pc .sdph-pc-projects strong { font-size: 16px; }
-.sdph-pc .sdph-pc-projects span { font-size: 14.5px; line-height: 1.5; color: var(--pc-body); }
-.sdph-pc .sdph-pc-projects em { font-style: normal; font-size: 14px; white-space: nowrap; color: var(--pc-muted); }
 .sdph-pc .sdph-pc-quotebox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 24px; padding: 26px 32px; background: var(--pc-ink); color: #fff; border-radius: 14px; }
 .sdph-pc .sdph-pc-quotebox > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
 .sdph-pc .sdph-pc-quotebox strong { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; }
@@ -220,6 +231,8 @@
 /* ---- Responsive ---- */
 @media (max-width: 1100px) {
   .sdph-pc .sdph-pc-team-opts { grid-template-columns: minmax(0, 1fr); }
+  .sdph-pc .sdph-pc-team-addons ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .sdph-pc .sdph-pc-team-addons li:nth-child(3) { padding-left: 0; border-left: 0; }
   .sdph-pc .sdph-pc-plan-body { padding: 26px 22px 26px; }
   .sdph-pc .sdph-pc-plan-pic { top: 70px; right: 22px; width: 88px; height: 88px; }
   .sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 100px; }
@@ -247,14 +260,14 @@
   .sdph-pc .sdph-pc-incl .sdph-pc-checks { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-btns, .sdph-pc .sdph-pc-btns .sdph-pc-btn { width: 100%; }
   /* Teams: heading, price, then the headshots, then what's included */
-  .sdph-pc .sdph-pc-team-opts { margin-bottom: 30px; gap: 18px; }
+  .sdph-pc .sdph-pc-team-opts { margin-bottom: 18px; gap: 18px; }
   .sdph-pc .sdph-pc-team-price { padding: 26px 22px 24px; gap: 14px; }
   .sdph-pc .sdph-pc-team-price li { padding: 14px 0; }
   .sdph-pc .sdph-pc-tier-rate b { font-size: 42px; }
   .sdph-pc .sdph-pc-tier-fee .sdph-pc-tier-rate b { font-size: 28px; }
-  .sdph-pc .sdph-pc-team-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .sdph-pc .sdph-pc-team-top .sdph-pc-sheet { order: -1; }
-  .sdph-pc .sdph-pc-team-more { margin-top: 32px; }
+  /* phones: heading, then the team sheet, then what's included */
+  .sdph-pc .sdph-pc-team-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "sheet" "incl"; gap: 24px; margin-bottom: 36px; }
+  .sdph-pc .sdph-pc-sheet { margin-top: 0; }
   .sdph-pc .sdph-pc-quotebox { padding: 24px 22px; }
   .sdph-pc .sdph-pc-quotebox .sdph-pc-btn { width: 100%; }
   .sdph-pc .sdph-pc-rates { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
@@ -274,11 +287,9 @@
   .sdph-pc .sdph-pc-more-pic { width: 64px; height: 64px; }
   .sdph-pc .sdph-pc-more-buy { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
   .sdph-pc .sdph-pc-more-buy .sdph-pc-btn { padding: 14px 22px; }
-  /* phones: people, client and date share a line, and the detail runs the full width under them */
-  .sdph-pc .sdph-pc-projects li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; }
-  .sdph-pc .sdph-pc-projects div { display: contents; }
-  .sdph-pc .sdph-pc-projects span { grid-column: 1 / -1; grid-row: 2; }
-  .sdph-pc .sdph-pc-projects b { font-size: 30px; }
+  .sdph-pc .sdph-pc-team-addons ul { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .sdph-pc .sdph-pc-team-addons li, .sdph-pc .sdph-pc-team-addons li:nth-child(3) { padding: 14px 0; border-left: 0; border-top: 1px solid var(--pc-line); }
+  .sdph-pc .sdph-pc-team-addons li:first-child { padding-top: 0; border-top: 0; }
   .sdph-pc .sdph-pc-sec.sdph-pc-close { padding: 52px 0; }
   .sdph-pc .sdph-pc-addons > div { flex-direction: column; gap: 6px; }
   .sdph-pc .sdph-pc-addon-price { text-align: left; }
