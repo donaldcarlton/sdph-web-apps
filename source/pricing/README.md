@@ -25,9 +25,9 @@ python3 test/mkpage.py      # builds test/page.html
 python3 test/check.py       # checks 390, 820, 1280, 1440, 1920 and 2400px wide, saves screenshots in test/shots
 ```
 
-`TEAM_PRICES=1 python3 build.py` prints the two team figures that are on the live `/pricing` page
-today ($597 for a team of three in studio, $399 on-site travel and setup). It is off by default:
-team prices are unverified, so no team numbers are printed until Donald confirms them.
+Team prices on the page are the public figures Donald set on 2027-01-01: as low as $75 per person,
+on-site setup fee $399, group photos from $249, hair and makeup from $700. The tiers behind
+"as low as $75" are not public.
 
 For the test fonts: `cd test && npm i @fontsource/barlow-condensed @fontsource/oswald @fontsource/open-sans`.
 

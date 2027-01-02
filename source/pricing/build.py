@@ -5,9 +5,7 @@ Writes:  ../../drafts/pricing/hero.txt     page header block (holds the H1), pas
          ../../drafts/pricing/page.txt     page-body block, loaded by the draft page's loader
          ../../drafts/pricing/header.txt   page header code (schema), installed at launch
 
-Set TEAM_PRICES=1 to print the two team figures that are on the live /pricing page today
-($597 for a team of three in studio, $399 on-site travel and setup). Off by default: team
-prices are unverified, so no team numbers are printed without Donald's say-so.
+Team prices are the public figures Donald gave on 2027-01-01 (see claude/site-facts.md, section 5).
 """
 import html, json, os, re, datetime
 from zoneinfo import ZoneInfo
@@ -15,7 +13,6 @@ from zoneinfo import ZoneInfo
 E = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'drafts', 'pricing')
-TEAM_PRICES = os.environ.get('TEAM_PRICES') == '1'
 PF = 'https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/'
 BASE = 'https://www.sandiegoprofessionalheadshots.com'
 SBS = 'San Diego Professional Headshots'
@@ -39,7 +36,6 @@ IMG = {
     'eras':     ('1fe10cf8-f554-4418-bf49-5afc171c0c74/Headshots_San_Diego-61.jpg', 1440, 1029, 'Headshot of a physician in a white coat'),
     'military': ('77fe3816-6572-487f-8775-38b8c6881946/Headshots_San_Diego-20.jpg', 1029, 1440, 'Official portrait of a Navy officer in front of an American flag'),
     'sheet':    ('184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg', 1000, 1000, 'Corporate team headshots in one consistent style by ' + SBS),
-    'booth':    ('a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg', 2500, 1406, 'Photographer photographing an attendee at a San Diego event headshot booth, with her image on a laptop for review'),
 }
 
 
@@ -99,6 +95,13 @@ team_how = ['About 5 minutes per person, so the workday keeps moving', 'In our s
             'Scheduling, coordination, and delivery handled for you',
             'Each person gets a private proof gallery within 24 hours and one retouched image',
             'Per-person rate is based on volume, so it drops as your group grows', 'A $500 retainer reserves your date']
+# Team pricing as Donald set it for this page on 2027-01-01. The tiers behind "as low as $75" are not public.
+team_addons = [('On-site setup fee', 'We bring the studio to your office.', '$399'),
+               ('Group photos', 'Team and group portraits.', 'From $249'),
+               ('Hair and makeup artist', 'On-site touch-ups so your team is camera-ready.', 'From $700')]
+# Recent team projects. Swinerton wording follows the approved proof line. Petco is from a public Google review.
+projects = [('316', 'Swinerton', 'People photographed in four sessions across their San Diego, Orange County, and Los Angeles offices in 2026. Every headshot matches no matter which office it was taken in.'),
+            ('150+', 'Petco', 'Employee headshots photographed over two days on site.')]
 rates = [('Half Day', '$2,999', 'Up to 4 hours of coverage. Minimum booking.', ''),
          ('Full Day', '$4,999', 'Up to 8 hours of coverage.', 'Best hourly value'),
          ('Each Additional Day', '$3,999', 'Up to 8 hours per added day, when added to a full day.', '')]
@@ -116,28 +119,28 @@ faqs = [
     ('Which individual session should I book?',
      'The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $199 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images.'),
     ('Is retouching included in the price?',
-     'Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery.'),
+     "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."),
     ('When will I receive my photos?',
-     'For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee.'),
+     'For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee. For team sessions, each person receives a private proof gallery within 24 hours. At event headshot booths, attendees receive their gallery by email within minutes.'),
     ('Can I add more looks to my session?',
      'Additional looks can be added for an additional fee if time allows. We will help you decide what makes sense during your session.'),
     ('Do I need to pay a deposit to book?',
      'Individual sessions are booked online with no deposit required. Corporate team sessions are reserved with a $500 retainer. Event headshot booths are reserved with a signed photography agreement and a $500 retainer per event day.'),
     ('How much do corporate team headshots cost?',
-     "Team headshots are priced per person, with tiered volume rates that decrease as your team size increases. Sessions take about 5 minutes per person and can be photographed in our studio or on-site at your office. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."),
+     "Team headshots are priced per person, with volume rates that drop as your team grows, to as low as $75 per person. Sessions at your office add a $399 on-site setup fee. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."),
     ('Do you offer group or team discounts?',
      "Yes. Team headshots are priced per person, and the per-person rate drops as your group gets larger. Event headshot booths are priced by the half day or full day, with a lower rate for each additional full day. Request a quote from either page and we'll respond within 24 hours."),
     ('What does an event headshot booth cost?',
      'A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day.'),
     ('Is there a travel fee?',
-     'Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. For team sessions at your office, travel and setup are part of your quote. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request.'),
+     'Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. Team sessions at your office have a $399 on-site setup fee. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request.'),
     ('Do you offer military discounts?',
      'Yes. As a veteran-owned business, we offer a 10 percent discount for active duty and prior military service members with valid ID. Use code MIL10 during online booking and upload a photo of your military or veteran ID on the booking form.'),
     ('How do I book a team or event session?',
      'Request a quote from the team or event page and you will receive a proposal for your group size, location, and dates. A $500 retainer reserves a team date, and event bookings are reserved with a $500 retainer per event day.'),
 ]
 BAR_IND = 'Individual sessions from $199|Book Online|' + L_BOOK
-BAR_TEAM = ('Teams from $597' if TEAM_PRICES else 'Teams of 3 to 300+') + '|Get a Team Quote|' + L_TEAM_QUOTE
+BAR_TEAM = 'As low as $75 per person|Get a Team Quote|' + L_TEAM_QUOTE
 BAR_EVENT = 'Half days from $2,999|Get an Event Quote|' + L_EVENT_QUOTE
 
 # ---------------------------------------------------------------- the one line of proof on the page
@@ -147,7 +150,13 @@ Y_REVIEWS = 'https://www.yelp.com/biz/san-diego-professional-headshots-san-diego
 
 # ---------------------------------------------------------------- page header block
 HERO_CSS = open(os.path.join(HERE, 'hero.css')).read()
-team_path_price = 'From $597' if TEAM_PRICES else 'Custom quote'
+
+
+def path(href, name, price):
+    return (f'<a class="sdph-pch-path" href="{href}"><span class="sdph-pch-path-txt"><span class="sdph-pch-path-name">{name}</span>'
+            f'<span class="sdph-pch-path-price">{price}</span></span><span class="sdph-pch-arrow">{ARROW}</span></a>')
+
+
 hero = f'''<!-- ============================================================
      SDPH Pricing (v2) : PAGE HEADER
      Where: Squarespace Code Block in the first section of the page.
@@ -167,18 +176,9 @@ hero = f'''<!-- ============================================================
     <p class="sdph-pch-lead">Clear rates for individual sessions, corporate teams, and event headshot booths. Individual sessions can be booked online today.</p>
   </div>
   <nav class="sdph-pch-paths" aria-label="Pricing by service">
-    <a class="sdph-pch-path" href="#pc-individual">
-      <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Individuals</span><span class="sdph-pch-path-price">From $199</span><span class="sdph-pch-path-line">Studio and on-location sessions. Book online.</span></span>
-      <span class="sdph-pch-arrow">{ARROW}</span>
-    </a>
-    <a class="sdph-pch-path" href="#pc-teams">
-      <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Teams</span><span class="sdph-pch-path-price">{team_path_price}</span><span class="sdph-pch-path-line">Teams of 3 to 300+, in our studio or at your offices.</span></span>
-      <span class="sdph-pch-arrow">{ARROW}</span>
-    </a>
-    <a class="sdph-pch-path" href="#pc-events">
-      <span class="sdph-pch-path-txt"><span class="sdph-pch-path-label">Events</span><span class="sdph-pch-path-price">From $2,999</span><span class="sdph-pch-path-line">Headshot booths by the half day or full day.</span></span>
-      <span class="sdph-pch-arrow">{ARROW}</span>
-    </a>
+    {path('#pc-individual', 'Individuals', 'Sessions from <b>$199</b>')}
+    {path('#pc-teams', 'Teams', 'As low as <b>$75</b> per person')}
+    {path('#pc-events', 'Events', 'Booths from <b>$2,999</b> per half day')}
   </nav>
 </div>
 '''
@@ -191,7 +191,7 @@ PAGE_JS = open(os.path.join(HERE, 'page.js')).read()
 def plan_card(n, p, specs, d, href, key, top):
     return (f'<div class="sdph-pc-plan sdph-pc-rv{" sdph-pc-plan-top" if top else ""}">'
             f'{"<span class=" + chr(34) + "sdph-pc-badge" + chr(34) + ">Most popular</span>" if top else ""}'
-            f'<div class="sdph-pc-plan-pic">{img(key, (500, 750, 1000), "(max-width: 820px) 100vw, (max-width: 1400px) 33vw, 430px")}</div>'
+            f'<div class="sdph-pc-plan-pic">{img(key, (300, 500), "112px")}</div>'
             f'<div class="sdph-pc-plan-body"><h3 class="sdph-pc-h3">{E(n)}</h3><p class="sdph-pc-price">{p}</p>'
             f'<ul class="sdph-pc-specs">{"".join(f"<li>{CHECK_SM}{E(s)}</li>" for s in specs)}</ul><p>{E(d)}</p>'
             f'<a class="sdph-pc-btn{"" if top else " sdph-pc-btn-line"}" href="{href}" aria-label="Book the {E(n)} online">Book Online</a></div></div>')
@@ -203,17 +203,13 @@ def more_group(label, note, rows):
         f'<div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">{E(n)}</h3><p class="sdph-pc-more-specs">{E(specs)}</p><p>{E(d)}</p></div>'
         f'<div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">{p}</span><a class="sdph-pc-btn sdph-pc-btn-line" href="{href}" aria-label="Book the {E(n)} online">Book Online</a></div></li>'
         for n, p, specs, d, href, key in rows)
-    return f'<div class="sdph-pc-group"><p class="sdph-pc-label">{E(label)}</p><p>{E(note)}</p></div><ul class="sdph-pc-more">{items}</ul>'
+    return (f'<div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv"><div class="sdph-pc-group"><p class="sdph-pc-label">{E(label)}</p><p>{E(note)}</p></div>'
+            f'<ul class="sdph-pc-more">{items}</ul></div>')
 
 
-if TEAM_PRICES:
-    quotebox = (f'<div class="sdph-pc-quotebox sdph-pc-rv"><div><strong>From $597 for a team of three, in studio</strong>'
-                f'<span>On-site travel and setup is $399. Larger teams get volume pricing, with a detailed quote within 24 hours.</span></div>'
-                f'<a class="sdph-pc-btn" href="{L_TEAM_QUOTE}">Request a Team Quote</a></div>')
-else:
-    quotebox = (f'<div class="sdph-pc-quotebox sdph-pc-rv"><div><strong>Pricing for your team within 24 hours</strong>'
-                f"<span>Send your team size and location, and we'll reply with a detailed quote.</span></div>"
-                f'<a class="sdph-pc-btn" href="{L_TEAM_QUOTE}">Request a Team Quote</a></div>')
+def addon_rows(rows):
+    return ''.join(f'<div><div><strong>{E(t)}</strong><span>{E(d)}</span></div><div class="sdph-pc-addon-price">{p}</div></div>' for t, d, p in rows)
+
 
 page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}">
 
@@ -221,55 +217,51 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <section id="pc-individual" class="sdph-pc-sec sdph-pc-mist" data-pc-bar="{BAR_IND}"><div class="sdph-pc-wrap">
 <div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
 <h2 class="sdph-pc-h2">Individual headshot sessions</h2>
-<p>One-on-one guided sessions with retouching included. Pick a session and book a time online. No deposit required.</p>
+<p>One-on-one guided sessions with retouching included. No deposit required.</p>
 <p class="sdph-pc-rated">{STARS5}<span>Rated 5.0 on <a href="{G_REVIEWS}" target="_blank" rel="noopener noreferrer">Google ({GOOGLE_COUNT} reviews)</a> and <a href="{Y_REVIEWS}" target="_blank" rel="noopener noreferrer">Yelp ({YELP_COUNT} reviews)</a></span></p>
 </div>
 <div class="sdph-pc-group sdph-pc-rv"><p class="sdph-pc-label">Studio sessions</p><p>At our Miramar studio.</p></div>
 <div class="sdph-pc-g3 sdph-pc-plans">{''.join(plan_card(*p) for p in plans)}</div>
-<div class="sdph-pc-g2 sdph-pc-g2a sdph-pc-more-wrap">
-<div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv">{''.join(more_group(*g) for g in more)}</div>
-<div class="sdph-pc-side sdph-pc-rv">
-<div class="sdph-pc-card sdph-pc-card-dark"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in studio_incl)}</ul></div>
-<div class="sdph-pc-card sdph-pc-help"><h3 class="sdph-pc-h3">Not sure which session fits?</h3><p>The Professional session is the right fit for most professionals. <a class="sdph-pc-text-link" href="{L_INDIVIDUAL}">Compare everything included in each session</a>, or see every option on the booking page.</p><a class="sdph-pc-btn" href="{L_BOOK}">Book Online</a></div>
-</div>
-</div>
+<div class="sdph-pc-after sdph-pc-rv"><p>Book Online opens that session's booking page. Pick a date and time, fill in your details, and you're confirmed.</p><p>Not sure which session fits? <a class="sdph-pc-text-link" href="{L_INDIVIDUAL}">Compare everything included in each session</a>.</p></div>
+<div class="sdph-pc-card sdph-pc-card-dark sdph-pc-incl sdph-pc-rv"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in studio_incl)}</ul></div>
+<div class="sdph-pc-g2 sdph-pc-more-wrap">{''.join(more_group(*g) for g in more)}</div>
+<p class="sdph-pc-note sdph-pc-rv"><strong>Military discount:</strong> active duty and prior military service members get 10 percent off with code MIL10 at online booking, with valid ID.</p>
 </div></section>
 
 <!-- Corporate team headshots -->
-<section id="pc-teams" class="sdph-pc-sec" data-pc-bar="{BAR_TEAM}"><div class="sdph-pc-wrap sdph-pc-g2 sdph-pc-gap-lg">
+<section id="pc-teams" class="sdph-pc-sec" data-pc-bar="{BAR_TEAM}"><div class="sdph-pc-wrap">
+<div class="sdph-pc-g2 sdph-pc-gap-lg sdph-pc-team-top">
 <div class="sdph-pc-stack sdph-pc-rv">
 <h2 class="sdph-pc-h2">Corporate team headshots</h2>
 <p>Fully managed sessions for teams of 3 to 300+, in our studio or at your offices, with consistent results across your whole team.</p>
+<div class="sdph-pc-team-price"><p class="sdph-pc-label">Per-person rates based on volume</p><p class="sdph-pc-team-from">As low as <b>$75</b> per person</p></div>
 <h3 class="sdph-pc-h3">How team pricing works</h3>
 <ul class="sdph-pc-checks sdph-pc-team-list">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in team_how)}</ul>
-<div class="sdph-pc-proof"><div class="sdph-pc-proof-num"><b>316</b><span>People across three offices, one consistent look</span></div>
-<p>In 2026 we photographed 316 people for Swinerton in four sessions across their San Diego, Orange County, and Los Angeles offices, and every headshot matches no matter which office it was taken in.</p></div>
 </div>
-<div class="sdph-pc-team-side sdph-pc-rv">
-{img('sheet', (500, 750, 1000), '(max-width: 820px) 100vw, 620px', cls='sdph-pc-sheet')}
-{quotebox}
+{img('sheet', (500, 750, 1000), '(max-width: 820px) 100vw, 620px', cls='sdph-pc-sheet sdph-pc-rv')}
 </div>
+<div class="sdph-pc-g2 sdph-pc-team-more">
+<div class="sdph-pc-card sdph-pc-rv"><h3 class="sdph-pc-h3">Optional add-ons</h3><div class="sdph-pc-addons">{addon_rows(team_addons)}</div></div>
+<div class="sdph-pc-card sdph-pc-rv"><h3 class="sdph-pc-h3">Recent team projects</h3><ul class="sdph-pc-projects">{''.join(f'<li><b>{n}</b><div><strong>{E(c)}</strong><span>{E(d)}</span></div></li>' for n, c, d in projects)}</ul></div>
+</div>
+<div class="sdph-pc-quotebox sdph-pc-rv"><div><strong>Pricing for your team within 24 hours</strong><span>Send your team size and location, and we'll reply with a detailed quote.</span></div><a class="sdph-pc-btn" href="{L_TEAM_QUOTE}">Get a Team Quote</a></div>
 </div></section>
 
 <!-- Event headshot booths -->
 <section id="pc-events" class="sdph-pc-sec sdph-pc-dark" data-pc-bar="{BAR_EVENT}"><div class="sdph-pc-wrap">
-<div class="sdph-pc-ev-top">
-<div class="sdph-pc-stack sdph-pc-rv">
+<div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
 <h2 class="sdph-pc-h2">Event headshot booths</h2>
-<p>A staffed headshot station for conferences, trade shows, and corporate events. Flat day rates per booth, with everything listed below included.</p>
-<div class="sdph-pc-btns"><a class="sdph-pc-btn" href="{L_EVENT_QUOTE}">Request an Event Quote</a><a class="sdph-pc-btn sdph-pc-btn-line" href="{L_EVENT}">See How the Booth Works</a></div>
-</div>
-<figure class="sdph-pc-photo sdph-pc-rv">{img('booth', (750, 1000, 1500), '(max-width: 820px) 100vw, 640px')}</figure>
+<p>A staffed headshot station for conferences, trade shows, and corporate events. Flat day rates per booth, with everything listed below included. <a class="sdph-pc-text-link" href="{L_EVENT}">See how the booth works</a>.</p>
 </div>
 <div class="sdph-pc-rates">{''.join(f'<div class="sdph-pc-rate sdph-pc-rv"><div class="sdph-pc-rate-name"><h3 class="sdph-pc-h3">{E(n)}</h3>{f"<span class={chr(34)}sdph-pc-tag{chr(34)}>{E(tag)}</span>" if tag else ""}</div><b>{p}</b><p>{E(d)}</p></div>' for n, p, d, tag in rates)}</div>
 <div class="sdph-pc-g2 sdph-pc-extras">
 <div class="sdph-pc-card sdph-pc-card-line sdph-pc-rv"><h3 class="sdph-pc-h3">Included with every booth</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in ev_incl)}</ul></div>
-<div class="sdph-pc-card sdph-pc-rv"><h3 class="sdph-pc-h3">Optional add-ons</h3><div class="sdph-pc-addons">{''.join(f'<div><div><strong>{E(t)}</strong><span>{E(d)}</span></div><div class="sdph-pc-addon-price">{p}</div></div>' for t, d, p in addons)}</div></div>
+<div class="sdph-pc-card sdph-pc-rv"><h3 class="sdph-pc-h3">Optional add-ons</h3><div class="sdph-pc-addons">{addon_rows(addons)}</div></div>
 </div>
 <p class="sdph-pc-fine">Setup and teardown happen outside your coverage hours. Extra time on event day is billed in 1-hour increments. Travel is included within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. A signed photography agreement and a $500 per day non-refundable retainer are required to book.</p>
 <div class="sdph-pc-cta-row sdph-pc-rv">
 <p class="sdph-pc-cta-line">Have an event date in mind? <span>Send your date and venue, and you'll have a quote within 24 hours.</span></p>
-<div class="sdph-pc-btns"><a class="sdph-pc-btn" href="{L_EVENT_QUOTE}">Request an Event Quote</a></div>
+<a class="sdph-pc-btn" href="{L_EVENT_QUOTE}">Get an Event Quote</a>
 </div>
 </div></section>
 
@@ -308,10 +300,13 @@ num = lambda s: s.replace('$', '').replace(',', '') + '.00'
 ind_offers = [offer(n, num(p), href, f'{specs[0]}, {specs[1]}, {specs[2]}.'.replace(' session,', ' studio session,')) for n, p, specs, d, href, k, t in plans]
 ind_offers += [offer(n, num(p), href, specs.replace(' · ', ', ') + '.') for _, _, rows in more for n, p, specs, d, href, k in rows]
 team_cat = {'@type': 'OfferCatalog', 'name': 'Corporate Team Headshots', 'url': BASE + L_TEAM,
-            'description': 'Priced per person by quote, with volume rates that drop as the group grows. About 5 minutes per person, in studio or on-site, for teams of 3 to 300+. A $500 retainer reserves the date.'}
-if TEAM_PRICES:
-    team_cat['itemListElement'] = [offer('In-studio team session, 3 people', '597.00', L_TEAM, 'Starting price for a team of three in studio. Volume pricing for larger teams.'),
-                                   offer('On-site travel and setup', '399.00', L_TEAM, 'Added for sessions at your office.')]
+            'description': 'Priced per person, with volume rates that drop as the group grows, to as low as $75 per person. About 5 minutes per person, in studio or on-site, for teams of 3 to 300+. A $500 retainer reserves the date.',
+            'itemListElement': [
+                {'@type': 'AggregateOffer', 'name': 'Team headshots, per person', 'lowPrice': '75.00', 'priceCurrency': 'USD', 'url': BASE + L_TEAM,
+                 'description': 'Per-person rate based on volume. As low as $75 per person.'},
+                offer('On-site setup fee', '399.00', L_TEAM, 'Added for sessions at your office.'),
+                offer('Group photos', '249.00', L_TEAM, 'From $249.'),
+                offer('Hair and makeup artist', '700.00', L_TEAM, 'From $700.')]}
 catalog = {'@context': 'https://schema.org', '@type': 'OfferCatalog', '@id': URL + '#rates', 'name': 'Headshot Pricing', 'url': URL,
            'provider': {'@type': 'LocalBusiness', '@id': BASE + '/#business'},
            'itemListElement': [
@@ -338,8 +333,9 @@ header = f'''<!-- ============================================================
 
   FAQ schema: the {len(qa)} questions on the new page, word for word.
   WebPage schema: name and description are the live page's current ones. The description still says
-    "corporate team headshots from $597". Change it here only when Donald approves new wording.
-  Rates schema: the seven individual sessions and the event rates. {"Team figures ($597 and $399) are included." if TEAM_PRICES else "No team prices, to match the page."}
+    "corporate team headshots from $597", which the new page no longer says. Change it here (DESC_LIVE in build.py)
+    once Donald approves new wording.
+  Rates schema: the seven individual sessions, the public team figures and the event rates.
   Dropped: the old "keep code block text visible" style, which targeted the old page block.
 ============================================================ -->
 
@@ -370,4 +366,4 @@ assert 'drafts/event-headshots/page.txt' in _loader
 open(os.path.join(OUT, 'loader.html'), 'w').write(_loader.replace('drafts/event-headshots/page.txt', 'drafts/pricing/page.txt'))
 for bad in ('\u2014', 'sdph-ev', '--ev-'):
     assert bad not in page + hero, bad
-print('hero', len(hero), 'page', len(page), 'header', len(header), '| faq', len(qa), '| team prices', TEAM_PRICES)
+print('hero', len(hero), 'page', len(page), 'header', len(header), '| faq', len(qa))

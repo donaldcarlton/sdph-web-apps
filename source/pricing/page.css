@@ -2,40 +2,45 @@
 .sdph-pc {
   --pc-ink: #111111; --pc-mist: #f3f5f8; --pc-line: #dfe4ea; --pc-text: #1a1a1a; --pc-body: #333a45; --pc-muted: #555b66;
   --pc-blue: #1e73d2; --pc-blue-bright: #3d8cf7; --pc-blue-tint: #eef4fc; --pc-on-dark: #e3e6ea; --pc-on-dark-muted: #b9bec7; --pc-rule: #2f3237;
+  /* blue for small text and links on white or light gray: a touch darker than the button blue so it clears 4.5 to 1 on both */
+  --pc-blue-text: #1a66bd;
   width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; background: #fff; color: var(--pc-text); text-align: left;
   font-family: var(--sdph-font-body, 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif); font-size: 17px; line-height: 1.65;
 }
 .sdph-pc * { box-sizing: border-box; }
-.sdph-pc :is(h2, h3, h4, p, ul, ol, li, table, figure, blockquote) { margin: 0; }
+.sdph-pc :is(h2, h3, h4, p, ul, ol, li, figure, blockquote) { margin: 0; }
 .sdph-pc :is(ul, ol) { padding: 0; list-style: none; }
 .sdph-pc li { padding: 0; list-style: none; }
 .sdph-pc li::before { content: none; }
 .sdph-pc :is(h2, h3, h4) { color: inherit !important; text-align: left; }
-.sdph-pc p { color: inherit !important; text-align: left; }
-.sdph-pc a { color: var(--pc-blue); }
+/* "pretty" keeps a paragraph's last line from being a single stray word */
+.sdph-pc p { color: inherit !important; text-align: left; text-wrap: pretty; }
+.sdph-pc a { color: var(--pc-blue-text); }
 .sdph-pc img { max-width: 100%; }
 .sdph-pc section[id] { scroll-margin-top: 16px; }
 /* Keep Squarespace's scroll animations from hiding any of this content */
 .sdph-pc .preFade, .sdph-pc .preScale, .sdph-pc .preSlide, .sdph-pc .preClip, .sdph-pc .preFlex {
   opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important;
 }
-.sdph-pc :is(a, summary, button):focus-visible, .sdph-pc [tabindex]:focus-visible { outline: 3px solid var(--pc-blue-bright); outline-offset: 3px; }
+.sdph-pc :is(a, summary, button):focus-visible { outline: 3px solid var(--pc-blue-bright); outline-offset: 3px; }
 
 /* ---- Layout ---- */
 .sdph-pc .sdph-pc-wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
 .sdph-pc .sdph-pc-narrow { max-width: 1000px; }
 .sdph-pc .sdph-pc-sec { padding: 96px 0; }
+/* The first section sits right under the compact page header, so it starts a little higher */
+.sdph-pc .sdph-pc-sec:first-child { padding-top: 60px; }
 .sdph-pc .sdph-pc-dark { background: var(--pc-ink); color: #fff; }
 .sdph-pc .sdph-pc-mist { background: var(--pc-mist); }
 .sdph-pc :is(.sdph-pc-g2, .sdph-pc-g3) { display: grid; gap: 32px; }
 .sdph-pc .sdph-pc-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sdph-pc .sdph-pc-g2a { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
 .sdph-pc .sdph-pc-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sdph-pc .sdph-pc-gap-lg { gap: 64px; align-items: start; }
 .sdph-pc .sdph-pc-stack { display: flex; flex-direction: column; gap: 18px; }
-.sdph-pc .sdph-pc-stack > p { color: var(--pc-body) !important; }
+/* short intro paragraphs break into even lines instead of leaving one word behind */
+.sdph-pc .sdph-pc-stack > p { color: var(--pc-body) !important; text-wrap: balance; }
 .sdph-pc .sdph-pc-dark .sdph-pc-stack > p { color: var(--pc-on-dark) !important; }
-.sdph-pc .sdph-pc-head { max-width: 760px; margin-bottom: 44px; }
+.sdph-pc .sdph-pc-head { max-width: 760px; margin-bottom: 34px; }
 
 /* ---- Type and buttons ---- */
 .sdph-pc .sdph-pc-h2 { font: 600 clamp(34px, 3.1vw, 54px)/1.03 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .005em; text-wrap: balance; }
@@ -52,11 +57,10 @@
   font: 500 15px/1.2 Oswald, sans-serif; letter-spacing: .08em; text-transform: uppercase;
 }
 .sdph-pc .sdph-pc-btn:hover { filter: brightness(1.12); }
-.sdph-pc .sdph-pc-btn-line { background: transparent; color: var(--pc-blue) !important; }
-.sdph-pc .sdph-pc-dark .sdph-pc-btn-line { border-color: rgba(255, 255, 255, .5); color: #fff !important; }
-.sdph-pc .sdph-pc-dark .sdph-pc-btn-line:hover { border-color: #fff; filter: none; }
+.sdph-pc .sdph-pc-btn-line { background: transparent; color: var(--pc-blue-text) !important; }
 .sdph-pc .sdph-pc-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .sdph-pc .sdph-pc-text-link { font-weight: 700; text-underline-offset: 3px; }
+.sdph-pc .sdph-pc-dark .sdph-pc-text-link { color: #8fbcfa; }
 .sdph-pc .sdph-pc-ck { flex-shrink: 0; margin-top: 2px; color: var(--pc-blue); }
 .sdph-pc .sdph-pc-dark .sdph-pc-ck, .sdph-pc .sdph-pc-card-dark .sdph-pc-ck { color: var(--pc-blue-bright); }
 .sdph-pc .sdph-pc-checks { display: flex; flex-direction: column; gap: 13px; }
@@ -68,41 +72,52 @@
 .sdph-pc .sdph-pc-card-line { background: transparent; border-color: var(--pc-rule); color: #fff; }
 .sdph-pc .sdph-pc-fine { max-width: 900px; margin-top: 28px; font-size: 14px; color: var(--pc-muted) !important; }
 .sdph-pc .sdph-pc-dark .sdph-pc-fine { color: var(--pc-on-dark-muted) !important; }
-
-/* The first section sits right under the compact page header, so it starts a little higher */
-.sdph-pc .sdph-pc-sec:first-child { padding-top: 72px; }
+/* priced rows: add-ons for teams and for events */
+.sdph-pc .sdph-pc-addons > div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--pc-line); }
+.sdph-pc .sdph-pc-addons > div > div:first-child { display: flex; flex-direction: column; gap: 3px; }
+.sdph-pc .sdph-pc-addons strong { font-size: 16px; }
+.sdph-pc .sdph-pc-addons span { font-size: 14.5px; line-height: 1.5; color: var(--pc-muted); }
+.sdph-pc .sdph-pc-addon-price { font-size: 15px; font-weight: 700; text-align: right; white-space: nowrap; }
 
 /* ---- One line of proof beside the booking buttons (information pages carry no review section) ---- */
 .sdph-pc .sdph-pc-rated { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 15.5px; color: var(--pc-text) !important; }
 .sdph-pc .sdph-pc-stars { color: #f5b301; font-size: 17px; letter-spacing: 3px; line-height: 1; }
 .sdph-pc .sdph-pc-rated a { color: var(--pc-text); font-weight: 700; text-underline-offset: 3px; }
-.sdph-pc .sdph-pc-rated a:hover { color: var(--pc-blue); }
+.sdph-pc .sdph-pc-rated a:hover { color: var(--pc-blue-text); }
 
-/* ---- Individual sessions: three studio cards with a portrait on each ---- */
-.sdph-pc .sdph-pc-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 30px; }
-.sdph-pc .sdph-pc-group .sdph-pc-label { color: var(--pc-blue) !important; }
+/* ---- Individual sessions: three studio cards. The price leads, with a small portrait beside it. ---- */
+.sdph-pc .sdph-pc-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 26px; }
+.sdph-pc .sdph-pc-group .sdph-pc-label { color: var(--pc-blue-text) !important; }
 .sdph-pc .sdph-pc-group p:last-child { font-size: 15.5px; color: var(--pc-muted) !important; }
-.sdph-pc .sdph-pc-plans { gap: 24px; align-items: stretch; margin-bottom: 64px; }
+.sdph-pc .sdph-pc-plans { gap: 24px; align-items: stretch; margin-bottom: 22px; }
 .sdph-pc .sdph-pc-plan { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--pc-line); border-radius: 14px; box-shadow: 0 6px 24px rgba(17, 17, 17, .06); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.sdph-pc .sdph-pc-plans .sdph-pc-plan:hover { transform: translateY(-8px); border-color: var(--pc-blue); box-shadow: 0 20px 44px rgba(17, 17, 17, .16); }
+.sdph-pc .sdph-pc-plans .sdph-pc-plan:hover { transform: translateY(-6px); border-color: var(--pc-blue); box-shadow: 0 20px 44px rgba(17, 17, 17, .16); }
 .sdph-pc .sdph-pc-plan-top { border: 2px solid var(--pc-blue); box-shadow: 0 12px 36px rgba(30, 115, 210, .16); }
-.sdph-pc .sdph-pc-plan-pic { overflow: hidden; aspect-ratio: 7 / 5; border-radius: 13px 13px 0 0; background: #e6e9ee; }
-.sdph-pc .sdph-pc-plan-top .sdph-pc-plan-pic { border-radius: 12px 12px 0 0; }
-.sdph-pc .sdph-pc-plan-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sdph-pc .sdph-pc-plan-pic { position: absolute; top: 76px; right: 28px; width: 112px; height: 112px; overflow: hidden; border-radius: 10px; background: #e6e9ee; }
+.sdph-pc .sdph-pc-plan-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 .sdph-pc .sdph-pc-badge { position: absolute; top: -14px; left: 28px; z-index: 1; padding: 6px 12px; background: var(--pc-blue); color: #fff; font: 500 12px/1.2 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-.sdph-pc .sdph-pc-plan-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 26px 30px 30px; }
+.sdph-pc .sdph-pc-plan-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 30px 30px 30px; }
+/* the session name runs the full width of the card. The price and the three facts sit beside the portrait. */
+.sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 132px; }
 .sdph-pc .sdph-pc-price { font: 600 68px/1 'Barlow Condensed', sans-serif; color: var(--pc-ink) !important; }
-.sdph-pc .sdph-pc-specs { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.sdph-pc .sdph-pc-specs { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
 .sdph-pc .sdph-pc-specs li { display: inline-flex; align-items: flex-start; gap: 6px; font-size: 15.5px; font-weight: 700; line-height: 1.4; color: var(--pc-text); }
 .sdph-pc .sdph-pc-specs .sdph-pc-ck { margin-top: 1px; }
 .sdph-pc .sdph-pc-plan-body > p:not(.sdph-pc-price) { margin-bottom: 10px; font-size: 15.5px; color: var(--pc-body) !important; }
 .sdph-pc .sdph-pc-plan .sdph-pc-btn { margin-top: auto; }
+/* what happens after Book Online, and help choosing */
+.sdph-pc .sdph-pc-after { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; margin-bottom: 40px; font-size: 15.5px; color: var(--pc-body); }
+.sdph-pc .sdph-pc-after p { color: var(--pc-body) !important; }
+/* what every studio session includes: a strip directly under the three studio cards it describes */
+.sdph-pc .sdph-pc-incl { display: grid; grid-template-columns: minmax(0, .3fr) minmax(0, 1fr); gap: 18px 40px; align-items: start; margin-bottom: 64px; }
+.sdph-pc .sdph-pc-incl > .sdph-pc-h3 { margin-bottom: 0; }
+.sdph-pc .sdph-pc-incl .sdph-pc-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 36px; }
 
 /* ---- Individual sessions: on-location and specialty sessions as rows ---- */
-.sdph-pc .sdph-pc-more-wrap { align-items: start; gap: 24px; }
+.sdph-pc .sdph-pc-more-wrap { align-items: stretch; gap: 24px; }
 .sdph-pc .sdph-pc-more-card { padding: 30px 32px 10px; }
-.sdph-pc .sdph-pc-more-card .sdph-pc-group { margin-bottom: 14px; }
-.sdph-pc .sdph-pc-more-card .sdph-pc-group ~ .sdph-pc-group { margin-top: 30px; }
+/* label above its note in both cards, so the rows line up across the two columns */
+.sdph-pc .sdph-pc-more-card .sdph-pc-group { flex-direction: column; gap: 2px; margin-bottom: 14px; }
 .sdph-pc .sdph-pc-more li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 6px 22px; align-items: center; padding: 20px 0; border-top: 1px solid var(--pc-line); }
 .sdph-pc .sdph-pc-more-pic { display: block; width: 84px; height: 84px; object-fit: cover; object-position: 50% 22%; border-radius: 10px; background: #e6e9ee; }
 .sdph-pc .sdph-pc-more-txt { display: flex; flex-direction: column; gap: 3px; }
@@ -111,29 +126,28 @@
 .sdph-pc .sdph-pc-more-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .sdph-pc .sdph-pc-more-price { font: 600 40px/1 'Barlow Condensed', sans-serif; color: var(--pc-ink); }
 .sdph-pc .sdph-pc-more-buy .sdph-pc-btn { padding: 14px 18px; font-size: 14px; }
-.sdph-pc .sdph-pc-side { display: flex; flex-direction: column; gap: 24px; }
-.sdph-pc .sdph-pc-help { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.sdph-pc .sdph-pc-help > .sdph-pc-h3 { margin-bottom: 0; }
-.sdph-pc .sdph-pc-help p { font-size: 16px; color: var(--pc-body) !important; }
+.sdph-pc .sdph-pc-note { margin-top: 28px; font-size: 15.5px; color: var(--pc-body) !important; }
+.sdph-pc .sdph-pc-note strong { color: var(--pc-text); }
 
-/* ---- Corporate teams: how pricing works beside one consistent set of headshots ---- */
-.sdph-pc .sdph-pc-team-list { margin-top: 6px; }
-.sdph-pc .sdph-pc-quotebox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 14px; padding: 26px 28px; background: var(--pc-mist); border-left: 4px solid var(--pc-blue); }
-.sdph-pc .sdph-pc-quotebox > div { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
-.sdph-pc .sdph-pc-quotebox strong { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; }
-.sdph-pc .sdph-pc-quotebox span { font-size: 15.5px; line-height: 1.5; color: var(--pc-body); }
-.sdph-pc .sdph-pc-team-side { display: flex; flex-direction: column; gap: 18px; }
+/* ---- Corporate teams: the per-person rate, how it works, add-ons, recent projects ---- */
+.sdph-pc .sdph-pc-team-price { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 4px; padding: 22px 26px; background: var(--pc-mist); border-left: 4px solid var(--pc-blue); }
+.sdph-pc .sdph-pc-team-from { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: var(--pc-text) !important; }
+.sdph-pc .sdph-pc-team-from b { font-size: 68px; line-height: .95; font-weight: 600; color: var(--pc-ink); padding: 0 4px; }
+.sdph-pc .sdph-pc-team-list { margin-top: 2px; }
 /* the sheet is six rows of six. The frame shows the top five rows so the two columns end near the same height. */
 .sdph-pc .sdph-pc-sheet { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 0; border-radius: 14px; background: #e6e9ee; }
-.sdph-pc .sdph-pc-proof { display: flex; align-items: center; gap: 26px; padding: 28px 30px; background: var(--pc-ink); color: #fff; border-radius: 14px; }
-.sdph-pc .sdph-pc-proof-num { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; max-width: 170px; }
-.sdph-pc .sdph-pc-proof-num b { font: 600 78px/.9 'Barlow Condensed', sans-serif; color: var(--pc-blue-bright); }
-.sdph-pc .sdph-pc-proof-num span { font: 500 12.5px/1.4 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; }
-.sdph-pc .sdph-pc-proof p { padding-left: 26px; border-left: 1px solid var(--pc-rule); font-size: 15.5px; line-height: 1.6; color: var(--pc-on-dark) !important; }
+.sdph-pc .sdph-pc-team-more { gap: 24px; align-items: stretch; margin-top: 48px; }
+.sdph-pc .sdph-pc-projects li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--pc-line); }
+.sdph-pc .sdph-pc-projects b { font: 600 46px/1 'Barlow Condensed', sans-serif; color: var(--pc-blue); }
+.sdph-pc .sdph-pc-projects div { display: flex; flex-direction: column; gap: 3px; }
+.sdph-pc .sdph-pc-projects strong { font-size: 16px; }
+.sdph-pc .sdph-pc-projects span { font-size: 15px; line-height: 1.5; color: var(--pc-body); }
+.sdph-pc .sdph-pc-quotebox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 24px; padding: 26px 32px; background: var(--pc-ink); color: #fff; border-radius: 14px; }
+.sdph-pc .sdph-pc-quotebox > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
+.sdph-pc .sdph-pc-quotebox strong { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; }
+.sdph-pc .sdph-pc-quotebox span { font-size: 15.5px; line-height: 1.5; color: var(--pc-on-dark-muted); }
 
 /* ---- Event booths: three day rates as a strip of numbers on black ---- */
-.sdph-pc .sdph-pc-ev-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; margin-bottom: 56px; }
-.sdph-pc .sdph-pc-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #26282c; }
 .sdph-pc .sdph-pc-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 40px; border-top: 1px solid var(--pc-rule); border-bottom: 1px solid var(--pc-rule); }
 .sdph-pc .sdph-pc-rate { display: flex; flex-direction: column; gap: 10px; padding: 36px 34px 38px; border-left: 1px solid var(--pc-rule); }
 .sdph-pc .sdph-pc-rate:first-child { padding-left: 0; border-left: 0; }
@@ -144,16 +158,10 @@
 .sdph-pc .sdph-pc-tag { padding: 4px 9px; background: var(--pc-blue); color: #fff; font: 500 11.5px/1.2 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .sdph-pc .sdph-pc-rate b { font: 600 clamp(56px, 5.2vw, 88px)/1 'Barlow Condensed', sans-serif; color: var(--pc-blue-bright); }
 .sdph-pc .sdph-pc-rate p { font-size: 15.5px; color: var(--pc-on-dark) !important; }
-.sdph-pc .sdph-pc-extras { gap: 24px; align-items: start; }
-.sdph-pc .sdph-pc-addons > div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--pc-line); }
-.sdph-pc .sdph-pc-addons > div > div:first-child { display: flex; flex-direction: column; gap: 3px; }
-.sdph-pc .sdph-pc-addons strong { font-size: 16px; }
-.sdph-pc .sdph-pc-addons span { font-size: 14.5px; line-height: 1.5; color: var(--pc-muted); }
-.sdph-pc .sdph-pc-addon-price { font-size: 15px; font-weight: 700; text-align: right; white-space: nowrap; }
+.sdph-pc .sdph-pc-extras { gap: 24px; align-items: stretch; }
 .sdph-pc .sdph-pc-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--pc-rule); }
 .sdph-pc .sdph-pc-cta-line { font: 600 30px/1.15 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: #fff !important; }
 .sdph-pc .sdph-pc-cta-line span { display: block; margin-top: 6px; font: 400 16.5px/1.5 'Open Sans', sans-serif; letter-spacing: 0; color: var(--pc-on-dark-muted); }
-
 
 /* ---- FAQ ---- */
 .sdph-pc .sdph-pc-faq { margin-top: 28px; border-top: 1px solid var(--pc-line); }
@@ -183,39 +191,41 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 1100px) {
-  .sdph-pc .sdph-pc-plan-body { padding: 24px 22px 26px; }
+  .sdph-pc .sdph-pc-plan-body { padding: 26px 22px 26px; }
+  .sdph-pc .sdph-pc-plan-pic { top: 70px; right: 22px; width: 88px; height: 88px; }
+  .sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 100px; }
   .sdph-pc .sdph-pc-price { font-size: 58px; }
   .sdph-pc .sdph-pc-more-wrap { grid-template-columns: minmax(0, 1fr); }
+  .sdph-pc .sdph-pc-incl { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-rate { padding: 30px 22px 32px; }
 }
 @media (max-width: 820px) {
-  .sdph-pc :is(.sdph-pc-g2, .sdph-pc-g2a, .sdph-pc-g3) { grid-template-columns: minmax(0, 1fr); }
+  .sdph-pc :is(.sdph-pc-g2, .sdph-pc-g3) { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-sec { padding: 60px 0; }
   .sdph-pc .sdph-pc-sec:first-child { padding-top: 48px; }
   .sdph-pc .sdph-pc-wrap { padding: 0 22px; }
   .sdph-pc .sdph-pc-gap-lg { gap: 36px; }
   .sdph-pc .sdph-pc-head { margin-bottom: 32px; }
-  .sdph-pc .sdph-pc-plans { gap: 30px; margin-bottom: 44px; }
+  .sdph-pc .sdph-pc-plans { gap: 30px; }
+  .sdph-pc .sdph-pc-plan-pic { width: 100px; height: 100px; }
+  .sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 114px; }
   .sdph-pc .sdph-pc-price { font-size: 64px; }
+  .sdph-pc .sdph-pc-after { margin-bottom: 32px; }
+  .sdph-pc .sdph-pc-incl { margin-bottom: 44px; }
+  .sdph-pc .sdph-pc-incl .sdph-pc-checks { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-btns, .sdph-pc .sdph-pc-btns .sdph-pc-btn { width: 100%; }
   /* Teams: heading, then the headshots, then the details */
-  .sdph-pc #pc-teams > .sdph-pc-wrap { display: flex; flex-direction: column; gap: 18px; }
-  .sdph-pc #pc-teams :is(.sdph-pc-stack, .sdph-pc-team-side) { display: contents; }
-  .sdph-pc #pc-teams .sdph-pc-h2 { order: 1; }
-  .sdph-pc #pc-teams .sdph-pc-stack > p { order: 2; }
-  .sdph-pc #pc-teams .sdph-pc-sheet { order: 3; margin: 6px 0; }
-  .sdph-pc #pc-teams .sdph-pc-stack > .sdph-pc-h3 { order: 4; margin-top: 10px; }
-  .sdph-pc #pc-teams .sdph-pc-team-list { order: 5; margin-top: 0; }
-  .sdph-pc #pc-teams .sdph-pc-proof { order: 6; margin-top: 10px; }
-  .sdph-pc #pc-teams .sdph-pc-quotebox { order: 7; margin-top: 4px; }
+  .sdph-pc .sdph-pc-team-top { display: flex; flex-direction: column; gap: 18px; }
+  .sdph-pc .sdph-pc-team-top > .sdph-pc-stack { display: contents; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-h2 { order: 1; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-stack > p { order: 2; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-sheet { order: 3; margin: 6px 0; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-team-price { order: 4; margin: 0; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-stack > .sdph-pc-h3 { order: 5; margin-top: 10px; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-team-list { order: 6; margin-top: 0; }
+  .sdph-pc .sdph-pc-team-more { margin-top: 32px; }
+  .sdph-pc .sdph-pc-quotebox { padding: 24px 22px; }
   .sdph-pc .sdph-pc-quotebox .sdph-pc-btn { width: 100%; }
-  /* Events: heading, then the photo, then the buttons */
-  .sdph-pc .sdph-pc-ev-top { display: flex; flex-direction: column; gap: 18px; margin-bottom: 36px; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-stack { display: contents; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-h2 { order: 1; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-stack > p { order: 2; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-photo { order: 3; margin: 6px 0; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-btns { order: 4; }
   .sdph-pc .sdph-pc-rates { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
   .sdph-pc .sdph-pc-rate, .sdph-pc .sdph-pc-rate:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 22px 0; border-left: 0; border-top: 1px solid var(--pc-rule); }
   .sdph-pc .sdph-pc-rate:first-child { border-top: 0; }
@@ -228,30 +238,18 @@
   .sdph-pc .sdph-pc-more-card { padding: 26px 22px 6px; }
   .sdph-pc .sdph-pc-faq details > p { padding-right: 0; }
 }
-/* Phones: the portrait shrinks to a small square beside the session name and price, so the price is on screen sooner */
-@media (max-width: 599px) {
-  .sdph-pc .sdph-pc-plan-pic, .sdph-pc .sdph-pc-plan-top .sdph-pc-plan-pic { position: absolute; top: 24px; right: 22px; width: 96px; height: 96px; aspect-ratio: auto; border-radius: 10px; }
-  .sdph-pc .sdph-pc-plan-pic img { object-position: 50% 15%; }
-  .sdph-pc .sdph-pc-plan-body { padding-top: 26px; }
-  .sdph-pc .sdph-pc-plan-body > .sdph-pc-h3, .sdph-pc .sdph-pc-plan-body > .sdph-pc-price { padding-right: 112px; }
-  .sdph-pc .sdph-pc-plan-body > .sdph-pc-h3 { min-height: 2.3em; display: flex; align-items: flex-end; }
-}
-/* Small tablets: each studio card lies on its side, photo on the left */
-@media (min-width: 600px) and (max-width: 820px) {
-  .sdph-pc .sdph-pc-plan { flex-direction: row; }
-  .sdph-pc .sdph-pc-plan-pic { position: relative; flex: 0 0 42%; aspect-ratio: auto; border-radius: 13px 0 0 13px; }
-  .sdph-pc .sdph-pc-plan-top .sdph-pc-plan-pic { border-radius: 12px 0 0 12px; }
-  .sdph-pc .sdph-pc-plan-pic img { position: absolute; inset: 0; }
-}
 @media (max-width: 680px) {
   .sdph-pc .sdph-pc-more li { grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 12px 16px; }
   .sdph-pc .sdph-pc-more-pic { width: 64px; height: 64px; }
   .sdph-pc .sdph-pc-more-buy { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
   .sdph-pc .sdph-pc-more-buy .sdph-pc-btn { padding: 14px 22px; }
-  .sdph-pc .sdph-pc-proof { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 22px; }
-  .sdph-pc .sdph-pc-proof-num { flex-direction: row; align-items: baseline; gap: 14px; max-width: none; }
-  .sdph-pc .sdph-pc-proof-num b { font-size: 60px; }
-  .sdph-pc .sdph-pc-proof p { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--pc-rule); }
+  .sdph-pc .sdph-pc-team-from { font-size: 26px; }
+  .sdph-pc .sdph-pc-team-from b { font-size: 58px; }
+  /* phones: the number and the client share a line, and the detail runs the full width under them */
+  .sdph-pc .sdph-pc-projects li { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; }
+  .sdph-pc .sdph-pc-projects div { display: contents; }
+  .sdph-pc .sdph-pc-projects span { grid-column: 1 / -1; }
+  .sdph-pc .sdph-pc-projects b { font-size: 40px; }
   .sdph-pc .sdph-pc-sec.sdph-pc-close { padding: 52px 0; }
   .sdph-pc .sdph-pc-addons > div { flex-direction: column; gap: 6px; }
   .sdph-pc .sdph-pc-addon-price { text-align: left; }

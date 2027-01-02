@@ -1,44 +1,49 @@
-<!-- draft build: 2027-01-01 20:16 PST -->
+<!-- draft build: 2027-01-01 20:52 PST -->
 <!-- SDPH Pricing v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the page header section. -->
 <style>
 /* ---- Tokens and frame ---- */
 .sdph-pc {
   --pc-ink: #111111; --pc-mist: #f3f5f8; --pc-line: #dfe4ea; --pc-text: #1a1a1a; --pc-body: #333a45; --pc-muted: #555b66;
   --pc-blue: #1e73d2; --pc-blue-bright: #3d8cf7; --pc-blue-tint: #eef4fc; --pc-on-dark: #e3e6ea; --pc-on-dark-muted: #b9bec7; --pc-rule: #2f3237;
+  /* blue for small text and links on white or light gray: a touch darker than the button blue so it clears 4.5 to 1 on both */
+  --pc-blue-text: #1a66bd;
   width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; background: #fff; color: var(--pc-text); text-align: left;
   font-family: var(--sdph-font-body, 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif); font-size: 17px; line-height: 1.65;
 }
 .sdph-pc * { box-sizing: border-box; }
-.sdph-pc :is(h2, h3, h4, p, ul, ol, li, table, figure, blockquote) { margin: 0; }
+.sdph-pc :is(h2, h3, h4, p, ul, ol, li, figure, blockquote) { margin: 0; }
 .sdph-pc :is(ul, ol) { padding: 0; list-style: none; }
 .sdph-pc li { padding: 0; list-style: none; }
 .sdph-pc li::before { content: none; }
 .sdph-pc :is(h2, h3, h4) { color: inherit !important; text-align: left; }
-.sdph-pc p { color: inherit !important; text-align: left; }
-.sdph-pc a { color: var(--pc-blue); }
+/* "pretty" keeps a paragraph's last line from being a single stray word */
+.sdph-pc p { color: inherit !important; text-align: left; text-wrap: pretty; }
+.sdph-pc a { color: var(--pc-blue-text); }
 .sdph-pc img { max-width: 100%; }
 .sdph-pc section[id] { scroll-margin-top: 16px; }
 /* Keep Squarespace's scroll animations from hiding any of this content */
 .sdph-pc .preFade, .sdph-pc .preScale, .sdph-pc .preSlide, .sdph-pc .preClip, .sdph-pc .preFlex {
   opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important;
 }
-.sdph-pc :is(a, summary, button):focus-visible, .sdph-pc [tabindex]:focus-visible { outline: 3px solid var(--pc-blue-bright); outline-offset: 3px; }
+.sdph-pc :is(a, summary, button):focus-visible { outline: 3px solid var(--pc-blue-bright); outline-offset: 3px; }
 
 /* ---- Layout ---- */
 .sdph-pc .sdph-pc-wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
 .sdph-pc .sdph-pc-narrow { max-width: 1000px; }
 .sdph-pc .sdph-pc-sec { padding: 96px 0; }
+/* The first section sits right under the compact page header, so it starts a little higher */
+.sdph-pc .sdph-pc-sec:first-child { padding-top: 60px; }
 .sdph-pc .sdph-pc-dark { background: var(--pc-ink); color: #fff; }
 .sdph-pc .sdph-pc-mist { background: var(--pc-mist); }
 .sdph-pc :is(.sdph-pc-g2, .sdph-pc-g3) { display: grid; gap: 32px; }
 .sdph-pc .sdph-pc-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sdph-pc .sdph-pc-g2a { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
 .sdph-pc .sdph-pc-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sdph-pc .sdph-pc-gap-lg { gap: 64px; align-items: start; }
 .sdph-pc .sdph-pc-stack { display: flex; flex-direction: column; gap: 18px; }
-.sdph-pc .sdph-pc-stack > p { color: var(--pc-body) !important; }
+/* short intro paragraphs break into even lines instead of leaving one word behind */
+.sdph-pc .sdph-pc-stack > p { color: var(--pc-body) !important; text-wrap: balance; }
 .sdph-pc .sdph-pc-dark .sdph-pc-stack > p { color: var(--pc-on-dark) !important; }
-.sdph-pc .sdph-pc-head { max-width: 760px; margin-bottom: 44px; }
+.sdph-pc .sdph-pc-head { max-width: 760px; margin-bottom: 34px; }
 
 /* ---- Type and buttons ---- */
 .sdph-pc .sdph-pc-h2 { font: 600 clamp(34px, 3.1vw, 54px)/1.03 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .005em; text-wrap: balance; }
@@ -55,11 +60,10 @@
   font: 500 15px/1.2 Oswald, sans-serif; letter-spacing: .08em; text-transform: uppercase;
 }
 .sdph-pc .sdph-pc-btn:hover { filter: brightness(1.12); }
-.sdph-pc .sdph-pc-btn-line { background: transparent; color: var(--pc-blue) !important; }
-.sdph-pc .sdph-pc-dark .sdph-pc-btn-line { border-color: rgba(255, 255, 255, .5); color: #fff !important; }
-.sdph-pc .sdph-pc-dark .sdph-pc-btn-line:hover { border-color: #fff; filter: none; }
+.sdph-pc .sdph-pc-btn-line { background: transparent; color: var(--pc-blue-text) !important; }
 .sdph-pc .sdph-pc-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .sdph-pc .sdph-pc-text-link { font-weight: 700; text-underline-offset: 3px; }
+.sdph-pc .sdph-pc-dark .sdph-pc-text-link { color: #8fbcfa; }
 .sdph-pc .sdph-pc-ck { flex-shrink: 0; margin-top: 2px; color: var(--pc-blue); }
 .sdph-pc .sdph-pc-dark .sdph-pc-ck, .sdph-pc .sdph-pc-card-dark .sdph-pc-ck { color: var(--pc-blue-bright); }
 .sdph-pc .sdph-pc-checks { display: flex; flex-direction: column; gap: 13px; }
@@ -71,41 +75,52 @@
 .sdph-pc .sdph-pc-card-line { background: transparent; border-color: var(--pc-rule); color: #fff; }
 .sdph-pc .sdph-pc-fine { max-width: 900px; margin-top: 28px; font-size: 14px; color: var(--pc-muted) !important; }
 .sdph-pc .sdph-pc-dark .sdph-pc-fine { color: var(--pc-on-dark-muted) !important; }
-
-/* The first section sits right under the compact page header, so it starts a little higher */
-.sdph-pc .sdph-pc-sec:first-child { padding-top: 72px; }
+/* priced rows: add-ons for teams and for events */
+.sdph-pc .sdph-pc-addons > div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--pc-line); }
+.sdph-pc .sdph-pc-addons > div > div:first-child { display: flex; flex-direction: column; gap: 3px; }
+.sdph-pc .sdph-pc-addons strong { font-size: 16px; }
+.sdph-pc .sdph-pc-addons span { font-size: 14.5px; line-height: 1.5; color: var(--pc-muted); }
+.sdph-pc .sdph-pc-addon-price { font-size: 15px; font-weight: 700; text-align: right; white-space: nowrap; }
 
 /* ---- One line of proof beside the booking buttons (information pages carry no review section) ---- */
 .sdph-pc .sdph-pc-rated { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 15.5px; color: var(--pc-text) !important; }
 .sdph-pc .sdph-pc-stars { color: #f5b301; font-size: 17px; letter-spacing: 3px; line-height: 1; }
 .sdph-pc .sdph-pc-rated a { color: var(--pc-text); font-weight: 700; text-underline-offset: 3px; }
-.sdph-pc .sdph-pc-rated a:hover { color: var(--pc-blue); }
+.sdph-pc .sdph-pc-rated a:hover { color: var(--pc-blue-text); }
 
-/* ---- Individual sessions: three studio cards with a portrait on each ---- */
-.sdph-pc .sdph-pc-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 30px; }
-.sdph-pc .sdph-pc-group .sdph-pc-label { color: var(--pc-blue) !important; }
+/* ---- Individual sessions: three studio cards. The price leads, with a small portrait beside it. ---- */
+.sdph-pc .sdph-pc-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 26px; }
+.sdph-pc .sdph-pc-group .sdph-pc-label { color: var(--pc-blue-text) !important; }
 .sdph-pc .sdph-pc-group p:last-child { font-size: 15.5px; color: var(--pc-muted) !important; }
-.sdph-pc .sdph-pc-plans { gap: 24px; align-items: stretch; margin-bottom: 64px; }
+.sdph-pc .sdph-pc-plans { gap: 24px; align-items: stretch; margin-bottom: 22px; }
 .sdph-pc .sdph-pc-plan { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--pc-line); border-radius: 14px; box-shadow: 0 6px 24px rgba(17, 17, 17, .06); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.sdph-pc .sdph-pc-plans .sdph-pc-plan:hover { transform: translateY(-8px); border-color: var(--pc-blue); box-shadow: 0 20px 44px rgba(17, 17, 17, .16); }
+.sdph-pc .sdph-pc-plans .sdph-pc-plan:hover { transform: translateY(-6px); border-color: var(--pc-blue); box-shadow: 0 20px 44px rgba(17, 17, 17, .16); }
 .sdph-pc .sdph-pc-plan-top { border: 2px solid var(--pc-blue); box-shadow: 0 12px 36px rgba(30, 115, 210, .16); }
-.sdph-pc .sdph-pc-plan-pic { overflow: hidden; aspect-ratio: 7 / 5; border-radius: 13px 13px 0 0; background: #e6e9ee; }
-.sdph-pc .sdph-pc-plan-top .sdph-pc-plan-pic { border-radius: 12px 12px 0 0; }
-.sdph-pc .sdph-pc-plan-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sdph-pc .sdph-pc-plan-pic { position: absolute; top: 76px; right: 28px; width: 112px; height: 112px; overflow: hidden; border-radius: 10px; background: #e6e9ee; }
+.sdph-pc .sdph-pc-plan-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 .sdph-pc .sdph-pc-badge { position: absolute; top: -14px; left: 28px; z-index: 1; padding: 6px 12px; background: var(--pc-blue); color: #fff; font: 500 12px/1.2 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-.sdph-pc .sdph-pc-plan-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 26px 30px 30px; }
+.sdph-pc .sdph-pc-plan-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 30px 30px 30px; }
+/* the session name runs the full width of the card. The price and the three facts sit beside the portrait. */
+.sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 132px; }
 .sdph-pc .sdph-pc-price { font: 600 68px/1 'Barlow Condensed', sans-serif; color: var(--pc-ink) !important; }
-.sdph-pc .sdph-pc-specs { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.sdph-pc .sdph-pc-specs { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
 .sdph-pc .sdph-pc-specs li { display: inline-flex; align-items: flex-start; gap: 6px; font-size: 15.5px; font-weight: 700; line-height: 1.4; color: var(--pc-text); }
 .sdph-pc .sdph-pc-specs .sdph-pc-ck { margin-top: 1px; }
 .sdph-pc .sdph-pc-plan-body > p:not(.sdph-pc-price) { margin-bottom: 10px; font-size: 15.5px; color: var(--pc-body) !important; }
 .sdph-pc .sdph-pc-plan .sdph-pc-btn { margin-top: auto; }
+/* what happens after Book Online, and help choosing */
+.sdph-pc .sdph-pc-after { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; margin-bottom: 40px; font-size: 15.5px; color: var(--pc-body); }
+.sdph-pc .sdph-pc-after p { color: var(--pc-body) !important; }
+/* what every studio session includes: a strip directly under the three studio cards it describes */
+.sdph-pc .sdph-pc-incl { display: grid; grid-template-columns: minmax(0, .3fr) minmax(0, 1fr); gap: 18px 40px; align-items: start; margin-bottom: 64px; }
+.sdph-pc .sdph-pc-incl > .sdph-pc-h3 { margin-bottom: 0; }
+.sdph-pc .sdph-pc-incl .sdph-pc-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 36px; }
 
 /* ---- Individual sessions: on-location and specialty sessions as rows ---- */
-.sdph-pc .sdph-pc-more-wrap { align-items: start; gap: 24px; }
+.sdph-pc .sdph-pc-more-wrap { align-items: stretch; gap: 24px; }
 .sdph-pc .sdph-pc-more-card { padding: 30px 32px 10px; }
-.sdph-pc .sdph-pc-more-card .sdph-pc-group { margin-bottom: 14px; }
-.sdph-pc .sdph-pc-more-card .sdph-pc-group ~ .sdph-pc-group { margin-top: 30px; }
+/* label above its note in both cards, so the rows line up across the two columns */
+.sdph-pc .sdph-pc-more-card .sdph-pc-group { flex-direction: column; gap: 2px; margin-bottom: 14px; }
 .sdph-pc .sdph-pc-more li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 6px 22px; align-items: center; padding: 20px 0; border-top: 1px solid var(--pc-line); }
 .sdph-pc .sdph-pc-more-pic { display: block; width: 84px; height: 84px; object-fit: cover; object-position: 50% 22%; border-radius: 10px; background: #e6e9ee; }
 .sdph-pc .sdph-pc-more-txt { display: flex; flex-direction: column; gap: 3px; }
@@ -114,29 +129,28 @@
 .sdph-pc .sdph-pc-more-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .sdph-pc .sdph-pc-more-price { font: 600 40px/1 'Barlow Condensed', sans-serif; color: var(--pc-ink); }
 .sdph-pc .sdph-pc-more-buy .sdph-pc-btn { padding: 14px 18px; font-size: 14px; }
-.sdph-pc .sdph-pc-side { display: flex; flex-direction: column; gap: 24px; }
-.sdph-pc .sdph-pc-help { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.sdph-pc .sdph-pc-help > .sdph-pc-h3 { margin-bottom: 0; }
-.sdph-pc .sdph-pc-help p { font-size: 16px; color: var(--pc-body) !important; }
+.sdph-pc .sdph-pc-note { margin-top: 28px; font-size: 15.5px; color: var(--pc-body) !important; }
+.sdph-pc .sdph-pc-note strong { color: var(--pc-text); }
 
-/* ---- Corporate teams: how pricing works beside one consistent set of headshots ---- */
-.sdph-pc .sdph-pc-team-list { margin-top: 6px; }
-.sdph-pc .sdph-pc-quotebox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 14px; padding: 26px 28px; background: var(--pc-mist); border-left: 4px solid var(--pc-blue); }
-.sdph-pc .sdph-pc-quotebox > div { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
-.sdph-pc .sdph-pc-quotebox strong { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; }
-.sdph-pc .sdph-pc-quotebox span { font-size: 15.5px; line-height: 1.5; color: var(--pc-body); }
-.sdph-pc .sdph-pc-team-side { display: flex; flex-direction: column; gap: 18px; }
+/* ---- Corporate teams: the per-person rate, how it works, add-ons, recent projects ---- */
+.sdph-pc .sdph-pc-team-price { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 4px; padding: 22px 26px; background: var(--pc-mist); border-left: 4px solid var(--pc-blue); }
+.sdph-pc .sdph-pc-team-from { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: var(--pc-text) !important; }
+.sdph-pc .sdph-pc-team-from b { font-size: 68px; line-height: .95; font-weight: 600; color: var(--pc-ink); padding: 0 4px; }
+.sdph-pc .sdph-pc-team-list { margin-top: 2px; }
 /* the sheet is six rows of six. The frame shows the top five rows so the two columns end near the same height. */
 .sdph-pc .sdph-pc-sheet { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 0; border-radius: 14px; background: #e6e9ee; }
-.sdph-pc .sdph-pc-proof { display: flex; align-items: center; gap: 26px; padding: 28px 30px; background: var(--pc-ink); color: #fff; border-radius: 14px; }
-.sdph-pc .sdph-pc-proof-num { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; max-width: 170px; }
-.sdph-pc .sdph-pc-proof-num b { font: 600 78px/.9 'Barlow Condensed', sans-serif; color: var(--pc-blue-bright); }
-.sdph-pc .sdph-pc-proof-num span { font: 500 12.5px/1.4 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; }
-.sdph-pc .sdph-pc-proof p { padding-left: 26px; border-left: 1px solid var(--pc-rule); font-size: 15.5px; line-height: 1.6; color: var(--pc-on-dark) !important; }
+.sdph-pc .sdph-pc-team-more { gap: 24px; align-items: stretch; margin-top: 48px; }
+.sdph-pc .sdph-pc-projects li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--pc-line); }
+.sdph-pc .sdph-pc-projects b { font: 600 46px/1 'Barlow Condensed', sans-serif; color: var(--pc-blue); }
+.sdph-pc .sdph-pc-projects div { display: flex; flex-direction: column; gap: 3px; }
+.sdph-pc .sdph-pc-projects strong { font-size: 16px; }
+.sdph-pc .sdph-pc-projects span { font-size: 15px; line-height: 1.5; color: var(--pc-body); }
+.sdph-pc .sdph-pc-quotebox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 24px; padding: 26px 32px; background: var(--pc-ink); color: #fff; border-radius: 14px; }
+.sdph-pc .sdph-pc-quotebox > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
+.sdph-pc .sdph-pc-quotebox strong { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; }
+.sdph-pc .sdph-pc-quotebox span { font-size: 15.5px; line-height: 1.5; color: var(--pc-on-dark-muted); }
 
 /* ---- Event booths: three day rates as a strip of numbers on black ---- */
-.sdph-pc .sdph-pc-ev-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; margin-bottom: 56px; }
-.sdph-pc .sdph-pc-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #26282c; }
 .sdph-pc .sdph-pc-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 40px; border-top: 1px solid var(--pc-rule); border-bottom: 1px solid var(--pc-rule); }
 .sdph-pc .sdph-pc-rate { display: flex; flex-direction: column; gap: 10px; padding: 36px 34px 38px; border-left: 1px solid var(--pc-rule); }
 .sdph-pc .sdph-pc-rate:first-child { padding-left: 0; border-left: 0; }
@@ -147,16 +161,10 @@
 .sdph-pc .sdph-pc-tag { padding: 4px 9px; background: var(--pc-blue); color: #fff; font: 500 11.5px/1.2 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .sdph-pc .sdph-pc-rate b { font: 600 clamp(56px, 5.2vw, 88px)/1 'Barlow Condensed', sans-serif; color: var(--pc-blue-bright); }
 .sdph-pc .sdph-pc-rate p { font-size: 15.5px; color: var(--pc-on-dark) !important; }
-.sdph-pc .sdph-pc-extras { gap: 24px; align-items: start; }
-.sdph-pc .sdph-pc-addons > div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--pc-line); }
-.sdph-pc .sdph-pc-addons > div > div:first-child { display: flex; flex-direction: column; gap: 3px; }
-.sdph-pc .sdph-pc-addons strong { font-size: 16px; }
-.sdph-pc .sdph-pc-addons span { font-size: 14.5px; line-height: 1.5; color: var(--pc-muted); }
-.sdph-pc .sdph-pc-addon-price { font-size: 15px; font-weight: 700; text-align: right; white-space: nowrap; }
+.sdph-pc .sdph-pc-extras { gap: 24px; align-items: stretch; }
 .sdph-pc .sdph-pc-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--pc-rule); }
 .sdph-pc .sdph-pc-cta-line { font: 600 30px/1.15 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: #fff !important; }
 .sdph-pc .sdph-pc-cta-line span { display: block; margin-top: 6px; font: 400 16.5px/1.5 'Open Sans', sans-serif; letter-spacing: 0; color: var(--pc-on-dark-muted); }
-
 
 /* ---- FAQ ---- */
 .sdph-pc .sdph-pc-faq { margin-top: 28px; border-top: 1px solid var(--pc-line); }
@@ -186,39 +194,41 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 1100px) {
-  .sdph-pc .sdph-pc-plan-body { padding: 24px 22px 26px; }
+  .sdph-pc .sdph-pc-plan-body { padding: 26px 22px 26px; }
+  .sdph-pc .sdph-pc-plan-pic { top: 70px; right: 22px; width: 88px; height: 88px; }
+  .sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 100px; }
   .sdph-pc .sdph-pc-price { font-size: 58px; }
   .sdph-pc .sdph-pc-more-wrap { grid-template-columns: minmax(0, 1fr); }
+  .sdph-pc .sdph-pc-incl { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-rate { padding: 30px 22px 32px; }
 }
 @media (max-width: 820px) {
-  .sdph-pc :is(.sdph-pc-g2, .sdph-pc-g2a, .sdph-pc-g3) { grid-template-columns: minmax(0, 1fr); }
+  .sdph-pc :is(.sdph-pc-g2, .sdph-pc-g3) { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-sec { padding: 60px 0; }
   .sdph-pc .sdph-pc-sec:first-child { padding-top: 48px; }
   .sdph-pc .sdph-pc-wrap { padding: 0 22px; }
   .sdph-pc .sdph-pc-gap-lg { gap: 36px; }
   .sdph-pc .sdph-pc-head { margin-bottom: 32px; }
-  .sdph-pc .sdph-pc-plans { gap: 30px; margin-bottom: 44px; }
+  .sdph-pc .sdph-pc-plans { gap: 30px; }
+  .sdph-pc .sdph-pc-plan-pic { width: 100px; height: 100px; }
+  .sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 114px; }
   .sdph-pc .sdph-pc-price { font-size: 64px; }
+  .sdph-pc .sdph-pc-after { margin-bottom: 32px; }
+  .sdph-pc .sdph-pc-incl { margin-bottom: 44px; }
+  .sdph-pc .sdph-pc-incl .sdph-pc-checks { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-btns, .sdph-pc .sdph-pc-btns .sdph-pc-btn { width: 100%; }
   /* Teams: heading, then the headshots, then the details */
-  .sdph-pc #pc-teams > .sdph-pc-wrap { display: flex; flex-direction: column; gap: 18px; }
-  .sdph-pc #pc-teams :is(.sdph-pc-stack, .sdph-pc-team-side) { display: contents; }
-  .sdph-pc #pc-teams .sdph-pc-h2 { order: 1; }
-  .sdph-pc #pc-teams .sdph-pc-stack > p { order: 2; }
-  .sdph-pc #pc-teams .sdph-pc-sheet { order: 3; margin: 6px 0; }
-  .sdph-pc #pc-teams .sdph-pc-stack > .sdph-pc-h3 { order: 4; margin-top: 10px; }
-  .sdph-pc #pc-teams .sdph-pc-team-list { order: 5; margin-top: 0; }
-  .sdph-pc #pc-teams .sdph-pc-proof { order: 6; margin-top: 10px; }
-  .sdph-pc #pc-teams .sdph-pc-quotebox { order: 7; margin-top: 4px; }
+  .sdph-pc .sdph-pc-team-top { display: flex; flex-direction: column; gap: 18px; }
+  .sdph-pc .sdph-pc-team-top > .sdph-pc-stack { display: contents; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-h2 { order: 1; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-stack > p { order: 2; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-sheet { order: 3; margin: 6px 0; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-team-price { order: 4; margin: 0; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-stack > .sdph-pc-h3 { order: 5; margin-top: 10px; }
+  .sdph-pc .sdph-pc-team-top .sdph-pc-team-list { order: 6; margin-top: 0; }
+  .sdph-pc .sdph-pc-team-more { margin-top: 32px; }
+  .sdph-pc .sdph-pc-quotebox { padding: 24px 22px; }
   .sdph-pc .sdph-pc-quotebox .sdph-pc-btn { width: 100%; }
-  /* Events: heading, then the photo, then the buttons */
-  .sdph-pc .sdph-pc-ev-top { display: flex; flex-direction: column; gap: 18px; margin-bottom: 36px; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-stack { display: contents; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-h2 { order: 1; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-stack > p { order: 2; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-photo { order: 3; margin: 6px 0; }
-  .sdph-pc .sdph-pc-ev-top .sdph-pc-btns { order: 4; }
   .sdph-pc .sdph-pc-rates { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
   .sdph-pc .sdph-pc-rate, .sdph-pc .sdph-pc-rate:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 22px 0; border-left: 0; border-top: 1px solid var(--pc-rule); }
   .sdph-pc .sdph-pc-rate:first-child { border-top: 0; }
@@ -231,30 +241,18 @@
   .sdph-pc .sdph-pc-more-card { padding: 26px 22px 6px; }
   .sdph-pc .sdph-pc-faq details > p { padding-right: 0; }
 }
-/* Phones: the portrait shrinks to a small square beside the session name and price, so the price is on screen sooner */
-@media (max-width: 599px) {
-  .sdph-pc .sdph-pc-plan-pic, .sdph-pc .sdph-pc-plan-top .sdph-pc-plan-pic { position: absolute; top: 24px; right: 22px; width: 96px; height: 96px; aspect-ratio: auto; border-radius: 10px; }
-  .sdph-pc .sdph-pc-plan-pic img { object-position: 50% 15%; }
-  .sdph-pc .sdph-pc-plan-body { padding-top: 26px; }
-  .sdph-pc .sdph-pc-plan-body > .sdph-pc-h3, .sdph-pc .sdph-pc-plan-body > .sdph-pc-price { padding-right: 112px; }
-  .sdph-pc .sdph-pc-plan-body > .sdph-pc-h3 { min-height: 2.3em; display: flex; align-items: flex-end; }
-}
-/* Small tablets: each studio card lies on its side, photo on the left */
-@media (min-width: 600px) and (max-width: 820px) {
-  .sdph-pc .sdph-pc-plan { flex-direction: row; }
-  .sdph-pc .sdph-pc-plan-pic { position: relative; flex: 0 0 42%; aspect-ratio: auto; border-radius: 13px 0 0 13px; }
-  .sdph-pc .sdph-pc-plan-top .sdph-pc-plan-pic { border-radius: 12px 0 0 12px; }
-  .sdph-pc .sdph-pc-plan-pic img { position: absolute; inset: 0; }
-}
 @media (max-width: 680px) {
   .sdph-pc .sdph-pc-more li { grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 12px 16px; }
   .sdph-pc .sdph-pc-more-pic { width: 64px; height: 64px; }
   .sdph-pc .sdph-pc-more-buy { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
   .sdph-pc .sdph-pc-more-buy .sdph-pc-btn { padding: 14px 22px; }
-  .sdph-pc .sdph-pc-proof { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 22px; }
-  .sdph-pc .sdph-pc-proof-num { flex-direction: row; align-items: baseline; gap: 14px; max-width: none; }
-  .sdph-pc .sdph-pc-proof-num b { font-size: 60px; }
-  .sdph-pc .sdph-pc-proof p { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--pc-rule); }
+  .sdph-pc .sdph-pc-team-from { font-size: 26px; }
+  .sdph-pc .sdph-pc-team-from b { font-size: 58px; }
+  /* phones: the number and the client share a line, and the detail runs the full width under them */
+  .sdph-pc .sdph-pc-projects li { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; }
+  .sdph-pc .sdph-pc-projects div { display: contents; }
+  .sdph-pc .sdph-pc-projects span { grid-column: 1 / -1; }
+  .sdph-pc .sdph-pc-projects b { font-size: 40px; }
   .sdph-pc .sdph-pc-sec.sdph-pc-close { padding: 52px 0; }
   .sdph-pc .sdph-pc-addons > div { flex-direction: column; gap: 6px; }
   .sdph-pc .sdph-pc-addon-price { text-align: left; }
@@ -287,45 +285,41 @@
 <section id="pc-individual" class="sdph-pc-sec sdph-pc-mist" data-pc-bar="Individual sessions from $199|Book Online|/online-booking"><div class="sdph-pc-wrap">
 <div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
 <h2 class="sdph-pc-h2">Individual headshot sessions</h2>
-<p>One-on-one guided sessions with retouching included. Pick a session and book a time online. No deposit required.</p>
+<p>One-on-one guided sessions with retouching included. No deposit required.</p>
 <p class="sdph-pc-rated"><span class="sdph-pc-stars" aria-hidden="true">★★★★★</span><span>Rated 5.0 on <a href="https://g.page/r/CewDRljhprsXEAg/review" target="_blank" rel="noopener noreferrer">Google (87 reviews)</a> and <a href="https://www.yelp.com/biz/san-diego-professional-headshots-san-diego" target="_blank" rel="noopener noreferrer">Yelp (63 reviews)</a></span></p>
 </div>
 <div class="sdph-pc-group sdph-pc-rv"><p class="sdph-pc-label">Studio sessions</p><p>At our Miramar studio.</p></div>
-<div class="sdph-pc-g3 sdph-pc-plans"><div class="sdph-pc-plan sdph-pc-rv"><div class="sdph-pc-plan-pic"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/162588e8-3cfb-4623-b5dd-f0ed4a9b1536/Headshots_San_Diego-47.jpg?format=750w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/162588e8-3cfb-4623-b5dd-f0ed4a9b1536/Headshots_San_Diego-47.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/162588e8-3cfb-4623-b5dd-f0ed4a9b1536/Headshots_San_Diego-47.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/162588e8-3cfb-4623-b5dd-f0ed4a9b1536/Headshots_San_Diego-47.jpg?format=1000w 1000w" sizes="(max-width: 820px) 100vw, (max-width: 1400px) 33vw, 430px" alt="Professional headshot of a woman in a black blazer on a light gray backdrop by San Diego Professional Headshots" width="1440" height="1029" loading="lazy" decoding="async"></div><div class="sdph-pc-plan-body"><h3 class="sdph-pc-h3">Express Studio Session</h3><p class="sdph-pc-price">$199</p><ul class="sdph-pc-specs"><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>20 minute session</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 look</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 retouched image</li></ul><p>One strong, polished headshot in a quick, streamlined session.</p><a class="sdph-pc-btn sdph-pc-btn-line" href="/express-studio-session" aria-label="Book the Express Studio Session online">Book Online</a></div></div><div class="sdph-pc-plan sdph-pc-rv sdph-pc-plan-top"><span class="sdph-pc-badge">Most popular</span><div class="sdph-pc-plan-pic"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/91073387-50b5-4478-a543-49710bd8b22e/Headshots_San_Diego-26.jpg?format=750w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/91073387-50b5-4478-a543-49710bd8b22e/Headshots_San_Diego-26.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/91073387-50b5-4478-a543-49710bd8b22e/Headshots_San_Diego-26.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/91073387-50b5-4478-a543-49710bd8b22e/Headshots_San_Diego-26.jpg?format=1000w 1000w" sizes="(max-width: 820px) 100vw, (max-width: 1400px) 33vw, 430px" alt="Professional headshot of a man in a gray plaid blazer on a dark gray backdrop by San Diego Professional Headshots" width="1440" height="1029" loading="lazy" decoding="async"></div><div class="sdph-pc-plan-body"><h3 class="sdph-pc-h3">Professional Studio Session</h3><p class="sdph-pc-price">$295</p><ul class="sdph-pc-specs"><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>30 minute session</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 looks</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 retouched images</li></ul><p>Multiple looks in an efficient session. The right fit for most professionals.</p><a class="sdph-pc-btn" href="/professional-studio-session" aria-label="Book the Professional Studio Session online">Book Online</a></div></div><div class="sdph-pc-plan sdph-pc-rv"><div class="sdph-pc-plan-pic"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/603512bb-f960-445f-b10e-95869b2a89ba/Headshots_San_Diego-17.jpg?format=750w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/603512bb-f960-445f-b10e-95869b2a89ba/Headshots_San_Diego-17.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/603512bb-f960-445f-b10e-95869b2a89ba/Headshots_San_Diego-17.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/603512bb-f960-445f-b10e-95869b2a89ba/Headshots_San_Diego-17.jpg?format=1000w 1000w" sizes="(max-width: 820px) 100vw, (max-width: 1400px) 33vw, 430px" alt="Professional headshot of a woman in a blue blazer on a medium gray backdrop by San Diego Professional Headshots" width="1440" height="1029" loading="lazy" decoding="async"></div><div class="sdph-pc-plan-body"><h3 class="sdph-pc-h3">Executive Studio Session</h3><p class="sdph-pc-price">$495</p><ul class="sdph-pc-specs"><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>60 minute session</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>3 looks</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>3 retouched images</li></ul><p>A relaxed, extended session with room to refine details and explore variety.</p><a class="sdph-pc-btn sdph-pc-btn-line" href="/executive-studio-session" aria-label="Book the Executive Studio Session online">Book Online</a></div></div></div>
-<div class="sdph-pc-g2 sdph-pc-g2a sdph-pc-more-wrap">
-<div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv"><div class="sdph-pc-group"><p class="sdph-pc-label">On location</p><p>We come to your office, home, or a setting you choose.</p></div><ul class="sdph-pc-more"><li><img class="sdph-pc-more-pic" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/a8e4d10b-5830-4e02-b9d3-95c98ce9b8a9/Headshots_San_Diego-24.jpg?format=300w" alt="Headshot of a woman in a navy blazer on a gray backdrop" width="84" height="84" loading="lazy" decoding="async"><div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">Mobile Studio Location Session</h3><p class="sdph-pc-more-specs">Up to 30 minutes, plus setup · Up to 2 looks · 2 retouched images</p><p>Studio lighting and a backdrop set up at your office or residence.</p></div><div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">$495</span><a class="sdph-pc-btn sdph-pc-btn-line" href="/mobile-studio-session" aria-label="Book the Mobile Studio Location Session online">Book Online</a></div></li><li><img class="sdph-pc-more-pic" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/1743490059386-KNI1LEPGVUP08F7H0WDD/0046_SDPH_%25282%2529.jpg?format=300w" alt="Environmental headshot of a woman in a black blazer in an office setting" width="84" height="84" loading="lazy" decoding="async"><div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">Environmental Headshot Session</h3><p class="sdph-pc-more-specs">Up to 60 minutes · Up to 3 looks · 3 retouched images</p><p>Photographed in your real environment, indoors or outdoors, after a pre-shoot consultation.</p></div><div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">$695</span><a class="sdph-pc-btn sdph-pc-btn-line" href="/environmental-headshot-session" aria-label="Book the Environmental Headshot Session online">Book Online</a></div></li></ul><div class="sdph-pc-group"><p class="sdph-pc-label">ERAS residency and military</p><p>Studio sessions built around application and official photo requirements.</p></div><ul class="sdph-pc-more"><li><img class="sdph-pc-more-pic" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/1fe10cf8-f554-4418-bf49-5afc171c0c74/Headshots_San_Diego-61.jpg?format=300w" alt="Headshot of a physician in a white coat" width="84" height="84" loading="lazy" decoding="async"><div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">ERAS Residency Headshot Session</h3><p class="sdph-pc-more-specs">20 minute session · 1 look · 1 retouched image</p><p>Formatted and delivered to current ERAS specifications.</p></div><div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">$249</span><a class="sdph-pc-btn sdph-pc-btn-line" href="/residency-headshots" aria-label="Book the ERAS Residency Headshot Session online">Book Online</a></div></li><li><img class="sdph-pc-more-pic" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/77fe3816-6572-487f-8775-38b8c6881946/Headshots_San_Diego-20.jpg?format=300w" alt="Official portrait of a Navy officer in front of an American flag" width="84" height="84" style="object-position:50% 12%" loading="lazy" decoding="async"><div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">Military &amp; Civil Service Studio Session</h3><p class="sdph-pc-more-specs">20 minute session · 1 look · 1 retouched image</p><p>Photographed in front of an American flag for official applications.</p></div><div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">$249</span><a class="sdph-pc-btn sdph-pc-btn-line" href="/military-civil-service" aria-label="Book the Military &amp; Civil Service Studio Session online">Book Online</a></div></li></ul></div>
-<div class="sdph-pc-side sdph-pc-rv">
-<div class="sdph-pc-card sdph-pc-card-dark"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks"><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professional coaching and direction</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Live image review during your session</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Same-day online gallery</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professional retouching for the images in your package</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>High-resolution and web-optimized final images, ready for print, web, and social media</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Headshot preparation and style guide</span></li></ul></div>
-<div class="sdph-pc-card sdph-pc-help"><h3 class="sdph-pc-h3">Not sure which session fits?</h3><p>The Professional session is the right fit for most professionals. <a class="sdph-pc-text-link" href="/individual-headshots">Compare everything included in each session</a>, or see every option on the booking page.</p><a class="sdph-pc-btn" href="/online-booking">Book Online</a></div>
-</div>
-</div>
+<div class="sdph-pc-g3 sdph-pc-plans"><div class="sdph-pc-plan sdph-pc-rv"><div class="sdph-pc-plan-pic"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/162588e8-3cfb-4623-b5dd-f0ed4a9b1536/Headshots_San_Diego-47.jpg?format=500w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/162588e8-3cfb-4623-b5dd-f0ed4a9b1536/Headshots_San_Diego-47.jpg?format=300w 300w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/162588e8-3cfb-4623-b5dd-f0ed4a9b1536/Headshots_San_Diego-47.jpg?format=500w 500w" sizes="112px" alt="Professional headshot of a woman in a black blazer on a light gray backdrop by San Diego Professional Headshots" width="1440" height="1029" loading="lazy" decoding="async"></div><div class="sdph-pc-plan-body"><h3 class="sdph-pc-h3">Express Studio Session</h3><p class="sdph-pc-price">$199</p><ul class="sdph-pc-specs"><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>20 minute session</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 look</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 retouched image</li></ul><p>One strong, polished headshot in a quick, streamlined session.</p><a class="sdph-pc-btn sdph-pc-btn-line" href="/express-studio-session" aria-label="Book the Express Studio Session online">Book Online</a></div></div><div class="sdph-pc-plan sdph-pc-rv sdph-pc-plan-top"><span class="sdph-pc-badge">Most popular</span><div class="sdph-pc-plan-pic"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/91073387-50b5-4478-a543-49710bd8b22e/Headshots_San_Diego-26.jpg?format=500w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/91073387-50b5-4478-a543-49710bd8b22e/Headshots_San_Diego-26.jpg?format=300w 300w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/91073387-50b5-4478-a543-49710bd8b22e/Headshots_San_Diego-26.jpg?format=500w 500w" sizes="112px" alt="Professional headshot of a man in a gray plaid blazer on a dark gray backdrop by San Diego Professional Headshots" width="1440" height="1029" loading="lazy" decoding="async"></div><div class="sdph-pc-plan-body"><h3 class="sdph-pc-h3">Professional Studio Session</h3><p class="sdph-pc-price">$295</p><ul class="sdph-pc-specs"><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>30 minute session</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 looks</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 retouched images</li></ul><p>Multiple looks in an efficient session. The right fit for most professionals.</p><a class="sdph-pc-btn" href="/professional-studio-session" aria-label="Book the Professional Studio Session online">Book Online</a></div></div><div class="sdph-pc-plan sdph-pc-rv"><div class="sdph-pc-plan-pic"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/603512bb-f960-445f-b10e-95869b2a89ba/Headshots_San_Diego-17.jpg?format=500w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/603512bb-f960-445f-b10e-95869b2a89ba/Headshots_San_Diego-17.jpg?format=300w 300w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/603512bb-f960-445f-b10e-95869b2a89ba/Headshots_San_Diego-17.jpg?format=500w 500w" sizes="112px" alt="Professional headshot of a woman in a blue blazer on a medium gray backdrop by San Diego Professional Headshots" width="1440" height="1029" loading="lazy" decoding="async"></div><div class="sdph-pc-plan-body"><h3 class="sdph-pc-h3">Executive Studio Session</h3><p class="sdph-pc-price">$495</p><ul class="sdph-pc-specs"><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>60 minute session</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>3 looks</li><li><svg class="sdph-pc-ck" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>3 retouched images</li></ul><p>A relaxed, extended session with room to refine details and explore variety.</p><a class="sdph-pc-btn sdph-pc-btn-line" href="/executive-studio-session" aria-label="Book the Executive Studio Session online">Book Online</a></div></div></div>
+<div class="sdph-pc-after sdph-pc-rv"><p>Book Online opens that session's booking page. Pick a date and time, fill in your details, and you're confirmed.</p><p>Not sure which session fits? <a class="sdph-pc-text-link" href="/individual-headshots">Compare everything included in each session</a>.</p></div>
+<div class="sdph-pc-card sdph-pc-card-dark sdph-pc-incl sdph-pc-rv"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks"><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professional coaching and direction</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Live image review during your session</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Same-day online gallery</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professional retouching for the images in your package</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>High-resolution and web-optimized final images, ready for print, web, and social media</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Headshot preparation and style guide</span></li></ul></div>
+<div class="sdph-pc-g2 sdph-pc-more-wrap"><div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv"><div class="sdph-pc-group"><p class="sdph-pc-label">On location</p><p>We come to your office, home, or a setting you choose.</p></div><ul class="sdph-pc-more"><li><img class="sdph-pc-more-pic" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/a8e4d10b-5830-4e02-b9d3-95c98ce9b8a9/Headshots_San_Diego-24.jpg?format=300w" alt="Headshot of a woman in a navy blazer on a gray backdrop" width="84" height="84" loading="lazy" decoding="async"><div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">Mobile Studio Location Session</h3><p class="sdph-pc-more-specs">Up to 30 minutes, plus setup · Up to 2 looks · 2 retouched images</p><p>Studio lighting and a backdrop set up at your office or residence.</p></div><div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">$495</span><a class="sdph-pc-btn sdph-pc-btn-line" href="/mobile-studio-session" aria-label="Book the Mobile Studio Location Session online">Book Online</a></div></li><li><img class="sdph-pc-more-pic" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/1743490059386-KNI1LEPGVUP08F7H0WDD/0046_SDPH_%25282%2529.jpg?format=300w" alt="Environmental headshot of a woman in a black blazer in an office setting" width="84" height="84" loading="lazy" decoding="async"><div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">Environmental Headshot Session</h3><p class="sdph-pc-more-specs">Up to 60 minutes · Up to 3 looks · 3 retouched images</p><p>Photographed in your real environment, indoors or outdoors, after a pre-shoot consultation.</p></div><div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">$695</span><a class="sdph-pc-btn sdph-pc-btn-line" href="/environmental-headshot-session" aria-label="Book the Environmental Headshot Session online">Book Online</a></div></li></ul></div><div class="sdph-pc-card sdph-pc-more-card sdph-pc-rv"><div class="sdph-pc-group"><p class="sdph-pc-label">ERAS residency and military</p><p>Studio sessions built around application and official photo requirements.</p></div><ul class="sdph-pc-more"><li><img class="sdph-pc-more-pic" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/1fe10cf8-f554-4418-bf49-5afc171c0c74/Headshots_San_Diego-61.jpg?format=300w" alt="Headshot of a physician in a white coat" width="84" height="84" loading="lazy" decoding="async"><div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">ERAS Residency Headshot Session</h3><p class="sdph-pc-more-specs">20 minute session · 1 look · 1 retouched image</p><p>Formatted and delivered to current ERAS specifications.</p></div><div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">$249</span><a class="sdph-pc-btn sdph-pc-btn-line" href="/residency-headshots" aria-label="Book the ERAS Residency Headshot Session online">Book Online</a></div></li><li><img class="sdph-pc-more-pic" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/77fe3816-6572-487f-8775-38b8c6881946/Headshots_San_Diego-20.jpg?format=300w" alt="Official portrait of a Navy officer in front of an American flag" width="84" height="84" style="object-position:50% 12%" loading="lazy" decoding="async"><div class="sdph-pc-more-txt"><h3 class="sdph-pc-h4">Military &amp; Civil Service Studio Session</h3><p class="sdph-pc-more-specs">20 minute session · 1 look · 1 retouched image</p><p>Photographed in front of an American flag for official applications.</p></div><div class="sdph-pc-more-buy"><span class="sdph-pc-more-price">$249</span><a class="sdph-pc-btn sdph-pc-btn-line" href="/military-civil-service" aria-label="Book the Military &amp; Civil Service Studio Session online">Book Online</a></div></li></ul></div></div>
+<p class="sdph-pc-note sdph-pc-rv"><strong>Military discount:</strong> active duty and prior military service members get 10 percent off with code MIL10 at online booking, with valid ID.</p>
 </div></section>
 
 <!-- Corporate team headshots -->
-<section id="pc-teams" class="sdph-pc-sec" data-pc-bar="Teams of 3 to 300+|Get a Team Quote|/team-headshots#team-headshot-pricing"><div class="sdph-pc-wrap sdph-pc-g2 sdph-pc-gap-lg">
+<section id="pc-teams" class="sdph-pc-sec" data-pc-bar="As low as $75 per person|Get a Team Quote|/team-headshots#team-headshot-pricing"><div class="sdph-pc-wrap">
+<div class="sdph-pc-g2 sdph-pc-gap-lg sdph-pc-team-top">
 <div class="sdph-pc-stack sdph-pc-rv">
 <h2 class="sdph-pc-h2">Corporate team headshots</h2>
 <p>Fully managed sessions for teams of 3 to 300+, in our studio or at your offices, with consistent results across your whole team.</p>
+<div class="sdph-pc-team-price"><p class="sdph-pc-label">Per-person rates based on volume</p><p class="sdph-pc-team-from">As low as <b>$75</b> per person</p></div>
 <h3 class="sdph-pc-h3">How team pricing works</h3>
 <ul class="sdph-pc-checks sdph-pc-team-list"><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>About 5 minutes per person, so the workday keeps moving</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>In our studio, or on-site at your office</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scheduling, coordination, and delivery handled for you</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Each person gets a private proof gallery within 24 hours and one retouched image</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Per-person rate is based on volume, so it drops as your group grows</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A $500 retainer reserves your date</span></li></ul>
-<div class="sdph-pc-proof"><div class="sdph-pc-proof-num"><b>316</b><span>People across three offices, one consistent look</span></div>
-<p>In 2026 we photographed 316 people for Swinerton in four sessions across their San Diego, Orange County, and Los Angeles offices, and every headshot matches no matter which office it was taken in.</p></div>
 </div>
-<div class="sdph-pc-team-side sdph-pc-rv">
-<img class="sdph-pc-sheet" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=750w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=1000w 1000w" sizes="(max-width: 820px) 100vw, 620px" alt="Corporate team headshots in one consistent style by San Diego Professional Headshots" width="1000" height="1000" loading="lazy" decoding="async">
-<div class="sdph-pc-quotebox sdph-pc-rv"><div><strong>Pricing for your team within 24 hours</strong><span>Send your team size and location, and we'll reply with a detailed quote.</span></div><a class="sdph-pc-btn" href="/team-headshots#team-headshot-pricing">Request a Team Quote</a></div>
+<img class="sdph-pc-sheet sdph-pc-rv" src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=750w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg?format=1000w 1000w" sizes="(max-width: 820px) 100vw, 620px" alt="Corporate team headshots in one consistent style by San Diego Professional Headshots" width="1000" height="1000" loading="lazy" decoding="async">
 </div>
+<div class="sdph-pc-g2 sdph-pc-team-more">
+<div class="sdph-pc-card sdph-pc-rv"><h3 class="sdph-pc-h3">Optional add-ons</h3><div class="sdph-pc-addons"><div><div><strong>On-site setup fee</strong><span>We bring the studio to your office.</span></div><div class="sdph-pc-addon-price">$399</div></div><div><div><strong>Group photos</strong><span>Team and group portraits.</span></div><div class="sdph-pc-addon-price">From $249</div></div><div><div><strong>Hair and makeup artist</strong><span>On-site touch-ups so your team is camera-ready.</span></div><div class="sdph-pc-addon-price">From $700</div></div></div></div>
+<div class="sdph-pc-card sdph-pc-rv"><h3 class="sdph-pc-h3">Recent team projects</h3><ul class="sdph-pc-projects"><li><b>316</b><div><strong>Swinerton</strong><span>People photographed in four sessions across their San Diego, Orange County, and Los Angeles offices in 2026. Every headshot matches no matter which office it was taken in.</span></div></li><li><b>150+</b><div><strong>Petco</strong><span>Employee headshots photographed over two days on site.</span></div></li></ul></div>
+</div>
+<div class="sdph-pc-quotebox sdph-pc-rv"><div><strong>Pricing for your team within 24 hours</strong><span>Send your team size and location, and we'll reply with a detailed quote.</span></div><a class="sdph-pc-btn" href="/team-headshots#team-headshot-pricing">Get a Team Quote</a></div>
 </div></section>
 
 <!-- Event headshot booths -->
 <section id="pc-events" class="sdph-pc-sec sdph-pc-dark" data-pc-bar="Half days from $2,999|Get an Event Quote|/event-headshots#ev-quote"><div class="sdph-pc-wrap">
-<div class="sdph-pc-ev-top">
-<div class="sdph-pc-stack sdph-pc-rv">
+<div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
 <h2 class="sdph-pc-h2">Event headshot booths</h2>
-<p>A staffed headshot station for conferences, trade shows, and corporate events. Flat day rates per booth, with everything listed below included.</p>
-<div class="sdph-pc-btns"><a class="sdph-pc-btn" href="/event-headshots#ev-quote">Request an Event Quote</a><a class="sdph-pc-btn sdph-pc-btn-line" href="/event-headshots">See How the Booth Works</a></div>
-</div>
-<figure class="sdph-pc-photo sdph-pc-rv"><img src="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg?format=1000w" srcset="https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/54c6eb0ce4b0f6cdd67c1196/a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg?format=1500w 1500w" sizes="(max-width: 820px) 100vw, 640px" alt="Photographer photographing an attendee at a San Diego event headshot booth, with her image on a laptop for review" width="2500" height="1406" loading="lazy" decoding="async"></figure>
+<p>A staffed headshot station for conferences, trade shows, and corporate events. Flat day rates per booth, with everything listed below included. <a class="sdph-pc-text-link" href="/event-headshots">See how the booth works</a>.</p>
 </div>
 <div class="sdph-pc-rates"><div class="sdph-pc-rate sdph-pc-rv"><div class="sdph-pc-rate-name"><h3 class="sdph-pc-h3">Half Day</h3></div><b>$2,999</b><p>Up to 4 hours of coverage. Minimum booking.</p></div><div class="sdph-pc-rate sdph-pc-rv"><div class="sdph-pc-rate-name"><h3 class="sdph-pc-h3">Full Day</h3><span class="sdph-pc-tag">Best hourly value</span></div><b>$4,999</b><p>Up to 8 hours of coverage.</p></div><div class="sdph-pc-rate sdph-pc-rv"><div class="sdph-pc-rate-name"><h3 class="sdph-pc-h3">Each Additional Day</h3></div><b>$3,999</b><p>Up to 8 hours per added day, when added to a full day.</p></div></div>
 <div class="sdph-pc-g2 sdph-pc-extras">
@@ -335,14 +329,14 @@
 <p class="sdph-pc-fine">Setup and teardown happen outside your coverage hours. Extra time on event day is billed in 1-hour increments. Travel is included within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. A signed photography agreement and a $500 per day non-refundable retainer are required to book.</p>
 <div class="sdph-pc-cta-row sdph-pc-rv">
 <p class="sdph-pc-cta-line">Have an event date in mind? <span>Send your date and venue, and you'll have a quote within 24 hours.</span></p>
-<div class="sdph-pc-btns"><a class="sdph-pc-btn" href="/event-headshots#ev-quote">Request an Event Quote</a></div>
+<a class="sdph-pc-btn" href="/event-headshots#ev-quote">Get an Event Quote</a>
 </div>
 </div></section>
 
 <!-- FAQ -->
 <section id="pc-faq" class="sdph-pc-sec"><div class="sdph-pc-wrap sdph-pc-narrow">
 <h2 class="sdph-pc-h2">Headshot pricing FAQs</h2>
-<div class="sdph-pc-faq sdph-pc-rv"><details open><summary><h3 class="sdph-pc-h4">How much do headshots cost in San Diego?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Professional headshot pricing in San Diego typically ranges from $100 to $500 or more for an individual session, depending on the photographer&#x27;s experience, what is included, and the level of retouching. Some photographers charge a session fee that includes no images, then add a fee for each photo you keep. Our packages include the session and your retouched images. Individual sessions at San Diego Professional Headshots are $199 for the Express session, $295 for the Professional session, and $495 for the Executive session, with on-location sessions from $495.</p></details><details><summary><h3 class="sdph-pc-h4">Which individual session should I book?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $199 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images.</p></details><details><summary><h3 class="sdph-pc-h4">Is retouching included in the price?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery.</p></details><details><summary><h3 class="sdph-pc-h4">When will I receive my photos?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee.</p></details><details><summary><h3 class="sdph-pc-h4">Can I add more looks to my session?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Additional looks can be added for an additional fee if time allows. We will help you decide what makes sense during your session.</p></details><details><summary><h3 class="sdph-pc-h4">Do I need to pay a deposit to book?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Individual sessions are booked online with no deposit required. Corporate team sessions are reserved with a $500 retainer. Event headshot booths are reserved with a signed photography agreement and a $500 retainer per event day.</p></details><details><summary><h3 class="sdph-pc-h4">How much do corporate team headshots cost?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Team headshots are priced per person, with tiered volume rates that decrease as your team size increases. Sessions take about 5 minutes per person and can be photographed in our studio or on-site at your office. Request a quote with your team size and location, and you&#x27;ll receive pricing for your group within 24 hours.</p></details><details><summary><h3 class="sdph-pc-h4">Do you offer group or team discounts?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Yes. Team headshots are priced per person, and the per-person rate drops as your group gets larger. Event headshot booths are priced by the half day or full day, with a lower rate for each additional full day. Request a quote from either page and we&#x27;ll respond within 24 hours.</p></details><details><summary><h3 class="sdph-pc-h4">What does an event headshot booth cost?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day.</p></details><details><summary><h3 class="sdph-pc-h4">Is there a travel fee?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. For team sessions at your office, travel and setup are part of your quote. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request.</p></details><details><summary><h3 class="sdph-pc-h4">Do you offer military discounts?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Yes. As a veteran-owned business, we offer a 10 percent discount for active duty and prior military service members with valid ID. Use code MIL10 during online booking and upload a photo of your military or veteran ID on the booking form.</p></details><details><summary><h3 class="sdph-pc-h4">How do I book a team or event session?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Request a quote from the team or event page and you will receive a proposal for your group size, location, and dates. A $500 retainer reserves a team date, and event bookings are reserved with a $500 retainer per event day.</p></details></div>
+<div class="sdph-pc-faq sdph-pc-rv"><details open><summary><h3 class="sdph-pc-h4">How much do headshots cost in San Diego?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Professional headshot pricing in San Diego typically ranges from $100 to $500 or more for an individual session, depending on the photographer&#x27;s experience, what is included, and the level of retouching. Some photographers charge a session fee that includes no images, then add a fee for each photo you keep. Our packages include the session and your retouched images. Individual sessions at San Diego Professional Headshots are $199 for the Express session, $295 for the Professional session, and $495 for the Executive session, with on-location sessions from $495.</p></details><details><summary><h3 class="sdph-pc-h4">Which individual session should I book?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $199 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images.</p></details><details><summary><h3 class="sdph-pc-h4">Is retouching included in the price?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery. For team sessions, each person&#x27;s selected image is retouched. For event headshot booths, retouching is an optional add-on.</p></details><details><summary><h3 class="sdph-pc-h4">When will I receive my photos?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee. For team sessions, each person receives a private proof gallery within 24 hours. At event headshot booths, attendees receive their gallery by email within minutes.</p></details><details><summary><h3 class="sdph-pc-h4">Can I add more looks to my session?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Additional looks can be added for an additional fee if time allows. We will help you decide what makes sense during your session.</p></details><details><summary><h3 class="sdph-pc-h4">Do I need to pay a deposit to book?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Individual sessions are booked online with no deposit required. Corporate team sessions are reserved with a $500 retainer. Event headshot booths are reserved with a signed photography agreement and a $500 retainer per event day.</p></details><details><summary><h3 class="sdph-pc-h4">How much do corporate team headshots cost?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Team headshots are priced per person, with volume rates that drop as your team grows, to as low as $75 per person. Sessions at your office add a $399 on-site setup fee. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you&#x27;ll receive pricing for your group within 24 hours.</p></details><details><summary><h3 class="sdph-pc-h4">Do you offer group or team discounts?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Yes. Team headshots are priced per person, and the per-person rate drops as your group gets larger. Event headshot booths are priced by the half day or full day, with a lower rate for each additional full day. Request a quote from either page and we&#x27;ll respond within 24 hours.</p></details><details><summary><h3 class="sdph-pc-h4">What does an event headshot booth cost?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day.</p></details><details><summary><h3 class="sdph-pc-h4">Is there a travel fee?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. Team sessions at your office have a $399 on-site setup fee. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request.</p></details><details><summary><h3 class="sdph-pc-h4">Do you offer military discounts?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Yes. As a veteran-owned business, we offer a 10 percent discount for active duty and prior military service members with valid ID. Use code MIL10 during online booking and upload a photo of your military or veteran ID on the booking form.</p></details><details><summary><h3 class="sdph-pc-h4">How do I book a team or event session?</h3><svg class="sdph-pc-pm" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Request a quote from the team or event page and you will receive a proposal for your group size, location, and dates. A $500 retainer reserves a team date, and event bookings are reserved with a $500 retainer per event day.</p></details></div>
 </div></section>
 
 <!-- Closing band -->

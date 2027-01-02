@@ -2,12 +2,13 @@
   SDPH Pricing: PAGE HEADER CODE INJECTION (for launch, not yet installed)
   Where: the pricing page's own settings (gear icon) > Advanced > Page Header Code Injection.
   Replace everything in that box with this file when the redesigned page launches.
-  Built 2027-01-01 20:16 PST from the draft page block.
+  Built 2027-01-01 20:52 PST from the draft page block.
 
   FAQ schema: the 12 questions on the new page, word for word.
   WebPage schema: name and description are the live page's current ones. The description still says
-    "corporate team headshots from $597". Change it here only when Donald approves new wording.
-  Rates schema: the seven individual sessions and the event rates. No team prices, to match the page.
+    "corporate team headshots from $597", which the new page no longer says. Change it here (DESC_LIVE in build.py)
+    once Donald approves new wording.
+  Rates schema: the seven individual sessions, the public team figures and the event rates.
   Dropped: the old "keep code block text visible" style, which targeted the old page block.
 ============================================================ -->
 
@@ -124,7 +125,41 @@
       "@type": "OfferCatalog",
       "name": "Corporate Team Headshots",
       "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
-      "description": "Priced per person by quote, with volume rates that drop as the group grows. About 5 minutes per person, in studio or on-site, for teams of 3 to 300+. A $500 retainer reserves the date."
+      "description": "Priced per person, with volume rates that drop as the group grows, to as low as $75 per person. About 5 minutes per person, in studio or on-site, for teams of 3 to 300+. A $500 retainer reserves the date.",
+      "itemListElement": [
+        {
+          "@type": "AggregateOffer",
+          "name": "Team headshots, per person",
+          "lowPrice": "75.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
+          "description": "Per-person rate based on volume. As low as $75 per person."
+        },
+        {
+          "@type": "Offer",
+          "name": "On-site setup fee",
+          "price": "399.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
+          "description": "Added for sessions at your office."
+        },
+        {
+          "@type": "Offer",
+          "name": "Group photos",
+          "price": "249.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
+          "description": "From $249."
+        },
+        {
+          "@type": "Offer",
+          "name": "Hair and makeup artist",
+          "price": "700.00",
+          "priceCurrency": "USD",
+          "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
+          "description": "From $700."
+        }
+      ]
     },
     {
       "@type": "OfferCatalog",
@@ -203,7 +238,7 @@
       "name": "Is retouching included in the price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery."
+        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."
       }
     },
     {
@@ -211,7 +246,7 @@
       "name": "When will I receive my photos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee."
+        "text": "For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee. For team sessions, each person receives a private proof gallery within 24 hours. At event headshot booths, attendees receive their gallery by email within minutes."
       }
     },
     {
@@ -235,7 +270,7 @@
       "name": "How much do corporate team headshots cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Team headshots are priced per person, with tiered volume rates that decrease as your team size increases. Sessions take about 5 minutes per person and can be photographed in our studio or on-site at your office. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
+        "text": "Team headshots are priced per person, with volume rates that drop as your team grows, to as low as $75 per person. Sessions at your office add a $399 on-site setup fee. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
       }
     },
     {
@@ -259,7 +294,7 @@
       "name": "Is there a travel fee?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. For team sessions at your office, travel and setup are part of your quote. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request."
+        "text": "Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. Team sessions at your office have a $399 on-site setup fee. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request."
       }
     },
     {
