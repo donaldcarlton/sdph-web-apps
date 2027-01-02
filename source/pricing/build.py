@@ -94,22 +94,21 @@ studio_incl = ['Professional coaching and direction', 'Live image review during 
                'Professional retouching for the images in your package',
                'High-resolution and web-optimized final images, ready for print, web, and social media',
                'Headshot preparation and style guide']
-# What every team session includes, in Donald's words (2027-01-01). This replaced the "How team pricing works" list.
-team_incl = ['Guided posing and direction to help everyone look confident and natural',
+# What every team session includes, in Donald's words (2027-01-01). The setup line applies to on-site sessions only, and says so.
+# No full-body portraits here: those belong to team portrait composites, which are rare and quoted separately.
+team_incl = ['Mobile studio setup with professional lighting and backdrop, for on-site sessions',
+             'Guided posing and direction to help everyone look confident and natural',
              'Private online gallery delivered to each participant',
              'Centralized master gallery for your team to view and download all images',
-             'One professionally retouched headshot and one retouched full-body portrait per person',
+             'One professionally retouched image per person',
              'High resolution and web resolution files',
              'Commercial and personal usage license for all delivered images']
-# Team pricing as Donald set it on 2027-01-01: per person by team size, as low as $75, which is the rate for teams of over 150 people.
-# TEAM_TIERS holds "from" rates by team size once he confirms them. His bands: 3 to 9, 10 to 24, 25 to 49, 50 to 99, 100 to 149, 150+. While it is empty the page prints
-# the single $75 line with its team size. Never fill it with unconfirmed numbers.
-TEAM_TIERS = []
-if os.environ.get('PC_SAMPLE_TIERS'):  # layout sample only, built into PC_OUT. Rates are from the retired 2026 calculator, not current.
-    assert os.environ.get('PC_OUT'), 'sample tiers must never be written to the draft files'
-    # Donald's six bands (2027-01-01). $140, $120 and $100 are the lowest rates in his June to December 2026 quotes for those sizes,
-    # $75 is his figure, and $85 and $80 are placeholders until he sets them.
-    TEAM_TIERS = [('3 to 9 people', '$140'), ('10 to 24 people', '$120'), ('25 to 49 people', '$100'), ('50 to 99 people', '$85'), ('100 to 149 people', '$80'), ('150+ people', '$75')]
+TEAM_SPACE = 'On-site sessions need a minimum of 10 x 10 feet of cleared floor space to set up the mobile studio (backdrop and lighting).'
+# Team pricing, confirmed by Donald 2027-01-01: "from" rates per person by team size. The first three are the lowest rates in his
+# June to December 2026 quotes for those sizes. The time is his estimate of 5 minutes per person, with 8 hours to a day.
+TEAM_TIERS = [('3 to 9 people', '$140', '15 to 45 minutes'), ('10 to 24 people', '$120', '1 to 2 hours'), ('25 to 49 people', '$100', '2 to 4 hours'),
+              ('50 to 99 people', '$90', '4 to 8 hours'), ('100 to 149 people', '$80', '1 to 2 days'), ('150+ people', '$75', '2 or more days')]
+TEAM_LOW, TEAM_HIGH = TEAM_TIERS[-1][1], TEAM_TIERS[0][1]
 # Most team sessions are on-site, so the setup fee and travel lead this list and are not called optional. Travel carries no number (Donald).
 team_fees = [('On-site setup fee', 'We bring the studio to your office or hotel. Studio sessions have no setup fee.', '$399'),
              ('Travel fee', 'No travel fee within San Diego County. Quoted for locations outside the county.', 'Quoted'),
@@ -139,7 +138,7 @@ faqs = [
     ('Which individual session should I book?',
      'The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $229 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images.'),
     ('Is retouching included in the price?',
-     "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person receives one professionally retouched headshot and one retouched full-body portrait. For event headshot booths, retouching is an optional add-on."),
+     "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."),
     ('When will I receive my photos?',
      'For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee. For team sessions, each person receives a private proof gallery within 24 hours. At event headshot booths, attendees receive their gallery by email within minutes.'),
     ('Can I add more looks to my session?',
@@ -147,7 +146,7 @@ faqs = [
     ('Do I need to pay a deposit to book?',
      'Individual sessions are booked online with no deposit required. Corporate team sessions are reserved with a $500 retainer. Event headshot booths are reserved with a signed photography agreement and a $500 retainer per event day.'),
     ('How much do corporate team headshots cost?',
-     "Team headshots are priced per person, and the rate drops as your team grows, to as low as $75 per person for teams of over 150 people. Most team sessions take place at your office or hotel, which adds a $399 on-site setup fee. There is no travel fee within San Diego County, and travel outside the county is quoted with your session. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."),
+     "Team headshots are priced per person, and the rate drops as your team grows: from $140 per person for 3 to 9 people, $120 for 10 to 24, $100 for 25 to 49, $90 for 50 to 99, $80 for 100 to 149, and $75 for 150 or more. Most team sessions take place at your office or hotel, which adds a $399 on-site setup fee. There is no travel fee within San Diego County, and travel outside the county is quoted with your session. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."),
     ('Do you offer group or team discounts?',
      "Yes. Team headshots are priced per person, and the per-person rate drops as your group gets larger. Event headshot booths are priced by the half day or full day, with a lower rate for each additional full day. Request a quote from either page and we'll respond within 24 hours."),
     ('What does an event headshot booth cost?',
@@ -160,7 +159,7 @@ faqs = [
      'Request a quote from the team or event page and you will receive a proposal for your group size, location, and dates. A $500 retainer reserves a team date, and event bookings are reserved with a $500 retainer per event day.'),
 ]
 BAR_IND = 'Individual sessions from $229|Book Online|' + L_BOOK
-BAR_TEAM = 'As low as $75 per person|Get a Team Quote|' + L_TEAM_QUOTE
+BAR_TEAM = 'Team quote within 24 hours|Get a Team Quote|' + L_TEAM_QUOTE
 BAR_EVENT = 'Half days from $2,999|Get an Event Quote|' + L_EVENT_QUOTE
 
 # ---------------------------------------------------------------- the one line of proof on the page
@@ -197,7 +196,7 @@ hero = f'''<!-- ============================================================
   </div>
   <nav class="sdph-pch-paths" aria-label="Pricing by service">
     {path('#pc-individual', 'Individuals', 'Sessions from <b>$229</b>')}
-    {path('#pc-teams', 'Teams', 'As low as <b>$75</b> per person')}
+    {path('#pc-teams', 'Teams', f'<b>{TEAM_LOW}</b> to <b>{TEAM_HIGH}</b> per person')}
     {path('#pc-events', 'Events', 'Booths from <b>$2,999</b> per half day')}
   </nav>
 </div>
@@ -228,15 +227,12 @@ def more_group(label, note, rows):
 
 
 def team_price():
-    """The per-person price band. With confirmed tiers it is one cell per team size. Without them it is the $75 line with its team size."""
-    if TEAM_TIERS:
-        cells = ''.join(f'<li><span class="sdph-pc-tier-size">{E(size)}</span><span class="sdph-pc-tier-rate"><i>from</i> <b>{rate}</b></span><span class="sdph-pc-tier-unit">per person</span></li>' for size, rate in TEAM_TIERS)
-        return (f'<div class="sdph-pc-team-price sdph-pc-team-tiers sdph-pc-rv"><h3 class="sdph-pc-h3">Per-person rates by team size</h3>'
-                f'<ul style="--pc-n: {len(TEAM_TIERS)}">{cells}</ul>'
-                '<p>Rates are per person and depend on your exact headcount. Send your team size and location for a quote within 24 hours.</p></div>')
-    return ('<div class="sdph-pc-team-price sdph-pc-rv"><div><h3 class="sdph-pc-h3">Priced per person, by team size</h3>'
-            '<p class="sdph-pc-team-from">As low as <b>$75</b> per person <span>for teams of over 150 people</span></p></div>'
-            '<p>The per-person rate drops as your team grows, so smaller teams have a higher rate. Send your team size and location, and you&#39;ll have an exact quote within 24 hours.</p></div>')
+    """The per-person price band: one cell per team size, with the rate and about how long the session takes."""
+    cells = ''.join(f'<li><span class="sdph-pc-tier-size">{E(size)}</span><span class="sdph-pc-tier-rate"><i>from</i> <b>{rate}</b></span>'
+                    f'<span class="sdph-pc-tier-unit">per person</span><span class="sdph-pc-tier-time">About {E(t)}</span></li>' for size, rate, t in TEAM_TIERS)
+    return (f'<div class="sdph-pc-team-price sdph-pc-rv"><h3 class="sdph-pc-h3">Per-person rates by team size</h3>'
+            f'<ul style="--pc-n: {len(TEAM_TIERS)}">{cells}</ul>'
+            '<p>Rates are per person and depend on your exact headcount. Session times are estimates at about 5 minutes per person. Send your team size and location for a quote within 24 hours.</p></div>')
 
 
 def addon_rows(rows):
@@ -270,7 +266,8 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 {team_price()}
 <div class="sdph-pc-team-top">
 <div class="sdph-pc-rv"><h3 class="sdph-pc-h3">What&#39;s included</h3>
-<ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in team_incl)}</ul></div>
+<ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in team_incl)}</ul>
+<p class="sdph-pc-team-space">{TEAM_SPACE}</p></div>
 {img('sheet', (500, 750, 1000), '(max-width: 820px) 100vw, 620px', cls='sdph-pc-sheet sdph-pc-rv')}
 </div>
 <div class="sdph-pc-g2 sdph-pc-team-more">
@@ -338,10 +335,10 @@ num = lambda s: s.replace('$', '').replace(',', '') + '.00'
 ind_offers = [offer(n, num(p), href, f'{specs[0]}, {specs[1]}, {specs[2]}.'.replace(' session,', ' studio session,')) for n, p, specs, d, href, k, t in plans]
 ind_offers += [offer(n, num(p), href, specs.replace(' · ', ', ') + '.') for _, _, rows in more for n, p, specs, d, href, k in rows]
 team_cat = {'@type': 'OfferCatalog', 'name': 'Corporate Team Headshots', 'url': BASE + L_TEAM,
-            'description': 'Priced per person by team size, to as low as $75 per person for teams of over 150 people. On-site at your office or hotel, or in studio, for teams of 3 to 300+. A $500 retainer reserves the date.',
+            'description': 'Priced per person by team size: from $140 per person for 3 to 9 people down to $75 per person for 150 or more. On-site at your office or hotel, or in studio, for teams of 3 to 300+. A $500 retainer reserves the date.',
             'itemListElement': [
-                {'@type': 'AggregateOffer', 'name': 'Team headshots, per person', 'lowPrice': '75.00', 'priceCurrency': 'USD', 'url': BASE + L_TEAM,
-                 'description': 'Per-person rate based on team size. As low as $75 per person for teams of over 150 people.'},
+                {'@type': 'AggregateOffer', 'name': 'Team headshots, per person', 'lowPrice': num(TEAM_LOW), 'highPrice': num(TEAM_HIGH), 'priceCurrency': 'USD', 'url': BASE + L_TEAM,
+                 'description': 'Per-person rate by team size: ' + ', '.join(f'{size} from {rate}' for size, rate, t in TEAM_TIERS) + '.'},
                 offer('On-site setup fee', '399.00', L_TEAM, 'For sessions at your office or hotel. Studio sessions have no setup fee.'),
                 offer('Group photos', '249.00', L_TEAM, 'From $249.'),
                 offer('Hair and makeup artist', '700.00', L_TEAM, 'From $700.')]}

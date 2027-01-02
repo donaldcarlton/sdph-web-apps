@@ -16,7 +16,7 @@ with sync_playwright() as p:
         print('PASS' if good else 'FAIL', name, got)
     expect('top of page', state(), False)
     go('#pc-individual'); expect('individual', state(), True, 'Individual sessions from $229')
-    go('#pc-teams'); expect('teams', state(), True, 'As low as $75 per person')
+    go('#pc-teams'); expect('teams', state(), True, 'Team quote within 24 hours')
     go('#pc-events'); expect('events', state(), True, 'Half days from $2,999')
     go('#pc-faq'); expect('faq (default text)', state(), True, 'Individual sessions from $229')
     go('.sdph-pc-close', 0); expect('closing band', state(), False)

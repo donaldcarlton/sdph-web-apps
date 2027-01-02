@@ -2,7 +2,7 @@
   SDPH Pricing: PAGE HEADER CODE INJECTION (for launch, not yet installed)
   Where: the pricing page's own settings (gear icon) > Advanced > Page Header Code Injection.
   Replace everything in that box with this file when the redesigned page launches.
-  Built 2027-01-01 23:15 PST from the draft page block.
+  Built 2027-01-01 23:49 PST from the draft page block.
 
   FAQ schema: the 12 questions on the new page, word for word.
   WebPage schema: the description matches the prices printed on the page (Donald's standing instruction). Put the same
@@ -124,15 +124,16 @@
       "@type": "OfferCatalog",
       "name": "Corporate Team Headshots",
       "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
-      "description": "Priced per person by team size, to as low as $75 per person for teams of over 150 people. On-site at your office or hotel, or in studio, for teams of 3 to 300+. A $500 retainer reserves the date.",
+      "description": "Priced per person by team size: from $140 per person for 3 to 9 people down to $75 per person for 150 or more. On-site at your office or hotel, or in studio, for teams of 3 to 300+. A $500 retainer reserves the date.",
       "itemListElement": [
         {
           "@type": "AggregateOffer",
           "name": "Team headshots, per person",
           "lowPrice": "75.00",
+          "highPrice": "140.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/team-headshots",
-          "description": "Per-person rate based on team size. As low as $75 per person for teams of over 150 people."
+          "description": "Per-person rate by team size: 3 to 9 people from $140, 10 to 24 people from $120, 25 to 49 people from $100, 50 to 99 people from $90, 100 to 149 people from $80, 150+ people from $75."
         },
         {
           "@type": "Offer",
@@ -237,7 +238,7 @@
       "name": "Is retouching included in the price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person receives one professionally retouched headshot and one retouched full-body portrait. For event headshot booths, retouching is an optional add-on."
+        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."
       }
     },
     {
@@ -269,7 +270,7 @@
       "name": "How much do corporate team headshots cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Team headshots are priced per person, and the rate drops as your team grows, to as low as $75 per person for teams of over 150 people. Most team sessions take place at your office or hotel, which adds a $399 on-site setup fee. There is no travel fee within San Diego County, and travel outside the county is quoted with your session. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
+        "text": "Team headshots are priced per person, and the rate drops as your team grows: from $140 per person for 3 to 9 people, $120 for 10 to 24, $100 for 25 to 49, $90 for 50 to 99, $80 for 100 to 149, and $75 for 150 or more. Most team sessions take place at your office or hotel, which adds a $399 on-site setup fee. There is no travel fee within San Diego County, and travel outside the county is quoted with your session. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
       }
     },
     {
