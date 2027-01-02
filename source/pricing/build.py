@@ -35,6 +35,7 @@ IMG = {
     'enviro':   ('1743490059386-KNI1LEPGVUP08F7H0WDD/0046_SDPH_%25282%2529.jpg', 1841, 1315, 'Environmental headshot of a woman in a black blazer in an office setting'),
     'eras':     ('1fe10cf8-f554-4418-bf49-5afc171c0c74/Headshots_San_Diego-61.jpg', 1440, 1029, 'Headshot of a physician in a white coat'),
     'military': ('77fe3816-6572-487f-8775-38b8c6881946/Headshots_San_Diego-20.jpg', 1029, 1440, 'Official portrait of a Navy officer in front of an American flag'),
+    'booth':    ('a87e3cff-53a9-4833-9adf-a668f816fd40/San_Diego_Event_Headshot_Booth-0001.jpg', 2500, 1406, 'Photographer photographing an attendee at a San Diego event headshot booth, with her image on a laptop for review'),
     'sheet':    ('184b0f74-8d25-473a-a2e2-0f8d9f6a0090/Team_Headshots_Contact_Sheet_6x6_1000px.jpg', 1000, 1000, 'Corporate team headshots in one consistent style by ' + SBS),
 }
 
@@ -64,26 +65,27 @@ ARROW = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill
 STARS5 = '<span class="sdph-pc-stars" aria-hidden="true">★★★★★</span>'
 
 # ---------------------------------------------------------------- content
-# Individual sessions. Prices, times, looks, retouched images and descriptions are as on the live /pricing page (read 2027-01-01).
+# Individual sessions. Prices are Donald's 2027 rates (given 2027-01-01, in effect the week of launch). Times, looks and
+# retouching levels are as on the live booking cards at /individual-headshots (read 2027-01-01).
 plans = [
-    ('Express Studio Session', '$199', ['20 minute session', '1 look', '1 retouched image'],
+    ('Express Studio Session', '$229', ['20 minute session', '1 look', 'Standard retouching for 1 image'],
      'One strong, polished headshot in a quick, streamlined session.', '/express-studio-session', 'express', False),
-    ('Professional Studio Session', '$295', ['30 minute session', '2 looks', '2 retouched images'],
+    ('Professional Studio Session', '$295', ['30 minute session', '2 looks', 'Premium retouching for 2 images'],
      'Multiple looks in an efficient session. The right fit for most professionals.', '/professional-studio-session', 'pro', True),
-    ('Executive Studio Session', '$495', ['60 minute session', '3 looks', '3 retouched images'],
+    ('Executive Studio Session', '$495', ['60 minute session', '3 looks', 'Premium retouching for 3 images'],
      'A relaxed, extended session with room to refine details and explore variety.', '/executive-studio-session', 'exec', False),
 ]
 more = [
     ('On location', 'We come to your office, home, or a setting you choose.', [
-        ('Mobile Studio Location Session', '$495', 'Up to 30 minutes, plus setup · Up to 2 looks · 2 retouched images',
+        ('Mobile Studio Location Session', '$595', 'Up to 30 minutes, plus setup · Up to 2 looks · Premium retouching for 2 images',
          'Studio lighting and a backdrop set up at your office or residence.', '/mobile-studio-session', 'mobile'),
-        ('Environmental Headshot Session', '$695', 'Up to 60 minutes · Up to 3 looks · 3 retouched images',
+        ('Environmental Headshot Session', '$695', 'Up to 60 minutes · Up to 3 looks · Premium retouching for 3 images',
          'Photographed in your real environment, indoors or outdoors, after a pre-shoot consultation.', '/environmental-headshot-session', 'enviro'),
     ]),
     ('ERAS residency and military', 'Studio sessions built around application and official photo requirements.', [
-        ('ERAS Residency Headshot Session', '$249', '20 minute session · 1 look · 1 retouched image',
+        ('ERAS Residency Headshot Session', '$249', '20 minute session · 1 look · Premium retouching for 1 image',
          'Formatted and delivered to current ERAS specifications.', '/residency-headshots', 'eras'),
-        ('Military & Civil Service Studio Session', '$249', '20 minute session · 1 look · 1 retouched image',
+        ('Military & Civil Service Studio Session', '$249', '20 minute session · 1 look · Premium retouching for 1 image',
          'Photographed in front of an American flag for official applications.', '/military-civil-service', 'military'),
     ]),
 ]
@@ -96,12 +98,15 @@ team_how = ['About 5 minutes per person, so the workday keeps moving', 'In our s
             'Each person gets a private proof gallery within 24 hours and one retouched image',
             'Per-person rate is based on volume, so it drops as your group grows', 'A $500 retainer reserves your date']
 # Team pricing as Donald set it for this page on 2027-01-01. The tiers behind "as low as $75" are not public.
-team_addons = [('On-site setup fee', 'We bring the studio to your office.', '$399'),
+team_addons = [('On-site setup fee', 'For sessions at your office. No travel fee within San Diego County. Outside the county a travel fee applies.', '$399'),
                ('Group photos', 'Team and group portraits.', 'From $249'),
                ('Hair and makeup artist', 'On-site touch-ups so your team is camera-ready.', 'From $700')]
-# Recent team projects. Swinerton wording follows the approved proof line. Petco is from a public Google review.
-projects = [('316', 'Swinerton', 'People photographed in four sessions across their San Diego, Orange County, and Los Angeles offices in 2026. Every headshot matches no matter which office it was taken in.'),
-            ('150+', 'Petco', 'Employee headshots photographed over two days on site.')]
+# Recent team projects, largest first, so the list runs from a 300+ person rollout down to a ten-person office.
+# Swinerton wording follows the approved proof line (year corrected to 2025 by Donald, 2027-01-01). Petco is from a public Google review.
+projects = [('316', 'Swinerton', 'People photographed in four sessions across their San Diego, Orange County, and Los Angeles offices in 2025. Every headshot matches no matter which office it was taken in.'),
+            ('150+', 'Petco', 'Employee headshots photographed over two days on site in 2026.'),
+            ('32', 'Solana Beach & Del Mar Fire Departments', 'Headshots and three team photos, October 2026.'),
+            ('10', 'Morgan Stanley, Irvine', 'Headshots and a group photo, November 2026.')]
 rates = [('Half Day', '$2,999', 'Up to 4 hours of coverage. Minimum booking.', ''),
          ('Full Day', '$4,999', 'Up to 8 hours of coverage.', 'Best hourly value'),
          ('Each Additional Day', '$3,999', 'Up to 8 hours per added day, when added to a full day.', '')]
@@ -115,11 +120,11 @@ addons = [('Retouching for every attendee', 'Delivered in 3 to 5 business days.'
           ('Custom backdrop or signage', 'Branded for your event or a sponsor.', 'From $500')]
 faqs = [
     ('How much do headshots cost in San Diego?',
-     "Professional headshot pricing in San Diego typically ranges from $100 to $500 or more for an individual session, depending on the photographer's experience, what is included, and the level of retouching. Some photographers charge a session fee that includes no images, then add a fee for each photo you keep. Our packages include the session and your retouched images. Individual sessions at San Diego Professional Headshots are $199 for the Express session, $295 for the Professional session, and $495 for the Executive session, with on-location sessions from $495."),
+     "Professional headshot pricing in San Diego typically ranges from $100 to $500 or more for an individual session, depending on the photographer's experience, what is included, and the level of retouching. Some photographers charge a session fee that includes no images, then add a fee for each photo you keep. Our packages include the session and your retouched images. Individual sessions at San Diego Professional Headshots are $229 for the Express session, $295 for the Professional session, and $495 for the Executive session, with on-location sessions from $595."),
     ('Which individual session should I book?',
-     'The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $199 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images.'),
+     'The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $229 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images.'),
     ('Is retouching included in the price?',
-     "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."),
+     "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."),
     ('When will I receive my photos?',
      'For individual sessions, your proof gallery is delivered the same day. Once you choose your final images, standard retouching is completed within 3 to 5 business days. Expedited turnaround is available for an additional fee. For team sessions, each person receives a private proof gallery within 24 hours. At event headshot booths, attendees receive their gallery by email within minutes.'),
     ('Can I add more looks to my session?',
@@ -127,19 +132,19 @@ faqs = [
     ('Do I need to pay a deposit to book?',
      'Individual sessions are booked online with no deposit required. Corporate team sessions are reserved with a $500 retainer. Event headshot booths are reserved with a signed photography agreement and a $500 retainer per event day.'),
     ('How much do corporate team headshots cost?',
-     "Team headshots are priced per person, with volume rates that drop as your team grows, to as low as $75 per person. Sessions at your office add a $399 on-site setup fee. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."),
+     "Team headshots are priced per person, with volume rates that drop as your team grows, to as low as $75 per person. Sessions at your office add a $399 on-site setup fee, with no travel fee within San Diego County. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."),
     ('Do you offer group or team discounts?',
      "Yes. Team headshots are priced per person, and the per-person rate drops as your group gets larger. Event headshot booths are priced by the half day or full day, with a lower rate for each additional full day. Request a quote from either page and we'll respond within 24 hours."),
     ('What does an event headshot booth cost?',
      'A half day of up to 4 hours is $2,999 and a full day of up to 8 hours is $4,999. Each additional full day is $3,999. Retouching for every attendee is an optional add-on at $750 per half day or $1,500 per full day.'),
     ('Is there a travel fee?',
-     'Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. Team sessions at your office have a $399 on-site setup fee. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request.'),
+     'There is no travel fee within San Diego County for team sessions or event headshot booths. Outside the county a travel fee applies, and multi-day events require hotel accommodations. Team sessions at your office have a $399 on-site setup fee. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request.'),
     ('Do you offer military discounts?',
      'Yes. As a veteran-owned business, we offer a 10 percent discount for active duty and prior military service members with valid ID. Use code MIL10 during online booking and upload a photo of your military or veteran ID on the booking form.'),
     ('How do I book a team or event session?',
      'Request a quote from the team or event page and you will receive a proposal for your group size, location, and dates. A $500 retainer reserves a team date, and event bookings are reserved with a $500 retainer per event day.'),
 ]
-BAR_IND = 'Individual sessions from $199|Book Online|' + L_BOOK
+BAR_IND = 'Individual sessions from $229|Book Online|' + L_BOOK
 BAR_TEAM = 'As low as $75 per person|Get a Team Quote|' + L_TEAM_QUOTE
 BAR_EVENT = 'Half days from $2,999|Get an Event Quote|' + L_EVENT_QUOTE
 
@@ -176,7 +181,7 @@ hero = f'''<!-- ============================================================
     <p class="sdph-pch-lead">Clear rates for individual sessions, corporate teams, and event headshot booths. Individual sessions can be booked online today.</p>
   </div>
   <nav class="sdph-pch-paths" aria-label="Pricing by service">
-    {path('#pc-individual', 'Individuals', 'Sessions from <b>$199</b>')}
+    {path('#pc-individual', 'Individuals', 'Sessions from <b>$229</b>')}
     {path('#pc-teams', 'Teams', 'As low as <b>$75</b> per person')}
     {path('#pc-events', 'Events', 'Booths from <b>$2,999</b> per half day')}
   </nav>
@@ -222,7 +227,8 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 </div>
 <div class="sdph-pc-group sdph-pc-rv"><h3 class="sdph-pc-group-name">Studio sessions</h3><p>At our Miramar studio.</p></div>
 <div class="sdph-pc-g3 sdph-pc-plans">{''.join(plan_card(*p) for p in plans)}</div>
-<div class="sdph-pc-after sdph-pc-rv"><p>Book Online opens that session's booking page. Pick a date and time, fill in your details, and you're confirmed.</p><p>Not sure which session fits? <a class="sdph-pc-text-link" href="{L_INDIVIDUAL}">Compare everything included in each session</a>.</p></div>
+<div class="sdph-pc-after sdph-pc-rv"><div><p>Book Online opens that session's booking page. Pick a date and time, fill in your details, and you're confirmed.</p><p>Not sure which session fits? <a class="sdph-pc-text-link" href="{L_INDIVIDUAL}">Compare everything included in each session</a>.</p></div>
+<div><p><strong>Standard retouching</strong> is light hair, skin, and clothing cleanup for a polished, natural image.</p><p><strong>Premium retouching</strong> adds advanced cleanup, with subtle refinements such as acne and under-eye cleanup.</p></div></div>
 <div class="sdph-pc-card sdph-pc-card-dark sdph-pc-incl sdph-pc-rv"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in studio_incl)}</ul></div>
 <div class="sdph-pc-g2 sdph-pc-more-wrap">{''.join(more_group(*g) for g in more)}</div>
 <p class="sdph-pc-note sdph-pc-rv"><strong>Military discount:</strong> active duty and prior military service members get 10 percent off with code MIL10 at online booking, with valid ID.</p>
@@ -249,9 +255,12 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 
 <!-- Event headshot booths -->
 <section id="pc-events" class="sdph-pc-sec sdph-pc-dark" data-pc-bar="{BAR_EVENT}"><div class="sdph-pc-wrap">
-<div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
+<div class="sdph-pc-ev-top">
+<div class="sdph-pc-stack sdph-pc-rv">
 <h2 class="sdph-pc-h2">Event headshot booths</h2>
 <p>A staffed headshot station for conferences, trade shows, and corporate events. Flat day rates per booth, with everything listed below included. <a class="sdph-pc-text-link" href="{L_EVENT}">See how the booth works</a>.</p>
+</div>
+<figure class="sdph-pc-photo sdph-pc-rv">{img('booth', (750, 1000, 1500), '(max-width: 820px) 100vw, 640px')}</figure>
 </div>
 <div class="sdph-pc-rates">{''.join(f'<div class="sdph-pc-rate sdph-pc-rv"><div class="sdph-pc-rate-name"><h3 class="sdph-pc-h3">{E(n)}</h3>{f"<span class={chr(34)}sdph-pc-tag{chr(34)}>{E(tag)}</span>" if tag else ""}</div><b>{p}</b><p>{E(d)}</p></div>' for n, p, d, tag in rates)}</div>
 <div class="sdph-pc-g2 sdph-pc-extras">
@@ -294,7 +303,9 @@ _clean = lambda s: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s)))
 qa = [(_clean(q), _clean(a)) for q, a in re.findall(r'<summary><h3[^>]*>([\s\S]*?)</h3>[\s\S]*?</summary><p>([\s\S]*?)</p></details>', _faq)]
 assert len(qa) == _faq.count('<details') == len(faqs)
 URL = BASE + '/pricing'
-DESC_LIVE = 'Headshot pricing in San Diego: individual sessions from $199 with online booking, corporate team headshots from $597, and event headshot booths from $2,999.'
+# Meta description. Donald's standing instruction (2027-01-01): keep it in step with the prices printed on the page, and update it
+# whenever a price changes. The same text goes in the page's SEO description field in Squarespace.
+DESC = f'Headshot pricing in San Diego: individual sessions from {plans[0][1]} with online booking, team headshots as low as $75 per person, and event headshot booths from {rates[0][1]}.'
 offer = lambda n, p, u, d='': {'@type': 'Offer', 'name': n, 'price': p, 'priceCurrency': 'USD', 'url': BASE + u, **({'description': d} if d else {})}
 num = lambda s: s.replace('$', '').replace(',', '') + '.00'
 ind_offers = [offer(n, num(p), href, f'{specs[0]}, {specs[1]}, {specs[2]}.'.replace(' session,', ' studio session,')) for n, p, specs, d, href, k, t in plans]
@@ -319,7 +330,7 @@ catalog = {'@context': 'https://schema.org', '@type': 'OfferCatalog', '@id': URL
                                     offer('Event headshot booth, additional full day', '3999.00', L_EVENT, 'Up to 8 hours per added day, when added to a full day.'),
                                     offer('Retouching for every attendee, half day', '750.00', L_EVENT),
                                     offer('Retouching for every attendee, full day', '1500.00', L_EVENT)]}]}
-webpage = {'@context': 'https://schema.org', '@type': 'WebPage', '@id': URL + '#webpage', 'name': 'Headshot Pricing in San Diego', 'description': DESC_LIVE, 'url': URL,
+webpage = {'@context': 'https://schema.org', '@type': 'WebPage', '@id': URL + '#webpage', 'name': 'Headshot Pricing in San Diego', 'description': DESC, 'url': URL,
            'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', 'h2']},
            'about': {'@type': 'LocalBusiness', '@id': BASE + '/#business'}, 'mainEntity': {'@id': URL + '#rates'}}
 faqld = {'@context': 'https://schema.org', '@type': 'FAQPage', '@id': URL + '#faq',
@@ -332,9 +343,8 @@ header = f'''<!-- ============================================================
   Built {stamp} from the draft page block.
 
   FAQ schema: the {len(qa)} questions on the new page, word for word.
-  WebPage schema: name and description are the live page's current ones. The description still says
-    "corporate team headshots from $597", which the new page no longer says. Change it here (DESC_LIVE in build.py)
-    once Donald approves new wording.
+  WebPage schema: the description matches the prices printed on the page (Donald's standing instruction). Put the same
+    text in the page's SEO description field: "{DESC}"
   Rates schema: the seven individual sessions, the public team figures and the event rates.
   Dropped: the old "keep code block text visible" style, which targeted the old page block.
 ============================================================ -->

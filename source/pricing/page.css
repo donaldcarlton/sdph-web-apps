@@ -110,8 +110,10 @@
 .sdph-pc .sdph-pc-plan-body > p:not(.sdph-pc-price) { margin-bottom: 10px; font-size: 15.5px; color: var(--pc-body) !important; }
 .sdph-pc .sdph-pc-plan .sdph-pc-btn { margin-top: auto; }
 /* what happens after Book Online, and help choosing */
-.sdph-pc .sdph-pc-after { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; margin-bottom: 40px; font-size: 15.5px; color: var(--pc-body); }
+.sdph-pc .sdph-pc-after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 56px; margin-bottom: 40px; font-size: 15.5px; line-height: 1.55; }
+.sdph-pc .sdph-pc-after > div { display: flex; flex-direction: column; gap: 6px; }
 .sdph-pc .sdph-pc-after p { color: var(--pc-body) !important; }
+.sdph-pc .sdph-pc-after strong { color: var(--pc-text); }
 /* what every studio session includes: a strip directly under the three studio cards it describes */
 .sdph-pc .sdph-pc-incl { display: grid; grid-template-columns: minmax(0, .3fr) minmax(0, 1fr); gap: 18px 40px; align-items: start; margin-bottom: 64px; }
 .sdph-pc .sdph-pc-incl > .sdph-pc-h3 { margin-bottom: 0; }
@@ -154,6 +156,8 @@
 .sdph-pc .sdph-pc-quotebox span { font-size: 15.5px; line-height: 1.5; color: var(--pc-on-dark-muted); }
 
 /* ---- Event booths: three day rates as a strip of numbers on black ---- */
+.sdph-pc .sdph-pc-ev-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 64px; align-items: center; margin-bottom: 48px; }
+.sdph-pc .sdph-pc-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #26282c; }
 .sdph-pc .sdph-pc-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 40px; border-top: 1px solid var(--pc-rule); border-bottom: 1px solid var(--pc-rule); }
 .sdph-pc .sdph-pc-rate { display: flex; flex-direction: column; gap: 10px; padding: 36px 34px 38px; border-left: 1px solid var(--pc-rule); }
 .sdph-pc .sdph-pc-rate:first-child { padding-left: 0; border-left: 0; }
@@ -214,7 +218,9 @@
   .sdph-pc .sdph-pc-plan-pic { width: 100px; height: 100px; }
   .sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 114px; }
   .sdph-pc .sdph-pc-price { font-size: 64px; }
-  .sdph-pc .sdph-pc-after { margin-bottom: 32px; }
+  .sdph-pc .sdph-pc-after { grid-template-columns: minmax(0, 1fr); margin-bottom: 32px; }
+  /* Events: heading, then the photo */
+  .sdph-pc .sdph-pc-ev-top { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-bottom: 30px; }
   .sdph-pc .sdph-pc-incl { margin-bottom: 44px; }
   .sdph-pc .sdph-pc-incl .sdph-pc-checks { grid-template-columns: minmax(0, 1fr); }
   .sdph-pc .sdph-pc-btns, .sdph-pc .sdph-pc-btns .sdph-pc-btn { width: 100%; }

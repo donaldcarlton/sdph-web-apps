@@ -2,12 +2,11 @@
   SDPH Pricing: PAGE HEADER CODE INJECTION (for launch, not yet installed)
   Where: the pricing page's own settings (gear icon) > Advanced > Page Header Code Injection.
   Replace everything in that box with this file when the redesigned page launches.
-  Built 2027-01-01 20:53 PST from the draft page block.
+  Built 2027-01-01 21:48 PST from the draft page block.
 
   FAQ schema: the 12 questions on the new page, word for word.
-  WebPage schema: name and description are the live page's current ones. The description still says
-    "corporate team headshots from $597", which the new page no longer says. Change it here (DESC_LIVE in build.py)
-    once Donald approves new wording.
+  WebPage schema: the description matches the prices printed on the page (Donald's standing instruction). Put the same
+    text in the page's SEO description field: "Headshot pricing in San Diego: individual sessions from $229 with online booking, team headshots as low as $75 per person, and event headshot booths from $2,999."
   Rates schema: the seven individual sessions, the public team figures and the event rates.
   Dropped: the old "keep code block text visible" style, which targeted the old page block.
 ============================================================ -->
@@ -27,7 +26,7 @@
   "@type": "WebPage",
   "@id": "https://www.sandiegoprofessionalheadshots.com/pricing#webpage",
   "name": "Headshot Pricing in San Diego",
-  "description": "Headshot pricing in San Diego: individual sessions from $199 with online booking, corporate team headshots from $597, and event headshot booths from $2,999.",
+  "description": "Headshot pricing in San Diego: individual sessions from $229 with online booking, team headshots as low as $75 per person, and event headshot booths from $2,999.",
   "url": "https://www.sandiegoprofessionalheadshots.com/pricing",
   "speakable": {
     "@type": "SpeakableSpecification",
@@ -66,10 +65,10 @@
         {
           "@type": "Offer",
           "name": "Express Studio Session",
-          "price": "199.00",
+          "price": "229.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/express-studio-session",
-          "description": "20 minute studio session, 1 look, 1 retouched image."
+          "description": "20 minute studio session, 1 look, Standard retouching for 1 image."
         },
         {
           "@type": "Offer",
@@ -77,7 +76,7 @@
           "price": "295.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/professional-studio-session",
-          "description": "30 minute studio session, 2 looks, 2 retouched images."
+          "description": "30 minute studio session, 2 looks, Premium retouching for 2 images."
         },
         {
           "@type": "Offer",
@@ -85,15 +84,15 @@
           "price": "495.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/executive-studio-session",
-          "description": "60 minute studio session, 3 looks, 3 retouched images."
+          "description": "60 minute studio session, 3 looks, Premium retouching for 3 images."
         },
         {
           "@type": "Offer",
           "name": "Mobile Studio Location Session",
-          "price": "495.00",
+          "price": "595.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/mobile-studio-session",
-          "description": "Up to 30 minutes, plus setup, Up to 2 looks, 2 retouched images."
+          "description": "Up to 30 minutes, plus setup, Up to 2 looks, Premium retouching for 2 images."
         },
         {
           "@type": "Offer",
@@ -101,7 +100,7 @@
           "price": "695.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/environmental-headshot-session",
-          "description": "Up to 60 minutes, Up to 3 looks, 3 retouched images."
+          "description": "Up to 60 minutes, Up to 3 looks, Premium retouching for 3 images."
         },
         {
           "@type": "Offer",
@@ -109,7 +108,7 @@
           "price": "249.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/residency-headshots",
-          "description": "20 minute session, 1 look, 1 retouched image."
+          "description": "20 minute session, 1 look, Premium retouching for 1 image."
         },
         {
           "@type": "Offer",
@@ -117,7 +116,7 @@
           "price": "249.00",
           "priceCurrency": "USD",
           "url": "https://www.sandiegoprofessionalheadshots.com/military-civil-service",
-          "description": "20 minute session, 1 look, 1 retouched image."
+          "description": "20 minute session, 1 look, Premium retouching for 1 image."
         }
       ]
     },
@@ -222,7 +221,7 @@
       "name": "How much do headshots cost in San Diego?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Professional headshot pricing in San Diego typically ranges from $100 to $500 or more for an individual session, depending on the photographer's experience, what is included, and the level of retouching. Some photographers charge a session fee that includes no images, then add a fee for each photo you keep. Our packages include the session and your retouched images. Individual sessions at San Diego Professional Headshots are $199 for the Express session, $295 for the Professional session, and $495 for the Executive session, with on-location sessions from $495."
+        "text": "Professional headshot pricing in San Diego typically ranges from $100 to $500 or more for an individual session, depending on the photographer's experience, what is included, and the level of retouching. Some photographers charge a session fee that includes no images, then add a fee for each photo you keep. Our packages include the session and your retouched images. Individual sessions at San Diego Professional Headshots are $229 for the Express session, $295 for the Professional session, and $495 for the Executive session, with on-location sessions from $595."
       }
     },
     {
@@ -230,7 +229,7 @@
       "name": "Which individual session should I book?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $199 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images."
+        "text": "The Professional Studio Session is the right fit for most people. It is $295 for 30 minutes, two looks, and two retouched images. Choose the Express session at $229 if you need one polished headshot in a single look, or the Executive session at $495 if you want a full hour, three looks, and three retouched images."
       }
     },
     {
@@ -238,7 +237,7 @@
       "name": "Is retouching included in the price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."
+        "text": "Yes, for individual sessions. Each session includes professional retouching for the number of images listed. The Express session includes standard retouching, and every other session includes premium retouching. Retouching for additional images can be purchased through your gallery. For team sessions, each person's selected image is retouched. For event headshot booths, retouching is an optional add-on."
       }
     },
     {
@@ -270,7 +269,7 @@
       "name": "How much do corporate team headshots cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Team headshots are priced per person, with volume rates that drop as your team grows, to as low as $75 per person. Sessions at your office add a $399 on-site setup fee. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
+        "text": "Team headshots are priced per person, with volume rates that drop as your team grows, to as low as $75 per person. Sessions at your office add a $399 on-site setup fee, with no travel fee within San Diego County. Group photos start at $249, and a hair and makeup artist starts at $700. Sessions take about 5 minutes per person. Request a quote with your team size and location, and you'll receive pricing for your group within 24 hours."
       }
     },
     {
@@ -294,7 +293,7 @@
       "name": "Is there a travel fee?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Event headshot booths include travel within San Diego County. Outside the county a travel fee applies, and multi-day events require hotel accommodations. Team sessions at your office have a $399 on-site setup fee. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request."
+        "text": "There is no travel fee within San Diego County for team sessions or event headshot booths. Outside the county a travel fee applies, and multi-day events require hotel accommodations. Team sessions at your office have a $399 on-site setup fee. We work across Southern California, including San Diego, Los Angeles, Orange, Riverside, and San Bernardino counties, and nationwide by request."
       }
     },
     {
