@@ -153,24 +153,26 @@
 .sdph-pc .sdph-pc-team-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "h2 h2" "incl sheet"; gap: 18px 64px; align-items: start; margin-bottom: 60px; }
 .sdph-pc .sdph-pc-team-h2 { grid-area: h2; }
 .sdph-pc .sdph-pc-team-incl { grid-area: incl; }
-.sdph-pc .sdph-pc-team-intro { margin-bottom: 30px; color: var(--pc-body) !important; text-wrap: balance; }
+.sdph-pc .sdph-pc-team-intro { margin-bottom: 24px; color: var(--pc-body) !important; text-wrap: balance; }
 .sdph-pc .sdph-pc-team-incl .sdph-pc-h3 { margin-bottom: 20px; }
-.sdph-pc .sdph-pc-team-space { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--pc-line); font-size: 15.5px; line-height: 1.55; color: var(--pc-body) !important; }
-/* the sheet is six rows of six. The frame shows the top five rows. The small top margin lines its edge up with the top of the intro text. */
-.sdph-pc .sdph-pc-sheet { grid-area: sheet; display: block; width: 100%; height: auto; margin-top: 7px; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 0; border-radius: 14px; background: #e6e9ee; }
-/* add-ons: one strip, four across. It is the dark card of this section, like the "includes" strip in the individual section. */
+/* what's included is the dark card of this section, with bright blue checks */
+.sdph-pc .sdph-pc-team-space { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--pc-rule); font-size: 15.5px; line-height: 1.55; color: var(--pc-on-dark-muted) !important; }
+/* the sheet is six rows of six, shown whole beside the intro and the included card. The small top margin lines its edge up with the top of the intro text. */
+.sdph-pc .sdph-pc-sheet { grid-area: sheet; display: block; width: 100%; height: auto; margin-top: 7px; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 0; border-radius: 14px; background: #e6e9ee; }
+/* add-ons: one strip, four across, on light gray */
+.sdph-pc .sdph-pc-team-addons { background: var(--pc-mist); border-color: var(--pc-mist); }
 .sdph-pc .sdph-pc-team-addons ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 22px; }
-.sdph-pc .sdph-pc-team-addons li { display: flex; flex-direction: column; gap: 5px; padding: 4px 24px 4px; border-left: 1px solid var(--pc-rule); }
+.sdph-pc .sdph-pc-team-addons li { display: flex; flex-direction: column; gap: 5px; padding: 4px 24px 4px; border-left: 1px solid #d5dae2; }
 .sdph-pc .sdph-pc-team-addons li:first-child { padding-left: 0; border-left: 0; }
-.sdph-pc .sdph-pc-team-addons strong { font-size: 16px; color: #fff; }
-.sdph-pc .sdph-pc-team-addons b { order: 3; margin-top: 4px; font: 700 15px/1.4 'Open Sans', sans-serif; color: #fff; }
-.sdph-pc .sdph-pc-team-addons span { font-size: 14.5px; line-height: 1.5; color: var(--pc-on-dark-muted); }
-.sdph-pc .sdph-pc-team-addons .sdph-pc-card-foot { border-top-color: var(--pc-rule); color: var(--pc-on-dark) !important; }
+.sdph-pc .sdph-pc-team-addons strong { font-size: 16px; color: var(--pc-text); }
+.sdph-pc .sdph-pc-team-addons b { order: 3; margin-top: 4px; font: 700 15px/1.4 'Open Sans', sans-serif; color: var(--pc-text); }
+.sdph-pc .sdph-pc-team-addons span { font-size: 14.5px; line-height: 1.5; color: var(--pc-muted); }
+.sdph-pc .sdph-pc-team-addons .sdph-pc-card-foot { border-top-color: #d5dae2; }
 .sdph-pc .sdph-pc-card-foot { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--pc-line); font-size: 15.5px; color: var(--pc-body) !important; }
-.sdph-pc .sdph-pc-quotebox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 24px; padding: 26px 32px; background: var(--pc-mist); color: var(--pc-text); border-radius: 14px; }
+.sdph-pc .sdph-pc-quotebox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 24px; padding: 26px 32px; background: var(--pc-ink); color: #fff; border-radius: 14px; }
 .sdph-pc .sdph-pc-quotebox > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
 .sdph-pc .sdph-pc-quotebox strong { font: 600 30px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .01em; }
-.sdph-pc .sdph-pc-quotebox span { font-size: 15.5px; line-height: 1.5; color: var(--pc-body); }
+.sdph-pc .sdph-pc-quotebox span { font-size: 15.5px; line-height: 1.5; color: var(--pc-on-dark); }
 
 /* ---- Event booths: three day rates as a strip of numbers on black ---- */
 .sdph-pc .sdph-pc-ev-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 64px; align-items: center; margin-bottom: 48px; }
@@ -218,6 +220,10 @@
   .sdph-pc .sdph-pc-team-opts { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
   .sdph-pc .sdph-pc-team-addons ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
   .sdph-pc .sdph-pc-team-addons li:nth-child(3) { padding-left: 0; border-left: 0; }
+  /* below the two-column width the included card would tower over the sheet, so: heading, a three-row band of the sheet, then intro and card */
+  .sdph-pc .sdph-pc-team-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h2" "sheet" "incl"; gap: 22px; margin-bottom: 48px; }
+  .sdph-pc .sdph-pc-sheet { margin-top: 0; aspect-ratio: 2 / 1; }
+  .sdph-pc .sdph-pc-team-inclcard .sdph-pc-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 36px; }
   .sdph-pc .sdph-pc-plan-body { padding: 26px 22px 26px; }
   .sdph-pc .sdph-pc-plan-pic { top: 70px; right: 22px; width: 88px; height: 88px; }
   .sdph-pc .sdph-pc-plan-body > .sdph-pc-price, .sdph-pc .sdph-pc-plan-body > .sdph-pc-specs { padding-right: 100px; }
@@ -249,10 +255,10 @@
   .sdph-pc .sdph-pc-team-price li { padding: 14px 0; }
   .sdph-pc .sdph-pc-tier-rate b { font-size: 42px; }
   .sdph-pc .sdph-pc-tier-fee .sdph-pc-tier-rate b { font-size: 28px; }
-  .sdph-pc .sdph-pc-team-addons li, .sdph-pc .sdph-pc-team-addons li:nth-child(3) { border-color: var(--pc-rule); }
+  .sdph-pc .sdph-pc-team-addons li, .sdph-pc .sdph-pc-team-addons li:nth-child(3) { border-color: #d5dae2; }
   /* phones: heading, then the team sheet, then what's included */
-  .sdph-pc .sdph-pc-team-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h2" "sheet" "incl"; gap: 20px; margin-bottom: 40px; }
-  .sdph-pc .sdph-pc-sheet { margin-top: 0; }
+  .sdph-pc .sdph-pc-team-top { gap: 20px; margin-bottom: 40px; }
+  .sdph-pc .sdph-pc-team-inclcard { padding: 28px 22px; }
   .sdph-pc .sdph-pc-team-intro { margin-bottom: 26px; }
   .sdph-pc .sdph-pc-team-opts { row-gap: 30px; }
   .sdph-pc .sdph-pc-quotebox { padding: 24px 22px; }
@@ -275,7 +281,9 @@
   .sdph-pc .sdph-pc-more-buy { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
   .sdph-pc .sdph-pc-more-buy .sdph-pc-btn { padding: 14px 22px; }
   .sdph-pc .sdph-pc-team-addons ul { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .sdph-pc .sdph-pc-team-addons li, .sdph-pc .sdph-pc-team-addons li:nth-child(3) { padding: 14px 0; border-left: 0; border-top: 1px solid var(--pc-rule); }
+  .sdph-pc .sdph-pc-sheet { aspect-ratio: 6 / 5; }
+  .sdph-pc .sdph-pc-team-inclcard .sdph-pc-checks { grid-template-columns: minmax(0, 1fr); }
+  .sdph-pc .sdph-pc-team-addons li, .sdph-pc .sdph-pc-team-addons li:nth-child(3) { padding: 14px 0; border-left: 0; border-top: 1px solid #d5dae2; }
   .sdph-pc .sdph-pc-team-addons li:first-child { padding-top: 0; border-top: 0; }
   .sdph-pc .sdph-pc-sec.sdph-pc-close { padding: 52px 0; }
   .sdph-pc .sdph-pc-addons > div { flex-direction: column; gap: 6px; }

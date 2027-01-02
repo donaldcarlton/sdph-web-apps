@@ -115,7 +115,7 @@ TEAM_TIERS = [('3 to 9 people', '$150', '30 to 45 minutes'), ('10 to 24 people',
 TEAM_LOW, TEAM_HIGH = TEAM_TIERS[-1][1], TEAM_TIERS[0][1]
 TEAM_RATES_TEXT = (f'from {TEAM_TIERS[0][1]} per person for {TEAM_TIERS[0][0]}, '
                    + ', '.join(f'{r} for {sz.replace(" people", "")}' for sz, r, t in TEAM_TIERS[1:-1]) + f', and {TEAM_TIERS[-1][1]} for {TEAM_TIERS[-1][0].replace(" people", "")}')
-# Additional days are not published: he is undecided on a discounted additional-day rate for teams (2027-01-02).
+# He confirmed this rate card as final on 2027-01-02. Additional days get no discount for teams: every day is the day rate.
 HALF, HOUR, FULL, DAY_PP = 2399, 300, 3499, 50
 money = lambda n: f'${n:,}'
 # Most team sessions are on-site, so the setup fee and travel lead this list and are not called optional. Travel carries no number (Donald).
@@ -240,18 +240,18 @@ def team_options():
     per_rows = ''.join(row(size, f'About {t}', f'<i>from</i> <b>{rate}</b>') for size, rate, t in TEAM_TIERS)
     per_rows += row('On-site setup fee', 'Added to sessions at your office or hotel. None for studio sessions.', '<b>$399</b>', cls=fee)
     per = ('<div class="sdph-pc-team-price sdph-pc-rv"><span class="sdph-pc-badge">Best for teams under 40</span>'
-           '<div class="sdph-pc-opt-head"><h3 class="sdph-pc-h3">Per person</h3><p>One rate for each person, set by your team size.</p></div>'
+           '<div class="sdph-pc-opt-head"><h3 class="sdph-pc-h3">Per person</h3><p>Efficient sessions on a set schedule, for small to mid-size teams.</p></div>'
            f'<ul>{per_rows}</ul>'
            '<p>Your rate steps down gradually as your team grows. Session times are estimates at about 5 minutes per person.</p></div>')
     plus = f'+ {money(DAY_PP)} per person'
-    day_rows = row('Half day', 'Up to 4 hours on site, for about 48 people', f'<b>{money(HALF)}</b>', plus)
-    day_rows += row('Full day', 'Up to 8 hours on site, for about 96 people', f'<b>{money(FULL)}</b>', plus)
+    day_rows = row('Half day', 'Up to 4 hours on site, up to 48 people', f'<b>{money(HALF)}</b>', plus)
+    day_rows += row('Full day', 'Up to 8 hours on site, up to 96 people', f'<b>{money(FULL)}</b>', plus)
     day_rows += row('Each extra hour', 'When your team needs a little more than a half day', f'<b>{money(HOUR)}</b>', cls=fee)
     day_rows += row('On-site setup', 'Part of the day rate', '<b>Included</b>', cls=fee)
     n = 45
     day = ('<div class="sdph-pc-team-price sdph-pc-rv"><span class="sdph-pc-badge">Best for 40 or more people</span>'
            '<div class="sdph-pc-opt-head"><h3 class="sdph-pc-h3">Day rate + per person</h3>'
-           '<p>A day rate, plus one rate for each person. Also for open sign-up days.</p></div>'
+           '<p>For larger teams, or when you need a more flexible schedule.</p></div>'
            f'<ul>{day_rows}</ul>'
            f'<p>Example: {n} people in a half day is {money(HALF)} plus {n} at {money(DAY_PP)} each, for {money(HALF + n * DAY_PP)}.</p></div>')
     return f'<div class="sdph-pc-team-opts">{per}{day}</div>'
@@ -289,13 +289,13 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <h2 class="sdph-pc-h2 sdph-pc-team-h2 sdph-pc-rv">Corporate team headshots</h2>
 <div class="sdph-pc-team-incl sdph-pc-rv">
 <p class="sdph-pc-team-intro">Fully managed on-site sessions at your office or hotel for teams of 3 to 300+, with consistent results across your whole team. Studio sessions are also available.</p>
-<h3 class="sdph-pc-h3">What&#39;s included</h3>
+<div class="sdph-pc-card sdph-pc-card-dark sdph-pc-team-inclcard"><h3 class="sdph-pc-h3">What&#39;s included</h3>
 <ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in team_incl)}</ul>
-<p class="sdph-pc-team-space">{TEAM_SPACE}</p></div>
+<p class="sdph-pc-team-space">{TEAM_SPACE}</p></div></div>
 {img('sheet', (500, 750, 1000), '(max-width: 820px) 100vw, 620px', cls='sdph-pc-sheet sdph-pc-rv')}
 </div>
 {team_options()}
-<div class="sdph-pc-card sdph-pc-card-dark sdph-pc-team-addons sdph-pc-rv"><h3 class="sdph-pc-h3">Add-ons</h3><ul>{addon_cells(team_addons)}</ul><p class="sdph-pc-card-foot">A $500 retainer reserves your date.</p></div>
+<div class="sdph-pc-card sdph-pc-team-addons sdph-pc-rv"><h3 class="sdph-pc-h3">Add-ons</h3><ul>{addon_cells(team_addons)}</ul><p class="sdph-pc-card-foot">A $500 retainer reserves your date.</p></div>
 <div class="sdph-pc-quotebox sdph-pc-rv"><div><strong>Pricing for your team within 24 hours</strong><span>Send your team size and location, and we'll reply with a detailed quote.</span></div><a class="sdph-pc-btn" href="{L_TEAM_QUOTE}">Get a Team Quote</a></div>
 </div></section>
 
