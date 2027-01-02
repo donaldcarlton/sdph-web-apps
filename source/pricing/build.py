@@ -97,6 +97,7 @@ studio_incl = ['Professional coaching and direction', 'Live image review during 
                'Headshot preparation and style guide']
 team_how = ['About 5 minutes per person, so the workday keeps moving', 'In our studio, or on-site at your office',
             'Scheduling, coordination, and delivery handled for you',
+            'Each person gets a private proof gallery within 24 hours and one retouched image',
             'Per-person rate is based on volume, so it drops as your group grows', 'A $500 retainer reserves your date']
 rates = [('Half Day', '$2,999', 'Up to 4 hours of coverage. Minimum booking.', ''),
          ('Full Day', '$4,999', 'Up to 8 hours of coverage.', 'Best hourly value'),
@@ -109,17 +110,6 @@ addons = [('Retouching for every attendee', 'Delivered in 3 to 5 business days.'
           ('Additional booths', 'Run several booths at once for larger events.', 'Same rate as<br>the first booth'),
           ('Hair and makeup artist', 'On-site touch-ups so attendees are camera-ready.', '$700 half day<br>$1,200 full day'),
           ('Custom backdrop or signage', 'Branded for your event or a sponsor.', 'From $500')]
-team_price_cell = '<strong>From $597</strong> for a team of three in studio. Volume pricing for larger teams.' if TEAM_PRICES else '<strong>Per person, by quote.</strong> The rate drops as your group grows.'
-glance = [
-    ('Pricing', '<strong>$199 to $695</strong> per session', team_price_cell, '<strong>$2,999</strong> half day, <strong>$4,999</strong> full day'),
-    ('How to book', 'Online. Pick a session and a time.', 'Request a quote. We reply within 24 hours.', 'Request a quote. We reply within 24 hours.'),
-    ('To reserve', 'No deposit required', '$500 retainer', '$500 retainer per event day'),
-    ('Where', 'Our Miramar studio or your location', 'Our studio or your office', 'Your venue'),
-    ('Proof gallery', 'Same day', 'Within 24 hours, private to each person', 'Within minutes, private to each attendee'),
-    ('Retouching', 'Included for 1 to 3 images, by session', "Each person's selected image", 'Optional add-on for every attendee'),
-    ('Retouched images', '3 to 5 business days', '3 to 5 business days', '3 to 5 business days'),
-]
-GL = ('Individuals', 'Teams', 'Events')
 faqs = [
     ('How much do headshots cost in San Diego?',
      "Professional headshot pricing in San Diego typically ranges from $100 to $500 or more for an individual session, depending on the photographer's experience, what is included, and the level of retouching. Some photographers charge a session fee that includes no images, then add a fee for each photo you keep. Our packages include the session and your retouched images. Individual sessions at San Diego Professional Headshots are $199 for the Express session, $295 for the Professional session, and $495 for the Executive session, with on-location sessions from $495."),
@@ -281,19 +271,6 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <p class="sdph-pc-cta-line">Have an event date in mind? <span>Send your date and venue, and you'll have a quote within 24 hours.</span></p>
 <div class="sdph-pc-btns"><a class="sdph-pc-btn" href="{L_EVENT_QUOTE}">Request an Event Quote</a></div>
 </div>
-</div></section>
-
-<!-- At a glance: how each service is booked, paid for and delivered -->
-<section id="pc-glance" class="sdph-pc-sec sdph-pc-mist"><div class="sdph-pc-wrap">
-<div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
-<h2 class="sdph-pc-h2">Booking, payment, and delivery at a glance</h2>
-<p>Each service is booked and delivered a little differently. Here is how they compare.</p>
-</div>
-<table class="sdph-pc-table sdph-pc-rv">
-<thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Detail</span></th><th scope="col">Individual sessions</th><th scope="col">Corporate teams</th><th scope="col">Event booths</th></tr></thead>
-<tbody>{''.join(f'<tr><th scope="row">{E(r[0])}</th>' + ''.join(f'<td data-l="{GL[i]}"><span>{c}</span></td>' for i, c in enumerate(r[1:])) + '</tr>' for r in glance)}</tbody>
-<tfoot><tr><td></td><td><a href="{L_BOOK}">Book Online</a></td><td><a href="{L_TEAM_QUOTE}">Request a Team Quote</a></td><td><a href="{L_EVENT_QUOTE}">Request an Event Quote</a></td></tr></tfoot>
-</table>
 </div></section>
 
 <!-- FAQ -->

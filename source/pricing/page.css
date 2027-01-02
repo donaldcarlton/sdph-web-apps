@@ -154,17 +154,6 @@
 .sdph-pc .sdph-pc-cta-line { font: 600 30px/1.15 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: #fff !important; }
 .sdph-pc .sdph-pc-cta-line span { display: block; margin-top: 6px; font: 400 16.5px/1.5 'Open Sans', sans-serif; letter-spacing: 0; color: var(--pc-on-dark-muted); }
 
-/* ---- At a glance table ---- */
-.sdph-pc .sdph-pc-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; background: #fff; border: 1px solid var(--pc-line); border-radius: 14px; font-size: 16px; line-height: 1.45; }
-.sdph-pc .sdph-pc-table :is(th, td) { padding: 16px 22px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--pc-line); }
-.sdph-pc .sdph-pc-table tbody tr:last-child > * { border-bottom: 0; }
-.sdph-pc .sdph-pc-table thead th { background: var(--pc-ink); color: #fff; font: 600 19px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .05em; text-transform: uppercase; }
-.sdph-pc .sdph-pc-table tbody th { width: 19%; font-weight: 700; color: var(--pc-text); }
-.sdph-pc .sdph-pc-table td { width: 27%; color: var(--pc-body); }
-.sdph-pc .sdph-pc-table td strong { color: var(--pc-text); }
-.sdph-pc .sdph-pc-table tfoot td { padding: 18px 22px; background: var(--pc-mist); border-bottom: 0; border-top: 1px solid var(--pc-line); }
-.sdph-pc .sdph-pc-table tfoot a { font: 500 14px/1.3 Oswald, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-.sdph-pc .sdph-pc-table tfoot a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---- FAQ ---- */
 .sdph-pc .sdph-pc-faq { margin-top: 28px; border-top: 1px solid var(--pc-line); }
@@ -237,18 +226,6 @@
   .sdph-pc .sdph-pc-cta-line { font-size: 26px; }
   .sdph-pc .sdph-pc-card { padding: 28px 22px; }
   .sdph-pc .sdph-pc-more-card { padding: 26px 22px 6px; }
-  /* At a glance: each row becomes a small card, with the service named beside each answer */
-  .sdph-pc .sdph-pc-table { border: 0; border-radius: 0; background: transparent; }
-  .sdph-pc .sdph-pc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .sdph-pc .sdph-pc-table :is(tbody, tfoot, tr, th, td) { display: block; width: auto; }
-  .sdph-pc .sdph-pc-table tbody tr { margin-bottom: 14px; padding: 18px 20px 8px; background: #fff; border: 1px solid var(--pc-line); border-radius: 14px; }
-  .sdph-pc .sdph-pc-table tbody th { width: auto; padding: 0 0 8px; border-bottom: 0; font: 600 22px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .02em; }
-  .sdph-pc .sdph-pc-table tbody td { width: auto; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 0; border-top: 1px solid var(--pc-line); font-size: 15.5px; }
-  .sdph-pc .sdph-pc-table tbody td::before { content: attr(data-l); font: 500 12.5px/1.6 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--pc-muted); }
-  .sdph-pc .sdph-pc-table tfoot tr { display: flex; flex-direction: column; gap: 10px; }
-  .sdph-pc .sdph-pc-table tfoot td { padding: 0; background: transparent; border: 0; }
-  .sdph-pc .sdph-pc-table tfoot td:first-child { display: none; }
-  .sdph-pc .sdph-pc-table tfoot a { display: flex; justify-content: center; min-height: 48px; border: 1px solid var(--pc-blue); background: #fff; }
   .sdph-pc .sdph-pc-faq details > p { padding-right: 0; }
 }
 /* Phones: the portrait shrinks to a small square beside the session name and price, so the price is on screen sooner */

@@ -1,4 +1,4 @@
-<!-- draft build: 2027-01-01 20:01 PST -->
+<!-- draft build: 2027-01-01 20:16 PST -->
 <!-- SDPH Pricing v2: PAGE BODY. Squarespace Code Block, full-width section with no padding, directly under the page header section. -->
 <style>
 /* ---- Tokens and frame ---- */
@@ -157,17 +157,6 @@
 .sdph-pc .sdph-pc-cta-line { font: 600 30px/1.15 'Barlow Condensed', sans-serif; letter-spacing: .01em; color: #fff !important; }
 .sdph-pc .sdph-pc-cta-line span { display: block; margin-top: 6px; font: 400 16.5px/1.5 'Open Sans', sans-serif; letter-spacing: 0; color: var(--pc-on-dark-muted); }
 
-/* ---- At a glance table ---- */
-.sdph-pc .sdph-pc-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; background: #fff; border: 1px solid var(--pc-line); border-radius: 14px; font-size: 16px; line-height: 1.45; }
-.sdph-pc .sdph-pc-table :is(th, td) { padding: 16px 22px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--pc-line); }
-.sdph-pc .sdph-pc-table tbody tr:last-child > * { border-bottom: 0; }
-.sdph-pc .sdph-pc-table thead th { background: var(--pc-ink); color: #fff; font: 600 19px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .05em; text-transform: uppercase; }
-.sdph-pc .sdph-pc-table tbody th { width: 19%; font-weight: 700; color: var(--pc-text); }
-.sdph-pc .sdph-pc-table td { width: 27%; color: var(--pc-body); }
-.sdph-pc .sdph-pc-table td strong { color: var(--pc-text); }
-.sdph-pc .sdph-pc-table tfoot td { padding: 18px 22px; background: var(--pc-mist); border-bottom: 0; border-top: 1px solid var(--pc-line); }
-.sdph-pc .sdph-pc-table tfoot a { font: 500 14px/1.3 Oswald, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-.sdph-pc .sdph-pc-table tfoot a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---- FAQ ---- */
 .sdph-pc .sdph-pc-faq { margin-top: 28px; border-top: 1px solid var(--pc-line); }
@@ -240,18 +229,6 @@
   .sdph-pc .sdph-pc-cta-line { font-size: 26px; }
   .sdph-pc .sdph-pc-card { padding: 28px 22px; }
   .sdph-pc .sdph-pc-more-card { padding: 26px 22px 6px; }
-  /* At a glance: each row becomes a small card, with the service named beside each answer */
-  .sdph-pc .sdph-pc-table { border: 0; border-radius: 0; background: transparent; }
-  .sdph-pc .sdph-pc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .sdph-pc .sdph-pc-table :is(tbody, tfoot, tr, th, td) { display: block; width: auto; }
-  .sdph-pc .sdph-pc-table tbody tr { margin-bottom: 14px; padding: 18px 20px 8px; background: #fff; border: 1px solid var(--pc-line); border-radius: 14px; }
-  .sdph-pc .sdph-pc-table tbody th { width: auto; padding: 0 0 8px; border-bottom: 0; font: 600 22px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .02em; }
-  .sdph-pc .sdph-pc-table tbody td { width: auto; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 0; border-top: 1px solid var(--pc-line); font-size: 15.5px; }
-  .sdph-pc .sdph-pc-table tbody td::before { content: attr(data-l); font: 500 12.5px/1.6 Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--pc-muted); }
-  .sdph-pc .sdph-pc-table tfoot tr { display: flex; flex-direction: column; gap: 10px; }
-  .sdph-pc .sdph-pc-table tfoot td { padding: 0; background: transparent; border: 0; }
-  .sdph-pc .sdph-pc-table tfoot td:first-child { display: none; }
-  .sdph-pc .sdph-pc-table tfoot a { display: flex; justify-content: center; min-height: 48px; border: 1px solid var(--pc-blue); background: #fff; }
   .sdph-pc .sdph-pc-faq details > p { padding-right: 0; }
 }
 /* Phones: the portrait shrinks to a small square beside the session name and price, so the price is on screen sooner */
@@ -330,7 +307,7 @@
 <h2 class="sdph-pc-h2">Corporate team headshots</h2>
 <p>Fully managed sessions for teams of 3 to 300+, in our studio or at your offices, with consistent results across your whole team.</p>
 <h3 class="sdph-pc-h3">How team pricing works</h3>
-<ul class="sdph-pc-checks sdph-pc-team-list"><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>About 5 minutes per person, so the workday keeps moving</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>In our studio, or on-site at your office</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scheduling, coordination, and delivery handled for you</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Per-person rate is based on volume, so it drops as your group grows</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A $500 retainer reserves your date</span></li></ul>
+<ul class="sdph-pc-checks sdph-pc-team-list"><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>About 5 minutes per person, so the workday keeps moving</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>In our studio, or on-site at your office</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scheduling, coordination, and delivery handled for you</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Each person gets a private proof gallery within 24 hours and one retouched image</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Per-person rate is based on volume, so it drops as your group grows</span></li><li><svg class="sdph-pc-ck" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A $500 retainer reserves your date</span></li></ul>
 <div class="sdph-pc-proof"><div class="sdph-pc-proof-num"><b>316</b><span>People across three offices, one consistent look</span></div>
 <p>In 2026 we photographed 316 people for Swinerton in four sessions across their San Diego, Orange County, and Los Angeles offices, and every headshot matches no matter which office it was taken in.</p></div>
 </div>
@@ -360,19 +337,6 @@
 <p class="sdph-pc-cta-line">Have an event date in mind? <span>Send your date and venue, and you'll have a quote within 24 hours.</span></p>
 <div class="sdph-pc-btns"><a class="sdph-pc-btn" href="/event-headshots#ev-quote">Request an Event Quote</a></div>
 </div>
-</div></section>
-
-<!-- At a glance: how each service is booked, paid for and delivered -->
-<section id="pc-glance" class="sdph-pc-sec sdph-pc-mist"><div class="sdph-pc-wrap">
-<div class="sdph-pc-stack sdph-pc-head sdph-pc-rv">
-<h2 class="sdph-pc-h2">Booking, payment, and delivery at a glance</h2>
-<p>Each service is booked and delivered a little differently. Here is how they compare.</p>
-</div>
-<table class="sdph-pc-table sdph-pc-rv">
-<thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Detail</span></th><th scope="col">Individual sessions</th><th scope="col">Corporate teams</th><th scope="col">Event booths</th></tr></thead>
-<tbody><tr><th scope="row">Pricing</th><td data-l="Individuals"><span><strong>$199 to $695</strong> per session</span></td><td data-l="Teams"><span><strong>Per person, by quote.</strong> The rate drops as your group grows.</span></td><td data-l="Events"><span><strong>$2,999</strong> half day, <strong>$4,999</strong> full day</span></td></tr><tr><th scope="row">How to book</th><td data-l="Individuals"><span>Online. Pick a session and a time.</span></td><td data-l="Teams"><span>Request a quote. We reply within 24 hours.</span></td><td data-l="Events"><span>Request a quote. We reply within 24 hours.</span></td></tr><tr><th scope="row">To reserve</th><td data-l="Individuals"><span>No deposit required</span></td><td data-l="Teams"><span>$500 retainer</span></td><td data-l="Events"><span>$500 retainer per event day</span></td></tr><tr><th scope="row">Where</th><td data-l="Individuals"><span>Our Miramar studio or your location</span></td><td data-l="Teams"><span>Our studio or your office</span></td><td data-l="Events"><span>Your venue</span></td></tr><tr><th scope="row">Proof gallery</th><td data-l="Individuals"><span>Same day</span></td><td data-l="Teams"><span>Within 24 hours, private to each person</span></td><td data-l="Events"><span>Within minutes, private to each attendee</span></td></tr><tr><th scope="row">Retouching</th><td data-l="Individuals"><span>Included for 1 to 3 images, by session</span></td><td data-l="Teams"><span>Each person's selected image</span></td><td data-l="Events"><span>Optional add-on for every attendee</span></td></tr><tr><th scope="row">Retouched images</th><td data-l="Individuals"><span>3 to 5 business days</span></td><td data-l="Teams"><span>3 to 5 business days</span></td><td data-l="Events"><span>3 to 5 business days</span></td></tr></tbody>
-<tfoot><tr><td></td><td><a href="/online-booking">Book Online</a></td><td><a href="/team-headshots#team-headshot-pricing">Request a Team Quote</a></td><td><a href="/event-headshots#ev-quote">Request an Event Quote</a></td></tr></tfoot>
-</table>
 </div></section>
 
 <!-- FAQ -->
