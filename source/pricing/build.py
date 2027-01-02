@@ -122,17 +122,18 @@ money = lambda n: f'${n:,}'
 # through the gallery, additional looks depend on time, and expedited turnaround is for when timing is critical. It printed no prices.
 # How they are added (Donald, 2027-01-02): all of them on the session's booking page or during the session. An additional retouched image
 # can also be ordered through the gallery. A full-body portrait is head to toe and includes the feet.
-ind_addons = [('Additional retouched image', 'For each image beyond those included with your session. You can also order it from your gallery afterward.', '$50 per image'),
-              ('Additional look', 'One more outfit in your session.', '$50 per look'),
-              ('Additional look and retouched image', 'One more look and one more retouched image together, saving $20.', '$80'),
-              ('Full-body portrait', 'A head-to-toe portrait that includes your feet.', '$100'),
-              ('Expedited retouching', 'Your retouched images within 24 hours, for when timing is critical.', '$50')]
+# He dropped the $80 look-and-retouch bundle the same day: at the 2027 prices, booking the next session up costs less.
+# Descriptions stay to a few words (his instruction). A look is a wardrobe, backdrop, or style change.
+ind_addons = [('Additional retouched image', 'Also available from your gallery.', '$50 per image'),
+              ('Additional look', 'A wardrobe, backdrop, or style change.', '$50 per look'),
+              ('Full-body portrait', 'Head to toe, including your feet.', '$100'),
+              ('Expedited retouching', 'Delivered within 24 hours.', '$50')]
 # Most team sessions are on-site, so the setup fee and travel lead this list and are not called optional. Travel carries no number (Donald).
 # Order set by Donald (2027-01-02). The setup fee is shown in the two pricing cards, so it is not repeated here.
 team_addons = [('Group photos', 'Team and group portraits.', 'From $249'),
-               ('Additional look', 'A second outfit for each person, such as scrubs and business attire.', '$50 per person'),
-               ('Hair and makeup artist', 'On-site touch-ups so your team is camera-ready.', 'From $700'),
-               ('Travel fee', 'No travel fee within San Diego County. Quoted for locations outside the county.', 'Quoted')]
+               ('Additional look', 'A wardrobe, backdrop, or style change.', '$50 per person'),
+               ('Hair and makeup artist', 'On-site touch-ups for your team.', 'From $700'),
+               ('Travel fee', 'No fee within San Diego County.', 'Quoted')]
 rates = [('Half Day', '$2,999', 'Up to 4 hours of coverage. Minimum booking.', ''),
          ('Full Day', '$4,999', 'Up to 8 hours of coverage.', 'Best hourly value'),
          ('Each Additional Day', '$3,999', 'Up to 8 hours per added day, when added to a full day.', '')]
@@ -289,7 +290,7 @@ page_body = f'''<div class="sdph-pc sdph-pc-page" data-pc-bar-default="{BAR_IND}
 <div><p><strong>Standard retouching</strong> is light hair, skin, and clothing cleanup for a polished, natural image.</p><p><strong>Premium retouching</strong> adds advanced cleanup, with subtle refinements such as acne and under-eye cleanup.</p></div></div>
 <div class="sdph-pc-card sdph-pc-card-dark sdph-pc-incl sdph-pc-rv"><h3 class="sdph-pc-h3">Every studio session includes</h3><ul class="sdph-pc-checks">{''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in studio_incl)}</ul></div>
 <div class="sdph-pc-g2 sdph-pc-more-wrap">{''.join(more_group(*g) for g in more)}</div>
-<div class="sdph-pc-addstrip sdph-pc-addstrip-5 sdph-pc-ind-addons sdph-pc-rv"><div class="sdph-pc-group"><h3 class="sdph-pc-h3">Add-ons</h3><p>Add any of these when you book online or during your session.</p></div><ul>{addon_cells(ind_addons)}</ul></div>
+<div class="sdph-pc-addstrip sdph-pc-ind-addons sdph-pc-rv"><div class="sdph-pc-group"><h3 class="sdph-pc-h3">Add-ons</h3><p>Add any of these when you book online or during your session.</p></div><ul>{addon_cells(ind_addons)}</ul></div>
 </div></section>
 
 <!-- Corporate team headshots -->

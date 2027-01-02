@@ -164,15 +164,13 @@
 .sdph-pc .sdph-pc-team-space { grid-column: 1 / -1; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--pc-rule); font-size: 15.5px; line-height: 1.55; color: var(--pc-on-dark-muted) !important; }
 /* add-ons: no card, four columns with hairlines on the section background, so they read as a footnote to the prices */
 .sdph-pc .sdph-pc-addstrip > .sdph-pc-h3 { margin-bottom: 18px; }
+/* each add-on is name, price, then a few words. The three lines share the strip's rows (subgrid), so every price sits on the same line */
 .sdph-pc .sdph-pc-addstrip ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-.sdph-pc .sdph-pc-addstrip li { display: flex; flex-direction: column; gap: 5px; padding: 4px 24px 4px; border-left: 1px solid var(--pc-line); }
+.sdph-pc .sdph-pc-addstrip li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 4px; align-content: start; padding: 4px 24px 4px; border-left: 1px solid var(--pc-line); }
 .sdph-pc .sdph-pc-addstrip li:first-child { padding-left: 0; border-left: 0; }
 .sdph-pc .sdph-pc-addstrip strong { font-size: 16px; color: var(--pc-text); }
-.sdph-pc .sdph-pc-addstrip b { order: 3; margin-top: 4px; font: 700 15px/1.4 'Open Sans', sans-serif; color: var(--pc-text); }
-.sdph-pc .sdph-pc-addstrip span { font-size: 14.5px; line-height: 1.5; color: var(--pc-muted); }
-/* five add-ons for individual sessions, on the light gray section, so the dividers are a shade darker */
-.sdph-pc .sdph-pc-addstrip-5 ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.sdph-pc .sdph-pc-addstrip-5 li { padding: 4px 20px; }
+.sdph-pc .sdph-pc-addstrip b { font: 700 15px/1.4 'Open Sans', sans-serif; color: var(--pc-blue-text); }
+.sdph-pc .sdph-pc-addstrip span { margin-top: 2px; font-size: 14.5px; line-height: 1.5; color: var(--pc-muted); }
 .sdph-pc .sdph-pc-mist .sdph-pc-addstrip li { border-color: #d5dae2; }
 .sdph-pc .sdph-pc-ind-addons { margin-top: 44px; }
 
@@ -224,7 +222,8 @@
 /* ---- Responsive ---- */
 @media (max-width: 1100px) {
   .sdph-pc .sdph-pc-team-opts { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
-  .sdph-pc .sdph-pc-addstrip ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .sdph-pc .sdph-pc-addstrip ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sdph-pc .sdph-pc-addstrip li:nth-child(n+3) { margin-top: 24px; }
   .sdph-pc .sdph-pc-addstrip li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .sdph-pc .sdph-pc-plan-body { padding: 26px 22px 26px; }
   .sdph-pc .sdph-pc-plan-pic { top: 70px; right: 22px; width: 88px; height: 88px; }
@@ -283,7 +282,8 @@
   .sdph-pc .sdph-pc-more-pic { width: 64px; height: 64px; }
   .sdph-pc .sdph-pc-more-buy { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
   .sdph-pc .sdph-pc-more-buy .sdph-pc-btn { padding: 14px 22px; }
-  .sdph-pc .sdph-pc-addstrip ul { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .sdph-pc .sdph-pc-addstrip ul { grid-template-columns: minmax(0, 1fr); }
+  .sdph-pc .sdph-pc-addstrip li:nth-child(n+3) { margin-top: 0; }
   .sdph-pc .sdph-pc-addstrip li, .sdph-pc .sdph-pc-addstrip li:nth-child(odd) { padding: 14px 0; border-left: 0; border-top: 1px solid var(--pc-line); }
   .sdph-pc .sdph-pc-mist .sdph-pc-addstrip li { border-color: #d5dae2; }
   .sdph-pc .sdph-pc-addstrip li:first-child { padding-top: 0; border-top: 0; }
